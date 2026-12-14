@@ -41,6 +41,10 @@ items:
   id: plan
 - kind: doc
   id: claude-code-cloud-review-plan
+- kind: skill
+  id: adt-grill-with-options
+- kind: skill
+  id: adt-prototype
 translations:
   pt-BR:
     name: Specs e Planejamento

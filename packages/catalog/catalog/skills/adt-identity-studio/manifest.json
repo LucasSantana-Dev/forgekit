@@ -1,0 +1,32 @@
+{
+  "id": "adt-identity-studio",
+  "name": "Identity Studio",
+  "description": "Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language.",
+  "version": "0.1.0",
+  "tags": [
+    "skill-md",
+    "forgekit",
+    "design",
+    "branding",
+    "frontend"
+  ],
+  "provider": "claude",
+  "editors": [
+    "claude-code"
+  ],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/identity-studio.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-identity-studio",
+  "translations": {
+    "pt-BR": {
+      "name": "Identity Studio",
+      "description": "Leve um produto com identidade visual fraca ou parcial do diagnóstico à UI entregue: quadro de reconhecimento, marca, duas direções, guia de linguagem, revisão por superfície, ADR e código via repaint."
+    }
+  }
+}

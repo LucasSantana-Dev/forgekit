@@ -1,0 +1,32 @@
+{
+  "id": "adt-dep-sweep",
+  "name": "Dependency Sweep",
+  "description": "Batch-process Dependabot/Renovate PRs by risk: auto-merge safe ones, surface risky ones for review. Use when bot PRs pile up.",
+  "version": "0.1.0",
+  "tags": [
+    "skill-md",
+    "forgekit",
+    "dependencies",
+    "git",
+    "automation"
+  ],
+  "provider": "claude",
+  "editors": [
+    "claude-code"
+  ],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/dep-sweep.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-dep-sweep",
+  "translations": {
+    "pt-BR": {
+      "name": "Varredura de Dependências",
+      "description": "Processe em lote PRs do Dependabot/Renovate por risco: faça auto-merge dos seguros e leve os arriscados para revisão. Use quando PRs de bots se acumulam."
+    }
+  }
+}

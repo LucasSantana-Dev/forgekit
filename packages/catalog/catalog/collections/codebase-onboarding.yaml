@@ -34,6 +34,8 @@ items:
   id: repo-bootstrap
 - kind: skill
   id: adt-session-bootstrap
+- kind: skill
+  id: adt-graphify
 translations:
   pt-BR:
     name: Integração ao Codebase

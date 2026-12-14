@@ -1,0 +1,32 @@
+{
+  "id": "adt-grill-with-options",
+  "name": "Grill With Options",
+  "description": "Interview skill with four modes: options (default, bounded 2-4 option AskUserQuestion forks), open (Q plus GUESS), docs (vs CONTEXT.md and ADRs), explore (2-3 approaches, no code). Use for grill me, help me decide, brainstorm.",
+  "version": "0.1.0",
+  "tags": [
+    "skill-md",
+    "forgekit",
+    "planning",
+    "decision",
+    "interview"
+  ],
+  "provider": "claude",
+  "editors": [
+    "claude-code"
+  ],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/grill-with-options.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-grill-with-options",
+  "translations": {
+    "pt-BR": {
+      "name": "Entrevista com Opções",
+      "description": "Skill de entrevista com quatro modos: options (padrão, bifurcações com 2-4 opções), open (pergunta mais palpite), docs (contra CONTEXT.md e ADRs) e explore (2-3 abordagens, sem código)."
+    }
+  }
+}

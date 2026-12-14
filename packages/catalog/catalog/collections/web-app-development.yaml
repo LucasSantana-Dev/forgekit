@@ -32,6 +32,12 @@ items:
   id: adt-seo-a11y-audit
 - kind: skill
   id: adt-vercel-patterns
+- kind: skill
+  id: adt-repaint
+- kind: skill
+  id: adt-identity-studio
+- kind: skill
+  id: adt-logo-design
 translations:
   pt-BR:
     name: Desenvolvimento Web Full-Stack

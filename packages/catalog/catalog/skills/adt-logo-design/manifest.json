@@ -1,0 +1,32 @@
+{
+  "id": "adt-logo-design",
+  "name": "Logo Design",
+  "description": "Design logos and brand marks from brief to SVG files: concepts, mark type, refinement, testing, guidelines; 1,400+ reference logos. Use for any logo, wordmark, monogram, app icon, favicon or branding request, even without the word \"logo\".",
+  "version": "0.1.0",
+  "tags": [
+    "skill-md",
+    "forgekit",
+    "design",
+    "branding",
+    "svg"
+  ],
+  "provider": "claude",
+  "editors": [
+    "claude-code"
+  ],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/logo-design.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-logo-design",
+  "translations": {
+    "pt-BR": {
+      "name": "Design de Logo",
+      "description": "Projete logos e marcas do briefing a arquivos SVG: conceitos, tipo de marca, refinamento, testes e guidelines, com mais de 1.400 logos de referência."
+    }
+  }
+}

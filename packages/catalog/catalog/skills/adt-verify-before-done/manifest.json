@@ -1,0 +1,32 @@
+{
+  "id": "adt-verify-before-done",
+  "name": "Verify Before Done",
+  "description": "Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for \"is this ready?\", verify, run checks, validate this.",
+  "version": "0.1.0",
+  "tags": [
+    "skill-md",
+    "forgekit",
+    "testing",
+    "verification",
+    "quality"
+  ],
+  "provider": "claude",
+  "editors": [
+    "claude-code"
+  ],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/verify-before-done.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-verify-before-done",
+  "translations": {
+    "pt-BR": {
+      "name": "Verificar Antes de Concluir",
+      "description": "Gate pré-entrega: matriz completa (lint, build, testes, cobertura, sonar, CI, sentry) ou modo rápido com PASS/FAIL/PARTIAL. Use para \"está pronto?\", verificar, rodar checks."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "adt-graphify",
+  "name": "Graphify",
+  "description": "Answer codebase, architecture and file-relationship questions via a graphify knowledge graph (query/path/explain), especially when graphify-out/ exists.",
+  "version": "0.1.0",
+  "tags": [
+    "skill-md",
+    "forgekit",
+    "codebase",
+    "knowledge-graph",
+    "onboarding"
+  ],
+  "provider": "claude",
+  "editors": [
+    "claude-code"
+  ],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/graphify.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-graphify",
+  "translations": {
+    "pt-BR": {
+      "name": "Graphify",
+      "description": "Responda perguntas sobre código, arquitetura e relações entre arquivos por meio de um grafo de conhecimento do graphify (query/path/explain), principalmente quando graphify-out/ existe."
+    }
+  }
+}

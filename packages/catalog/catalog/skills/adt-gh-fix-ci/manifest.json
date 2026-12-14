@@ -1,0 +1,33 @@
+{
+  "id": "adt-gh-fix-ci",
+  "name": "GitHub Fix CI",
+  "description": "Diagnose red, flaky or blocked PR checks: isolate the first real blocker from noise, read Actions logs, and fix failing checks on your own PR branch. Handles Buildkite and SonarCloud by reporting. Use when CI is red before merge.",
+  "version": "0.1.0",
+  "tags": [
+    "skill-md",
+    "forgekit",
+    "ci",
+    "git",
+    "debugging",
+    "github"
+  ],
+  "provider": "claude",
+  "editors": [
+    "claude-code"
+  ],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/gh-fix-ci.md"
+  },
+  "license": "Apache-2.0",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-gh-fix-ci",
+  "translations": {
+    "pt-BR": {
+      "name": "Corrigir CI do GitHub",
+      "description": "Diagnostique checks de PR vermelhos, instáveis ou bloqueados: isole o primeiro bloqueio real do ruído, leia os logs do Actions e corrija na sua branch. Use quando o CI está vermelho antes do merge."
+    }
+  }
+}
