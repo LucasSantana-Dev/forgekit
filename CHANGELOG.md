@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-14
+
 ### Added
 
 - feat(catalog): **15 public skills added** from the live harness: `repaint`, `identity-studio`, `logo-design`, `gh-fix-ci`, `verify-before-done`, `changelog-update`, `loop-engineer`, `dispatch`, `humanizer`, `graphify`, `three-man-team`, `debate`, `dep-sweep`, `grill-with-options`, `prototype`. Each has a pt-BR block and a collection reference; third-party license files are kept.
