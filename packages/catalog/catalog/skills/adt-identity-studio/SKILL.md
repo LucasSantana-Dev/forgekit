@@ -20,7 +20,7 @@ The workflow behind a 2026 design canvas whose owner called it the best frontend
 project had shipped. It turns "we only have a logo and a color" into a language
 that is unmistakably the product's, reviews every surface with the owner, records the
 decisions, and only then builds. The method is repaint's Gate 1
-([identity-language.md](../repaint/references/identity-language.md)); this composite adds the
+([identity-language.md](../adt-repaint/references/identity-language.md)); this composite adds the
 order, the gates between phases and the canvas practice. Phases 1 and 5 read repaint's
 references instead of invoking repaint, because repaint has no gate-only mode; Phase 7 invokes it.
 

@@ -84,7 +84,7 @@ Three agents run in parallel, each with a specific role:
 
 ## Dispatch Pattern
 
-See [references/dispatch-pattern.md](references/dispatch-pattern.md) for the pseudo-code invocation and parallel execution flow.
+See [references/dispatch-pattern.md](../../../../catalog/catalog/skills/adt-three-man-team/references/dispatch-pattern.md) for the pseudo-code invocation and parallel execution flow.
 
 **Result**: Complex feature planned, implemented, and validated in ~3 turns instead of 10+.
 

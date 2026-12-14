@@ -177,5 +177,5 @@ Cost: (2500 * 0.9 discount) + 300 + 200 = 2800 input equivalent, saves ~$0.005
 ## Related
 
 - [`packages/core/patterns/multi-model-routing.md`](./multi-model-routing.md) — task-based routing without cost focus
-- [`packages/core/patterns/prompting-discipline.md`](./prompting-discipline.md) — prompt structure that reduces iterations
+- [`packages/core/patterns/prompting-discipline.md`](../../../core/patterns/prompting-discipline.md) — prompt structure that reduces iterations
 - Session-budget standards (user-local; see your local AI-assistant standards dir) — cost governance for long-running sessions

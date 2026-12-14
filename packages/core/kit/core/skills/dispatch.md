@@ -96,7 +96,7 @@ Invoke any agent-box task script from this Mac session, or run an ad-hoc claude 
 
 ### Named tasks
 
-See [references/remote-tasks.md](references/remote-tasks.md) for the complete task alias table.
+See [references/remote-tasks.md](../../../../catalog/catalog/skills/adt-dispatch/references/remote-tasks.md) for the complete task alias table.
 
 ### Execution flow
 

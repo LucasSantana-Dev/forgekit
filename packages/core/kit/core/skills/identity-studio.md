@@ -20,7 +20,7 @@ The workflow behind a 2026 design canvas whose owner called it the best frontend
 project had shipped. It turns "we only have a logo and a color" into a language
 that is unmistakably the product's, reviews every surface with the owner, records the
 decisions, and only then builds. The method is repaint's Gate 1
-([identity-language.md](../repaint/references/identity-language.md)); this composite adds the
+([identity-language.md](../../../../catalog/catalog/skills/adt-repaint/references/identity-language.md)); this composite adds the
 order, the gates between phases and the canvas practice. Phases 1 and 5 read repaint's
 references instead of invoking repaint, because repaint has no gate-only mode; Phase 7 invokes it.
 
@@ -66,7 +66,7 @@ Skip for mark-only and direction chosen. Feeds Phase 3: mark files and usage rul
 ### Phase 3: Show two directions (design canvas | conditional)
 Build the two picked themes as directions A and B at both widths with real names and content
 (examples marked), same content in both. Canvas practice and scripts:
-[canvas-playbook.md](references/canvas-playbook.md). Both rejected: repaint's stop rule, back
+[canvas-playbook.md](../../../../catalog/catalog/skills/adt-identity-studio/references/canvas-playbook.md). Both rejected: repaint's stop rule, back
 to the board, run `repaint/scripts/check_brief.py`. Feeds Phase 4: the pick, quoted.
 **Done when:** the owner picks one in their own words.
 

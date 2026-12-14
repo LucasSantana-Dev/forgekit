@@ -125,7 +125,7 @@ The dispatch mechanism varies by tool:
 
 ### Reference Implementation
 
-See: [`packages/core/implementations/opencode/plugin/orchestrator.ts`](../packages/core/implementations/opencode/plugin/orchestrator.ts)
+See: [`packages/core/implementations/opencode/plugin/orchestrator.ts`](../../../../core/implementations/opencode/plugin/orchestrator.ts)
 
 ## OMC-Inspired Orchestration Patterns
 

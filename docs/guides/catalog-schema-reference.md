@@ -217,7 +217,7 @@ Common failure modes:
 
 ## See also
 
-- **[Authoring a skill](./authoring-a-skill.md)** — end-to-end for adding a new skill.
-- **[Authoring a hook](./authoring-a-hook.md)** — event semantics + matcher examples.
+- **[Authoring a skill](../../packages/catalog/docs/ADD_A_SKILL.md)** — end-to-end for adding a new skill.
+- **[Authoring a hook](./hooks.md)** — event semantics + matcher examples.
 - **[MCP servers](./mcp-servers.md)** — transport choice, gateway model, secrets.
 - **[Primitives](./primitives.md)** — Rules / Skills / Agents / Hooks decision tree.

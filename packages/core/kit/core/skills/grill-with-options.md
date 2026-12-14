@@ -36,9 +36,9 @@ Pick the mode from the request; if unclear, use `options`. Never ask the user wh
 | Mode | Use when | Replaces | Detail |
 |---|---|---|---|
 | `options` (default) | Forks are enumerable. Surface each as a bounded `AskUserQuestion` with 2-4 options (the owner prefers this). | this skill | this file |
-| `open` | Forks are not yet enumerable: vague plan, "grill me", "interview me". One question at a time, each with your GUESS. | `grill-me` | [mode-open.md](./references/mode-open.md) |
-| `docs` | A repo has `CONTEXT.md` / ADRs, or the user says "against our domain docs". Challenge the plan against the glossary, sharpen terms, flag term conflicts, update `CONTEXT.md` and ADRs inline per the ADR gate. | `grill-with-docs` | [mode-docs.md](./references/mode-docs.md), [CONTEXT-FORMAT.md](./references/CONTEXT-FORMAT.md), [ADR-FORMAT.md](./references/ADR-FORMAT.md) |
-| `explore` | The user is still shaping the solution: "brainstorm", rough notes. Divergent 2-3 approaches with trade-offs and a recommendation, constraints surfaced. | `brainstorming` | [mode-explore.md](./references/mode-explore.md) |
+| `open` | Forks are not yet enumerable: vague plan, "grill me", "interview me". One question at a time, each with your GUESS. | `grill-me` | [mode-open.md](../../../../catalog/catalog/skills/adt-grill-with-options/references/mode-open.md) |
+| `docs` | A repo has `CONTEXT.md` / ADRs, or the user says "against our domain docs". Challenge the plan against the glossary, sharpen terms, flag term conflicts, update `CONTEXT.md` and ADRs inline per the ADR gate. | `grill-with-docs` | [mode-docs.md](../../../../catalog/catalog/skills/adt-grill-with-options/references/mode-docs.md), [CONTEXT-FORMAT.md](../../../../catalog/catalog/skills/adt-grill-with-options/references/CONTEXT-FORMAT.md), [ADR-FORMAT.md](../../../../catalog/catalog/skills/adt-grill-with-options/references/ADR-FORMAT.md) |
+| `explore` | The user is still shaping the solution: "brainstorm", rough notes. Divergent 2-3 approaches with trade-offs and a recommendation, constraints surfaced. | `brainstorming` | [mode-explore.md](../../../../catalog/catalog/skills/adt-grill-with-options/references/mode-explore.md) |
 
 Read the mode's reference file before starting that mode. Modes combine: `open` or `docs` may switch to `options` for any fork that becomes enumerable; `explore` ends by handing a chosen direction to `plan`.
 

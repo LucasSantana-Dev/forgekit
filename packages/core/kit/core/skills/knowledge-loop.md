@@ -37,7 +37,7 @@ so capture and retrieval stop being separate manual acts.
 ## Workflow
 
 **Mount guard (required before any RAG/brain op, `standards/skill-authoring.md §mount-guard`):**
-run [references/mount-guard.sh](references/mount-guard.sh). If External HD is unmounted,
+run [references/mount-guard.sh](../../../../catalog/catalog/skills/adt-knowledge-loop/references/mount-guard.sh). If External HD is unmounted,
 surface `BLOCKED: External HD unmounted, RAG/vault unreachable` and halt; do not return
 empty recall as if the index were searched. In close mode the guard is per phase, see Close mode.
 In a cloud session the guard passes when a knowledge-brain clone is present; see Cloud sessions.
@@ -45,7 +45,7 @@ In a cloud session the guard passes when a knowledge-brain clone is present; see
 ### Phase 1 — Query (always)
 Invoke `/recall` (MCP: `rag_query(query="<topic>", top=5)`) with the user's question
 or the active task topic. For which knowledge source to route to, `recall` is canonical —
-see [references/recall-routing.md](references/recall-routing.md). If the user is asking a
+see [references/recall-routing.md](../../../../catalog/catalog/skills/adt-knowledge-loop/references/recall-routing.md). If the user is asking a
 recall question, return the answer immediately and skip Phase 2/3 unless they also asked to
 capture something.
 
@@ -55,7 +55,7 @@ capture something.
 Invoke `/sync-memories` with what was learned, decided, or built this session. Skip if
 the session was pure read/recall with no durable output. To classify what artifact to
 write (memory vs committed doc) and which tags apply, follow the decision tree in
-[references/graduation-gate.md](references/graduation-gate.md).
+[references/graduation-gate.md](../../../../catalog/catalog/skills/adt-knowledge-loop/references/graduation-gate.md).
 
 **Done when:** all memory files written to `~/.claude/memory/` (or project-local `memory/`) and registered in memory index — confirm via file listing + MEMORY.md pointer.
 
@@ -73,8 +73,8 @@ Invoke `handoff` to write a durable resume packet. Write it when work is in prog
 next action + file paths — confirm the path exists; or `(skipped: work continues)`.
 
 When memory or the graph changed this session, push to the knowledge-brain after Phase 4 —
-routing and stop conditions in [references/phase5-routing.md](references/phase5-routing.md),
-executed by [references/push-protocol.sh](references/push-protocol.sh).
+routing and stop conditions in [references/phase5-routing.md](../../../../catalog/catalog/skills/adt-knowledge-loop/references/phase5-routing.md),
+executed by [references/push-protocol.sh](../../../../catalog/catalog/skills/adt-knowledge-loop/references/push-protocol.sh).
 
 **Run `push-protocol.sh` yourself.** This line used to say a Stop hook ran it automatically;
 verified 2026-08-29, no hook references that script on any event, so nothing was pushing and
@@ -85,7 +85,7 @@ the loop; it does not push for you.
 
 There is no external drive, no `~/.claude/projects/*/memory` and no RAG index in a cloud
 container. The brain is still reachable when the `knowledge-brain` repo is attached to the
-session; [references/brain-path.sh](references/brain-path.sh) finds the clone (sibling of the
+session; [references/brain-path.sh](../../../../catalog/catalog/skills/adt-knowledge-loop/references/brain-path.sh) finds the clone (sibling of the
 repo, child of the cwd, `/home/user/knowledge-brain`, or `KNOWLEDGE_BRAIN_DIR`).
 
 - **Recall:** `rag_query` is local-only. Say `RAG: local-only, grep fallback` and search the
@@ -137,7 +137,7 @@ level; above 80% it also writes the handoff; it never ships, never prints SESSIO
 work continues. **Close**: only when the user's own message says wrap up, sign off, save and
 stop, close session, end session, or passes `--ship`. Above 85% with no user close phrase: run
 the checkpoint, write the handoff, and suggest close. **Recall**: a question only, Phase 1
-then stop. Detail: [references/mode-close.md](references/mode-close.md).
+then stop. Detail: [references/mode-close.md](../../../../catalog/catalog/skills/adt-knowledge-loop/references/mode-close.md).
 
 Close = Phases 1-4 above (Phase 3 only on weak hits), then push brain, then the SESSION CLOSE
 summary; with `--ship`, ship first. `--ship` means the flag or a close request that explicitly
