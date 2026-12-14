@@ -1,6 +1,6 @@
 ---
 name: first-pr
-description: 'Composite skill — land a safe first PR in an unfamiliar repo without rediscovery loops or guessing at conventions. Chains onboard-new-repo (architecture + scripts + CI scan) → context-pack (relevant files + standards + ADRs for the scoped change) → scope-and-execute (narrow the task) → test-driven-development (write failing test first) → pr-to-release (open the PR). Use the first time you contribute to a repo OR when an unfamiliar contributor needs a guided first change. Use when I just cloned a repo and want a first contribution.'
+description: 'Composite skill, land a safe first PR in an unfamiliar repo without rediscovery loops or guessing at conventions. Chains onboard-new-repo (architecture + scripts + CI scan) → context-pack (relevant files + standards + ADRs for the scoped change) → scope-and-execute (narrow the task) → test-driven-development (write failing test first) → pr-to-release (open the PR). Use the first time you contribute to a repo OR when an unfamiliar contributor needs a guided first change. Use when I just cloned a repo and want a first contribution.'
 user-invocable: true
 auto-invoke: '"first PR in <repo>", "I just cloned X", "what''s a safe first change", new-repo detection on first non-trivial work'
 metadata:
@@ -23,7 +23,7 @@ first PR matches the repo's conventions instead of fighting them.
 
 ## Workflow
 
-### Phase 1 — Onboard (always)
+### Phase 1, Onboard (always)
 Invoke `onboard-new-repo`. Required outputs:
 - Architecture summary (1 paragraph)
 - Build / test / lint commands
@@ -36,7 +36,7 @@ Invoke `onboard-new-repo`. Required outputs:
 Save outputs to `~/.claude/handoffs/<repo>/onboarding.md` so this phase never
 needs to repeat for the same repo.
 
-### Phase 2 — Pick a safe scope (always)
+### Phase 2, Pick a safe scope (always)
 If the user has not specified a change, suggest one from:
 - A typo / doc fix flagged by spell/lint
 - A test that documents existing behavior (no behavior change)
@@ -47,20 +47,20 @@ Refuse to scope a first PR as: refactor, dependency bump, architectural change,
 or anything spanning >3 files. Surface to user: "First PRs should be ≤3 files
 and have an obvious blast radius. Want to pick something smaller?"
 
-### Phase 3 — Context pack (always, before any edit)
+### Phase 3, Context pack (always, before any edit)
 Invoke `context-pack` scoped to the target files + their callers + any rules
 in `.claude/standards/`, `CLAUDE.md`, or `docs/adr/` that govern the area.
 
 Token budget cap: 6k tokens. If retrieval exceeds the cap, narrow scope further
 before continuing.
 
-### Phase 4 — Scope and execute
+### Phase 4, Scope and execute
 Invoke `scope-and-execute` with the change framed as a one-line goal:
 "Change <file>:<symbol> to <new behavior> so that <consumer> no longer <issue>."
 
-If the goal cannot fit in one line: scope is too big — return to Phase 2.
+If the goal cannot fit in one line: scope is too big, return to Phase 2.
 
-### Phase 5 — Test-driven (mandatory for first PRs)
+### Phase 5, Test-driven (mandatory for first PRs)
 Invoke `test-driven-development`:
 1. Write a failing test that asserts the desired behavior
 2. Run the test, confirm it fails for the right reason
@@ -70,7 +70,7 @@ Invoke `test-driven-development`:
 Refuse to skip this phase for a first PR. Even doc-only changes get a smoke
 check that the rendered output still parses.
 
-### Phase 6 — Pre-flight checks (always)
+### Phase 6, Pre-flight checks (always)
 Run the repo's own commands as discovered in Phase 1:
 - Lint (`npm run lint` / `pnpm lint` / `ruff` / detected equivalent)
 - Type check (`tsc --noEmit` / `mypy` / equivalent)
@@ -80,7 +80,7 @@ Run the repo's own commands as discovered in Phase 1:
 If ANY check fails: fix before opening the PR. Never open a red PR for a first
 contribution.
 
-### Phase 7 — Open the PR
+### Phase 7, Open the PR
 Detect base-branch model:
 - If `release` branch exists → invoke `/pr-to-release` (handles full chain
   including CodeRabbit waits and CHANGELOG entry)
@@ -93,7 +93,7 @@ Title and body follow the conventions detected in Phase 1. Body must include:
   apply a lighter touch for unfamiliarity but a heavier touch for convention
   mismatch
 
-### Phase 8 — Capture the onboarding (always)
+### Phase 8, Capture the onboarding (always)
 Invoke `knowledge-loop` to save a durable memory:
 - Repo name
 - Architecture summary from Phase 1
@@ -117,7 +117,7 @@ This way subsequent sessions in this repo skip Phase 1.
 ## Reconciliation
 
 ```
-FIRST PR — <repo>
+FIRST PR, <repo>
   Onboarding:      saved to handoffs/<repo>/onboarding.md
   Scope:           <one-line goal>
   Files touched:   <N> (≤3 enforced)
@@ -143,6 +143,6 @@ FIRST PR — <repo>
 
 ## Pairs with
 
-- `/onboard-new-repo` — used internally; standalone if no PR is intended
-- `/pr-to-release` — Phase 7 delegates to it when release branch exists
-- `/knowledge-loop` — Phase 8 ensures the onboarding cost is paid once
+- `/onboard-new-repo`, used internally; standalone if no PR is intended
+- `/pr-to-release`, Phase 7 delegates to it when release branch exists
+- `/knowledge-loop`, Phase 8 ensures the onboarding cost is paid once

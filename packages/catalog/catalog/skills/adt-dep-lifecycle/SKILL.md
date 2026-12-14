@@ -1,6 +1,6 @@
 ---
 name: dep-lifecycle
-description: Full dependency lifecycle composite — audit known vulnerabilities, triage by severity and breaking-change risk, upgrade targeted packages, verify tests pass, ship PR. Use monthly, before releases, or when dependency alerts are stacking. Never do a blanket upgrade; always triage first. Use to update dependencies, bump deps, or audit dependencies.
+description: Full dependency lifecycle composite, audit known vulnerabilities, triage by severity and breaking-change risk, upgrade targeted packages, verify tests pass, ship PR. Use monthly, before releases, or when dependency alerts are stacking. Never do a blanket upgrade; always triage first. Use to update dependencies, bump deps, or audit dependencies.
 triggers:
   - dep lifecycle
   - dependency audit
@@ -16,12 +16,12 @@ Full dependency lifecycle: audit → triage → upgrade → verify → ship.
 
 ## Phases
 
-### Phase 1 — Audit
+### Phase 1, Audit
 Run the scanner: `npm audit --json` (Node), `pip-audit` (Python), `cargo audit` (Rust).
 Fetch open dependency PRs: `gh pr list --label "dependencies" --json number,title,headRefName`.
 Output: vulnerabilities ranked by severity + stale packages by version lag.
 
-### Phase 2 — Triage
+### Phase 2, Triage
 
 | Class | Trigger | Action |
 |---|---|---|
@@ -32,14 +32,14 @@ Output: vulnerabilities ranked by severity + stale packages by version lag.
 
 Skip any dependency where the vulnerable API is provably not called (grep for usage; zero hits → dismiss).
 
-### Phase 3 — Upgrade (targeted, not blanket)
+### Phase 3, Upgrade (targeted, not blanket)
 Upgrade each targeted package individually. Run a smoke check after each upgrade.
 Do NOT run `npm update` or `pip install --upgrade-all`.
 
-### Phase 4 — Verify
+### Phase 4, Verify
 Run full quality gates. If tests fail after an upgrade: isolate → revert → open follow-up issue. Do not block the whole sweep for one hard upgrade.
 
-### Phase 5 — Ship
+### Phase 5, Ship
 - **Patches + minors:** one PR with all low-risk upgrades
 - **Majors:** one PR per major (separate review context)
 
@@ -48,7 +48,7 @@ PR title: `chore(deps): bump <package(s)> to <version(s)>`
 ## Reconciliation
 
 ```
-DEP LIFECYCLE — <date>
+DEP LIFECYCLE, <date>
 
 Phase 1 Audit:   N vulnerabilities, M stale packages ✅
 Phase 2 Triage:  X critical/high, Y routine, Z dismissed ✅

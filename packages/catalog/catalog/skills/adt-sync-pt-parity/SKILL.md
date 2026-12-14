@@ -26,10 +26,10 @@ The skill will:
 
 1. Identify each file in the EN canonical repo.
 2. Copy to the corresponding path in the PT mirror.
-3. **Parse the frontmatter** — extract the closing `---` line number.
+3. **Parse the frontmatter**, extract the closing `---` line number.
 4. **Insert after frontmatter**:
    ```markdown
-   > **Tradução pendente** — conteúdo em inglês, aguardando tradução para pt-BR. Contribute to [ai-dev-toolkit-pt-br](https://github.com/LucasSantana-Dev/ai-dev-toolkit-pt-br/issues).
+   > **Tradução pendente**, conteúdo em inglês, aguardando tradução para pt-BR. Contribute to [ai-dev-toolkit-pt-br](https://github.com/LucasSantana-Dev/ai-dev-toolkit-pt-br/issues).
    ```
 5. Create a feature branch (`feature/skill-sync-pt-parity`) in both EN and PT repos.
 6. Commit the changes in both repos.
@@ -50,10 +50,10 @@ After closing --- → VALID (validator passes, content renders)
 
 ### What NOT to do
 
-❌ **WRONG** (causes validator failure — see [commit 5c899ef](https://github.com/LucasSantana-Dev/ai-dev-toolkit-pt-br/commit/5c899ef)):
+❌ **WRONG** (causes validator failure, see [commit 5c899ef](https://github.com/LucasSantana-Dev/ai-dev-toolkit-pt-br/commit/5c899ef)):
 
 ```markdown
-> **Tradução pendente** — conteúdo em inglês...
+> **Tradução pendente**, conteúdo em inglês...
 
 ---
 name: example
@@ -69,7 +69,7 @@ name: example
 description: ...
 ---
 
-> **Tradução pendente** — conteúdo em inglês...
+> **Tradução pendente**, conteúdo em inglês...
 ```
 
 ## Example Invocation
@@ -86,8 +86,8 @@ Target: /Volumes/External\ HD/Desenvolvimento/ai-dev-toolkit-pt-br
 
 The skill creates:
 
-1. **pt-br repo** — 3 new files with blockquote + frontmatter structure, PR ready.
-2. **EN repo** — metadata commit (optional, if file list needs documentation).
+1. **pt-br repo**, 3 new files with blockquote + frontmatter structure, PR ready.
+2. **EN repo**, metadata commit (optional, if file list needs documentation).
 
 ## Optional: Helper Script
 
@@ -110,4 +110,4 @@ The script will:
 
 - Bilingual parity skill: `bilingual-readme-sync`
 - PT repo: [ai-dev-toolkit-pt-br](https://github.com/LucasSantana-Dev/ai-dev-toolkit-pt-br)
-- Recent syncs: PR #10, #11 on pt-br repo (PRs #69–#70 on EN repo)
+- Recent syncs: PR #10, #11 on pt-br repo (PRs #69-#70 on EN repo)

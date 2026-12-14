@@ -178,7 +178,7 @@ Config: @${CLAUDE_PLUGIN_ROOT}/config/rules.json
 
 ## Organization Patterns
 
-### Flat Structure (5–15 commands)
+### Flat Structure (5-15 commands)
 
 ```
 .claude/commands/

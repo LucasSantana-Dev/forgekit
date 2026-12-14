@@ -1,7 +1,7 @@
 {
   "id": "adt-context-hygiene",
   "name": "Context Hygiene",
-  "description": "Keep sessions focused and efficient — prune stale outputs, preserve active state, recommend compaction",
+  "description": "Keep sessions focused and efficient, prune stale outputs, preserve active state, recommend compaction",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -28,7 +28,7 @@
   "translations": {
     "pt-BR": {
       "name": "Context Hygiene",
-      "description": "Mantenha sessões focadas e eficientes — remova outputs obsoletos, preserve estado ativo, compacte grandes blocos de texto."
+      "description": "Mantenha sessões focadas e eficientes, remova outputs obsoletos, preserve estado ativo, compacte grandes blocos de texto."
     }
   }
 }

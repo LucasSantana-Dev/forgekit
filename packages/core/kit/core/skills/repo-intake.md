@@ -11,15 +11,15 @@ triggers:
 
 # Repo Intake
 
-Read local docs, detect the stack, summarize the structure, and flag blockers — before touching any code.
+Read local docs, detect the stack, summarize the structure, and flag blockers, before touching any code.
 
 ## Steps
 
-1. **Read local instructions** — check README.md, AGENTS.md, CLAUDE.md, CONTRIBUTING.md
-2. **Detect the stack** — scan package manifests, lockfiles, Dockerfiles, CI configs
-3. **Map the structure** — identify entrypoints, source layout, test directories, scripts
-4. **List primary commands** — run, test, build, lint, deploy (only what actually exists)
-5. **Flag blockers** — missing env files, auth, broken deps, unclear setup steps
+1. **Read local instructions**, check README.md, AGENTS.md, CLAUDE.md, CONTRIBUTING.md
+2. **Detect the stack**, scan package manifests, lockfiles, Dockerfiles, CI configs
+3. **Map the structure**, identify entrypoints, source layout, test directories, scripts
+4. **List primary commands**, run, test, build, lint, deploy (only what actually exists)
+5. **Flag blockers**, missing env files, auth, broken deps, unclear setup steps
 
 ## Output
 

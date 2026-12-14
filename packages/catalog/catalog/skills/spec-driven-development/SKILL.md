@@ -10,7 +10,7 @@ description: >-
 
 > Write the spec first. The agent writes the code. Both are working from the same source of truth.
 
-**See also:** `spec-driven-develop` operationalizes this pattern as a composite skill — it chains this harness's actual sub-skills (specify, clarify, plan, tasks, implement, verify) instead of describing the pattern in the abstract. Use it as the concrete entry point once you've internalized the "why" here.
+**See also:** `spec-driven-develop` operationalizes this pattern as a composite skill, it chains this harness's actual sub-skills (specify, clarify, plan, tasks, implement, verify) instead of describing the pattern in the abstract. Use it as the concrete entry point once you've internalized the "why" here.
 
 ## The Problem
 
@@ -20,7 +20,7 @@ The second problem: agents working in parallel on the same feature have no share
 
 ## The Pattern
 
-Spec Driven Development (SDD) places a machine-readable spec at the center of the workflow. The spec is written first, agents are grounded to it, and code that diverges from it is wrong — not just different.
+Spec Driven Development (SDD) places a machine-readable spec at the center of the workflow. The spec is written first, agents are grounded to it, and code that diverges from it is wrong, not just different.
 
 ### Three Roles the Spec Plays
 
@@ -135,7 +135,7 @@ When agents work in parallel, the spec is the contract that prevents drift:
 Both agents are grounded to the same field names, types, and error shapes.
 ```
 
-If Agent A returns `{ invoice_id: string }` but Agent B expects `{ invoiceId: string }`, the spec catches the conflict — not integration tests at 2am.
+If Agent A returns `{ invoice_id: string }` but Agent B expects `{ invoiceId: string }`, the spec catches the conflict, not integration tests at 2am.
 
 ### Spec Fidelity Checks
 
@@ -149,7 +149,7 @@ Build verification into your workflow:
 For TypeScript projects, derive types from the spec rather than duplicating them:
 
 ```typescript
-// billing.types.ts — generated from or directly references billing.spec.md
+// billing.types.ts, generated from or directly references billing.spec.md
 // When spec changes, types change. When types change without spec change → flag it.
 ```
 
@@ -162,7 +162,7 @@ Specs are not frozen. Requirements change. The rule is:
 3. Implement the code change
 4. Never let code diverge silently
 
-A spec that lags behind the code is worse than no spec — it actively misleads agents.
+A spec that lags behind the code is worse than no spec, it actively misleads agents.
 
 ## Spec Granularity
 

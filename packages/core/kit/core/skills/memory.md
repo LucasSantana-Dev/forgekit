@@ -20,7 +20,7 @@ Sync important context to persistent storage so future sessions start informed.
 | **Decisions**   | Architecture choices, API design, naming conventions | `.agents/memory/decisions.md`   |
 | **Preferences** | Code style, commit format, PR template               | `.agents/memory/preferences.md` |
 | **Blockers**    | Known issues, dependency constraints, quirks         | `.agents/memory/blockers.md`    |
-| **Episodic**    | Timestamped event log — what happened and why        | `.agents/memory/episodes.md`    |
+| **Episodic**    | Timestamped event log, what happened and why        | `.agents/memory/episodes.md`    |
 | **Semantic**    | Domain concepts, entity relationships, glossary      | `.agents/memory/semantic.md`    |
 
 ## What to Remember
@@ -47,12 +47,12 @@ Sync important context to persistent storage so future sessions start informed.
 Record significant events with context so future sessions can learn from them:
 
 ```markdown
-## 2026-04-10 — Auth middleware rewrite
+## 2026-04-10, Auth middleware rewrite
 
 - **What**: Replaced JWT validation middleware with JWKS-based approach
 - **Why**: Compliance requirement from legal (session token storage)
 - **Outcome**: 3 tests added, all green, deployed to staging
-- **Gotcha**: `validateToken()` now async — callers needed await
+- **Gotcha**: `validateToken()` now async, callers needed await
 ```
 
 ## Semantic Memory Pattern
@@ -78,8 +78,8 @@ Store domain knowledge and entity relationships:
 ## Rules
 
 - Write memory at session end, not continuously
-- Keep entries concise — one line per decision, dated entries for episodes
+- Keep entries concise, one line per decision, dated entries for episodes
 - Date-stamp all entries for staleness detection
 - Remove entries that are no longer true
-- Memory is supplementary — the codebase is the source of truth
+- Memory is supplementary, the codebase is the source of truth
 - Never store credentials, tokens, or secrets in memory files

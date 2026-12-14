@@ -1,6 +1,6 @@
 ---
 name: context-hygiene
-description: Keep sessions focused and efficient — prune stale outputs, preserve active state, recommend compaction. Use to clean context when a session is bloated or too long, to prune a session, or before you switch task.
+description: Keep sessions focused and efficient, prune stale outputs, preserve active state, recommend compaction. Use to clean context when a session is bloated or too long, to prune a session, or before you switch task.
 triggers:
   - clean context
   - session bloated
@@ -15,10 +15,10 @@ Identify what must stay active, mark stale outputs for removal, and decide wheth
 
 ## Steps
 
-1. **Identify active state** — current task, files, decisions that must be preserved
-2. **Mark stale content** — completed threads, resolved questions, old tool outputs
-3. **Decide action** — compact current session or recommend a fresh session
-4. **Preserve explicitly** — write down active task state before any pruning
+1. **Identify active state**, current task, files, decisions that must be preserved
+2. **Mark stale content**, completed threads, resolved questions, old tool outputs
+3. **Decide action**, compact current session or recommend a fresh session
+4. **Preserve explicitly**, write down active task state before any pruning
 
 ## Output
 

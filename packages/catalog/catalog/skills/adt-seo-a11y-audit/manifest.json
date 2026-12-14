@@ -1,7 +1,7 @@
 {
   "id": "adt-seo-a11y-audit",
   "name": "SEO A11y Audit",
-  "description": "Composite skill — full SEO + Accessibility audit of a website or webapp in one workflow. Chains audit-website (squirrelscan SEO + tech + perf scan) + seo-audit (SEO framing) + playwright-best-practices (axe-core a11y) + repaint (design-system accessibility patterns) → reconciled severity-ranked report split by SEO vs A11y vs Both. Use for periodic site health checks, pre-launch audits, or when search rankings drop.",
+  "description": "Composite skill, full SEO + Accessibility audit of a website or webapp in one workflow. Chains audit-website (squirrelscan SEO + tech + perf scan) + seo-audit (SEO framing) + playwright-best-practices (axe-core a11y) + repaint (design-system accessibility patterns) → reconciled severity-ranked report split by SEO vs A11y vs Both. Use for periodic site health checks, pre-launch audits, or when search rankings drop.",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "SEO A11y Audit",
-      "description": "Skill composta — audit completo de SEO + acessibilidade de site ou webapp em um workflow. Encadeia audit-website + seo-audit + axe-core + repaint, reconciliado em relatório ranqueado por severidade dividido em SEO / A11y / Ambos."
+      "description": "Skill composta, audit completo de SEO + acessibilidade de site ou webapp em um workflow. Encadeia audit-website + seo-audit + axe-core + repaint, reconciliado em relatório ranqueado por severidade dividido em SEO / A11y / Ambos."
     }
   }
 }

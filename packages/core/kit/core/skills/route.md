@@ -24,12 +24,12 @@ Eliminate ambiguity when a task could fit multiple skills or agents. Route makes
 
 ## Decision Protocol
 
-1. **Parse intent** — Extract primary verb (implement, fix, refactor, test, deploy, document, review) and object (code, config, feature, test, docs, infra).
-2. **Check skill inventory** — Query `~/.claude/skills/` dirs + `/kit/core/skills/` for matching trigger keywords.
-3. **Score matches** — Confidence based on trigger word overlap + description relevance.
-4. **High confidence (≥0.85)** — Fire the skill immediately, no additional input.
-5. **Medium confidence (0.65–0.84)** — Run `recall` to pull context, then decide.
-6. **Low confidence (<0.65)** — Ask user for clarification or suggest top 3 candidates.
+1. **Parse intent**, Extract primary verb (implement, fix, refactor, test, deploy, document, review) and object (code, config, feature, test, docs, infra).
+2. **Check skill inventory**, Query `~/.claude/skills/` dirs + `/kit/core/skills/` for matching trigger keywords.
+3. **Score matches**, Confidence based on trigger word overlap + description relevance.
+4. **High confidence (≥0.85)**, Fire the skill immediately, no additional input.
+5. **Medium confidence (0.65-0.84)**, Run `recall` to pull context, then decide.
+6. **Low confidence (<0.65)**, Ask user for clarification or suggest top 3 candidates.
 
 ## Output
 
@@ -58,12 +58,12 @@ Output: "Multiple fits. Suggest: 1) `turborepo` (monorepo structure), 2) `ci-wat
 
 - If the request maps to two composites with equal weight → surface both and ask; do not pick silently.
 - If no skill fits → fall back to `plan` (it handles the general "figure out what to do next" shape).
-- Do not route to a composite when a simpler single skill is clearly sufficient — composite overhead is only warranted when the chain is necessary.
+- Do not route to a composite when a simpler single skill is clearly sufficient, composite overhead is only warranted when the chain is necessary.
 
 ## Memory Hooks
 
 - Read memory if the request touches a domain with prior decisions (auth, CI, release pipeline) to confirm the routing is still correct.
-- No write — routing decisions are ephemeral and not worth persisting.
+- No write, routing decisions are ephemeral and not worth persisting.
 
 ## References
 

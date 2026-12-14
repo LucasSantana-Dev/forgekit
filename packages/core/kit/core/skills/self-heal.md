@@ -1,6 +1,6 @@
 ---
 name: self-heal
-description: Autonomous error recovery — detect failures, diagnose root cause, apply fixes, and resume without stopping. Use to auto-recover and retry when an agent is stuck, a loop failure repeats, or you need to recover from an error.
+description: Autonomous error recovery, detect failures, diagnose root cause, apply fixes, and resume without stopping. Use to auto-recover and retry when an agent is stuck, a loop failure repeats, or you need to recover from an error.
 triggers:
   - self-heal
   - self heal
@@ -13,7 +13,7 @@ triggers:
 
 # Self-Heal
 
-Recover autonomously from failures. Diagnose before retrying — blind retries waste tokens and amplify mistakes.
+Recover autonomously from failures. Diagnose before retrying, blind retries waste tokens and amplify mistakes.
 
 ## Recovery Decision Tree
 
@@ -33,8 +33,8 @@ Error detected
 
 ## Retry Rules
 
-- **Transient** (HTTP 5xx, rate limit 429, network timeout): retry after 1s, 4s, 16s — then fail
-- **Deterministic** (validation error, type mismatch): fix the root cause first — retrying without a fix wastes budget
+- **Transient** (HTTP 5xx, rate limit 429, network timeout): retry after 1s, 4s, 16s, then fail
+- **Deterministic** (validation error, type mismatch): fix the root cause first, retrying without a fix wastes budget
 - **Max retries**: 3 per error type per phase; consecutive failures in same phase → escalate tier or stop
 
 ## Checkpoint Pattern
@@ -52,15 +52,15 @@ Before any risky operation, save state so recovery can resume:
 }
 ```
 
-On failure, reload checkpoint and skip completed steps — do not repeat work.
+On failure, reload checkpoint and skip completed steps, do not repeat work.
 
 ## Diagnose Before Fixing
 
 Never patch without understanding:
 
-1. Read the full error — stack trace, exit code, stderr
+1. Read the full error, stack trace, exit code, stderr
 2. Reproduce in isolation (smallest failing case)
-3. Form one hypothesis — what is wrong and why?
+3. Form one hypothesis, what is wrong and why?
 4. Test the hypothesis with a targeted check (log, assertion, type check)
 5. Fix exactly what the evidence shows
 6. Verify the fix resolves the error AND does not break adjacent tests
@@ -69,7 +69,7 @@ Never patch without understanding:
 
 When context is exhausted mid-task:
 
-1. Summarize completed work → 3–5 bullet points
+1. Summarize completed work → 3-5 bullet points
 2. Save summary + checkpoint to `.agents/plans/recovery-<timestamp>.md`
 3. Start a fresh context with the summary as preamble
 4. Resume from the last saved checkpoint
@@ -81,13 +81,13 @@ When context is exhausted mid-task:
 | 1       | Retry same tier                                    |
 | 2       | Switch model within tier                           |
 | 3       | Escalate to next tier (sonnet → opus → fable)      |
-| 4       | Pause — surface blocker to human with full context |
+| 4       | Pause, surface blocker to human with full context |
 
 ## What NOT to Auto-Heal
 
 - Hard blocks: `rm -rf`, schema drops, force push to main
 - Security failures: don't lower validation to make tests pass
-- Ambiguous requirements: if the spec is unclear, ask — don't guess and continue
+- Ambiguous requirements: if the spec is unclear, ask, don't guess and continue
 
 ## Output
 

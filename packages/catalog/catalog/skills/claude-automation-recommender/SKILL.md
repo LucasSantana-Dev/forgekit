@@ -222,7 +222,7 @@ disable-model-invocation: true  # for user-only
 
 ### When to Recommend Skills
 
-- Document generation (docx, xlsx, pptx, pdf — also in plugins)
+- Document generation (docx, xlsx, pptx, pdf, also in plugins)
 - Frequently repeated prompts or workflows
 - Project-specific tasks with arguments
 - Applying templates or scripts to tasks (skills can bundle supporting files)
@@ -230,9 +230,9 @@ disable-model-invocation: true  # for user-only
 - Workflows that should run in isolation (`context: fork`)
 
 **Invocation control:**
-- `disable-model-invocation: true` — User-only (for side effects: deploy, commit, send)
-- `user-invocable: false` — Claude-only (for background knowledge)
-- Default (omit both) — Both can invoke
+- `disable-model-invocation: true`, User-only (for side effects: deploy, commit, send)
+- `user-invocable: false`, Claude-only (for background knowledge)
+- Default (omit both), Both can invoke
 
 ### When to Recommend Hooks
 - Repetitive post-edit actions (formatting, linting)

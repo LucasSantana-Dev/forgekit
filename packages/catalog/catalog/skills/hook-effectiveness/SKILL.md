@@ -72,7 +72,7 @@ shim. Otherwise read existing log:
 ```bash
 TIMING_LOG="$HOME/.claude/hooks-timing.log"
 if [ ! -f "$TIMING_LOG" ]; then
-  echo "First run: enabling hook timing. Setup writes to settings.json — confirm."
+  echo "First run: enabling hook timing. Setup writes to settings.json, confirm."
   # Wrap each hook command in `time-hook.sh <real-command>` that records timing
   # to $TIMING_LOG before executing. (One-time bootstrap, not run every audit.)
 fi
@@ -122,7 +122,7 @@ tail -200 "$HOME/.claude/tool-failures.log" 2>/dev/null \
 |---|---|---|
 | Wired but never fired (last 7d) | HIGH | Check matcher, may be misconfigured |
 | Fires + non-zero exit >5% of time | HIGH | Failing silently; investigate |
-| Fires + p95 latency >2s | HIGH | Slowing every prompt/tool — must optimize |
+| Fires + p95 latency >2s | HIGH | Slowing every prompt/tool, must optimize |
 | Fires + zero output >90% of time | MEDIUM | Likely useless; consider unwiring |
 | Fires + outputs same systemMessage repeatedly (turn-counter spam) | MEDIUM | Tighten dedupe |
 | Wired and quiet (low fires, no errors) | INFO | Working as expected |
@@ -130,29 +130,29 @@ tail -200 "$HOME/.claude/tool-failures.log" 2>/dev/null \
 ### 6. Output
 
 ```
-HOOK EFFECTIVENESS REPORT — last 7 days
+HOOK EFFECTIVENESS REPORT, last 7 days
 
 Hooks wired:        13
 Hooks fired ≥1x:    11
 Hooks never fired:  2
-  - sessionend-rag-sync.sh (matcher * SessionEnd) — possible hook event mismatch
-  - automation-orchestrator.sh — UNWIRED on disk; not in settings.json
+  - sessionend-rag-sync.sh (matcher * SessionEnd), possible hook event mismatch
+  - automation-orchestrator.sh, UNWIRED on disk; not in settings.json
 
 HIGH severity (2):
-  turn-counter.sh — fired 487× in 1 session, output spam every 10 turns
+  turn-counter.sh, fired 487× in 1 session, output spam every 10 turns
                     Already fixed 2026-05-08 (commit 04ec576). Re-run report next week.
   
-  auto-context-pack.sh — exit=124 (timeout) 14% of fires
+  auto-context-pack.sh, exit=124 (timeout) 14% of fires
                     p95 latency 11.4s (timeout 15s). Reduce budget or raise timeout.
 
 MEDIUM (1):
-  protect-files.sh — fired 230×, blocked 0 edits, no output
+  protect-files.sh, fired 230×, blocked 0 edits, no output
                     Working but maybe over-broad matcher. Audit matcher.
 
 INFO (8):
   rtk-rewrite, autorecall-hook, repeat-read-guard, reindex-hook,
   pre-compact-summary, post-compact-reset, sessionstart-aggregate,
-  sessionstart-drift-reindex — all firing, low latency, healthy
+  sessionstart-drift-reindex, all firing, low latency, healthy
 ```
 
 ### 7. Apply quick fixes

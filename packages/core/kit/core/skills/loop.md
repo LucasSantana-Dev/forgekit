@@ -1,6 +1,6 @@
 ---
 name: loop
-description: Default execution rhythm — inspect → act → verify → checkpoint — applied iteratively until the task is done or a clear blocker emerges. Use when working through a known plan, draining a queue (PRs, issues, dependency bumps), or executing a multi-step recipe where each step's output informs the next. Each iteration must produce a concrete artifact (commit, comment, decision) and a one-line state update. Stop on first unrecoverable error rather than retrying blindly. Pair with `ship` for merge-bound work and `handoff` if budget runs out mid-loop.
+description: Default execution rhythm, inspect → act → verify → checkpoint, applied iteratively until the task is done or a clear blocker emerges. Use when working through a known plan, draining a queue (PRs, issues, dependency bumps), or executing a multi-step recipe where each step's output informs the next. Each iteration must produce a concrete artifact (commit, comment, decision) and a one-line state update. Stop on first unrecoverable error rather than retrying blindly. Pair with `ship` for merge-bound work and `handoff` if budget runs out mid-loop.
 triggers:
   - loop
   - execute this plan
@@ -35,11 +35,11 @@ Stop and re-route if:
 
 ## Stuck protocol
 
-If the same task has been attempted >2 times without measurable progress, emit: "Stuck: [task], attempt N, last blocker: [X]." Switch to a different approach or tool. After 2 approach switches fail without progress, escalate to the user — do not keep cycling silently.
+If the same task has been attempted >2 times without measurable progress, emit: "Stuck: [task], attempt N, last blocker: [X]." Switch to a different approach or tool. After 2 approach switches fail without progress, escalate to the user, do not keep cycling silently.
 
 ## Parallel mode
 
-If a `Monitor` task is running (CI settle, build, long test), do NOT busy-wait. Pick up an independent priority — refactor a different file, draft a memory note, answer an open review thread — and resume the original loop when the monitor fires its event.
+If a `Monitor` task is running (CI settle, build, long test), do NOT busy-wait. Pick up an independent priority, refactor a different file, draft a memory note, answer an open review thread, and resume the original loop when the monitor fires its event.
 
 Rule: at most one Monitor active per loop; otherwise events collide.
 

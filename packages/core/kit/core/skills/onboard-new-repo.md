@@ -1,6 +1,6 @@
 ---
 name: onboard-new-repo
-description: Composite skill — first-touch workflow for an unfamiliar repo. Chains adt-repo-intake (understand) → audit-deep (health check) → config-drift-detect (gate audit) → init (CLAUDE.md if missing) → fewer-permission-prompts (prune permission noise). Use when entering a new repo for the first time, taking over from another developer, or after a major repo restructure.
+description: Composite skill, first-touch workflow for an unfamiliar repo. Chains adt-repo-intake (understand) → audit-deep (health check) → config-drift-detect (gate audit) → init (CLAUDE.md if missing) → fewer-permission-prompts (prune permission noise). Use when entering a new repo for the first time, taking over from another developer, or after a major repo restructure.
 triggers:
   - onboard-new-repo
   - first-touch-on-unknown-repo
@@ -23,7 +23,7 @@ make changes.
 
 ## Workflow
 
-### Phase 1 — Understand (always)
+### Phase 1, Understand (always)
 Invoke `adt-repo-intake` for the structural picture:
 - Languages + frameworks detected
 - Entry points (CLI, server, lib)
@@ -31,7 +31,7 @@ Invoke `adt-repo-intake` for the structural picture:
 - Build / dev / test commands
 - Workspace layout (monorepo? single?)
 
-### Phase 2 — Health check (always)
+### Phase 2, Health check (always)
 Invoke `audit-deep` for the across-the-board state:
 - Test count vs proportionality
 - Coverage vs threshold
@@ -43,7 +43,7 @@ Invoke `audit-deep` for the across-the-board state:
 This catches "this repo is in rough shape" up front so you don't merge into it
 blind.
 
-### Phase 3 — Gate audit (always)
+### Phase 3, Gate audit (always)
 Invoke `config-drift-detect` to surface gates that conflict with sane defaults:
 - Coverage thresholds incompatible with proportionality
 - TypeScript strictness vs codebase reality
@@ -52,18 +52,18 @@ Invoke `config-drift-detect` to surface gates that conflict with sane defaults:
 
 Output: ranked list of gate adjustments with effort estimates.
 
-### Phase 4 — Bootstrap CLAUDE.md (if missing)
+### Phase 4, Bootstrap CLAUDE.md (if missing)
 If no `CLAUDE.md` at repo root:
 - Invoke `init` to generate one from the codebase
 - Include: build commands, test commands, key conventions, project structure
 - Stage but don't commit (let user review first)
 
-### Phase 5 — Permission prune (if `.claude/settings.json` exists)
+### Phase 5, Permission prune (if `.claude/settings.json` exists)
 Invoke `fewer-permission-prompts` to scan recent transcripts and propose an
 allowlist of routine tool calls (Bash patterns, MCP tools) that should auto-allow.
 Reduces friction in the first day of work.
 
-### Phase 6 — Save the briefing
+### Phase 6, Save the briefing
 - Write a memory note `~/.claude/projects/<slug>/memory/repo_briefing.md` with the
   Phase 1-3 summary so future sessions in this repo bootstrap faster
 - Update `MEMORY.md` index
@@ -72,7 +72,7 @@ Reduces friction in the first day of work.
 
 Single onboarding brief:
 ```
-ONBOARDING — <repo> @ <branch>
+ONBOARDING, <repo> @ <branch>
 
 Stack:           <languages, frameworks>
 Layout:          <monorepo / single / workspace>
@@ -109,7 +109,7 @@ Recommended first move:
 - Repo is not a git repo → minimal brief, recommend `git init` first
 - Repo build fails on Phase 1 detection → mark as PARTIAL, surface the build error
   for fix before continuing
-- Never make changes (commits, file edits) without explicit user OK — onboarding
+- Never make changes (commits, file edits) without explicit user OK, onboarding
   is read-only by default
 
 ## Memory Hooks

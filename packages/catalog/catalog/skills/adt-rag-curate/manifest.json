@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Curadoria RAG",
-      "description": "Melhora o corpus manualmente — adiciona docs ausentes, corrige lacunas, resolve queries sem resultado"
+      "description": "Melhora o corpus manualmente, adiciona docs ausentes, corrige lacunas, resolve queries sem resultado"
     }
   }
 }

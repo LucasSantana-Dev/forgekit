@@ -1,7 +1,7 @@
 {
   "id": "adt-rag",
   "name": "RAG",
-  "description": "Build and debug Retrieval-Augmented Generation pipelines — chunking, embedding, retrieval, reranking",
+  "description": "Build and debug Retrieval-Augmented Generation pipelines, chunking, embedding, retrieval, reranking",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -27,7 +27,7 @@
   "translations": {
     "pt-BR": {
       "name": "RAG",
-      "description": "Construa e debugue pipelines de Retrieval-Augmented Generation — chunking, embedding, ranking, retrieval, synthesis."
+      "description": "Construa e debugue pipelines de Retrieval-Augmented Generation, chunking, embedding, ranking, retrieval, synthesis."
     }
   }
 }

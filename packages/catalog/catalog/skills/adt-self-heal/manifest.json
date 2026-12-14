@@ -1,7 +1,7 @@
 {
   "id": "adt-self-heal",
   "name": "Self Heal",
-  "description": "Autonomous error recovery — detect failures, diagnose root cause, apply fixes, and resume without stopping",
+  "description": "Autonomous error recovery, detect failures, diagnose root cause, apply fixes, and resume without stopping",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -25,7 +25,7 @@
   "translations": {
     "pt-BR": {
       "name": "Self Heal",
-      "description": "Recuperação autônoma de erros — detecte falhas, diagnostique causa raiz, aplique fixes, revalide automaticamente."
+      "description": "Recuperação autônoma de erros, detecte falhas, diagnostique causa raiz, aplique fixes, revalide automaticamente."
     }
   }
 }

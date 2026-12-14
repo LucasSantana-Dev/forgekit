@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Orquestração de Tarefas",
-      "description": "Coordene múltiplas tarefas paralelas — execute, espere, troque, repita. Você está agindo como um cron job humano."
+      "description": "Coordene múltiplas tarefas paralelas, execute, espere, troque, repita. Você está agindo como um cron job humano."
     }
   }
 }

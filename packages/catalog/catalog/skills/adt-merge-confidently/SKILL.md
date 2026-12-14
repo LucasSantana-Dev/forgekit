@@ -1,6 +1,6 @@
 ---
 name: merge-confidently
-description: Composite skill — take a PR from "I think it's ready" to merged with full gate verification. Chains pr-merge-readiness (verdict) → ci-watch / gh-fix-ci (if blockers) → gh-address-comments (if review needed) → ship (when verdict is MERGE). Use as the one-call answer to "can I merge this?" instead of running 4 skills sequentially. Checks PR completion claims before merge.
+description: Composite skill, take a PR from "I think it's ready" to merged with full gate verification. Chains pr-merge-readiness (verdict) → ci-watch / gh-fix-ci (if blockers) → gh-address-comments (if review needed) → ship (when verdict is MERGE). Use as the one-call answer to "can I merge this?" instead of running 4 skills sequentially. Checks PR completion claims before merge.
 triggers:
   - merge-confidently
   - merge-requests
@@ -21,7 +21,7 @@ every blocker automatically and stops only when human input is required.
 
 ## Workflow
 
-### Phase 1 — Combined verdict (always)
+### Phase 1, Combined verdict (always)
 Invoke `pr-merge-readiness` for the 8-signal aggregate verdict.
 
 Verdict drives the remaining phases:
@@ -29,7 +29,7 @@ Verdict drives the remaining phases:
 - **WAIT** → Phase 2 (resolve waits)
 - **FIX** → Phase 3 (resolve blockers)
 
-### Phase 2 — Resolve waits (if WAIT)
+### Phase 2, Resolve waits (if WAIT)
 For each WAIT signal:
 - CI in progress → invoke `ci-watch` until checks complete, then re-verdict
 - Branch behind base → rebase or merge base in
@@ -37,9 +37,9 @@ For each WAIT signal:
 - CodeRabbit/Greptile suggestions → invoke `gh-address-comments`
 
 After resolution: re-invoke `pr-merge-readiness`. If still WAIT after 2 cycles,
-surface to user — likely needs human decision.
+surface to user, likely needs human decision.
 
-### Phase 3 — Resolve blockers (if FIX)
+### Phase 3, Resolve blockers (if FIX)
 For each FAIL signal:
 - CI failure → invoke `gh-fix-ci` (autonomous fix attempt)
 - CHANGES_REQUESTED review → invoke `gh-address-comments`
@@ -48,14 +48,14 @@ For each FAIL signal:
 
 After fix: re-invoke `pr-merge-readiness`. Loop max 3 times before escalating.
 
-### Phase 4 — Re-verify (if Phase 2 or 3 ran)
+### Phase 4, Re-verify (if Phase 2 or 3 ran)
 Re-invoke `pr-merge-readiness`. Continue when verdict is MERGE.
 
-### Phase 5 — Ship (always when MERGE)
+### Phase 5, Ship (always when MERGE)
 Invoke `ship`. It handles version bump / changelog / tag / merge / post-merge
 verification. Refuses --admin / --no-verify automatically.
 
-### Phase 6 — Cleanup (always after merge)
+### Phase 6, Cleanup (always after merge)
 - Delete merged branch (if not auto-deleted by GitHub)
 - Invoke `commit-commands:clean_gone` if multiple stale local branches exist
 - If release was cut: invoke `chain-release` to coordinate downstream repos
@@ -64,7 +64,7 @@ verification. Refuses --admin / --no-verify automatically.
 
 Per-cycle status update, final summary:
 ```
-MERGE CONFIDENTLY — PR #<n> "<title>"
+MERGE CONFIDENTLY, PR #<n> "<title>"
   Initial verdict:  WAIT (CodeRabbit suggestions, CI in progress)
   Cycle 1:          ci-watch → green; gh-address-comments → resolved
   Re-verdict:       MERGE
@@ -85,5 +85,5 @@ MERGE CONFIDENTLY — PR #<n> "<title>"
 - After 2 wait cycles still WAIT → stop, likely needs human decision (review,
   staffing, environment access)
 - Never invoke `ship` directly without `pr-merge-readiness` returning MERGE
-- Never use `--admin` or `--no-verify` even if `ship` would refuse — that's a
+- Never use `--admin` or `--no-verify` even if `ship` would refuse, that's a
   user-only override

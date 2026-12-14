@@ -23,7 +23,7 @@
   "translations": {
     "pt-BR": {
       "name": "Criar Subagent",
-      "description": "Desenhe e escreva subagents reutilizáveis para tarefas de IA especializadas. Use quando a tarefa exige uma persona de agente isolada, prompt de sistema com escopo, ou assistente específico de domínio reutilizável — não um skill genérico."
+      "description": "Desenhe e escreva subagents reutilizáveis para tarefas de IA especializadas. Use quando a tarefa exige uma persona de agente isolada, prompt de sistema com escopo, ou assistente específico de domínio reutilizável, não um skill genérico."
     }
   }
 }

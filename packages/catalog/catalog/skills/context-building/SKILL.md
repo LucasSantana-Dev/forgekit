@@ -15,18 +15,18 @@ AI agents are only as good as the context they receive. A powerful model with ze
 
 ## The Pattern
 
-Every project should have a **context layer** — a set of files that any AI agent reads before doing work. The filenames vary by tool, but the content pattern is universal.
+Every project should have a **context layer**, a set of files that any AI agent reads before doing work. The filenames vary by tool, but the content pattern is universal.
 
 ### Context File Mapping
 
 | Tool | Primary File | Secondary File |
 |------|-------------|----------------|
-| Claude Code | `CLAUDE.md` | — |
+| Claude Code | `CLAUDE.md` | - |
 | OpenCode | `AGENTS.md` | `CLAUDE.md` |
 | Cursor | `.cursorrules` | `.cursor/rules/*.mdc` |
 | GitHub Copilot | `COPILOT.md` | `.github/copilot-instructions.md` |
-| Windsurf | `.windsurfrules` | — |
-| Any tool | `CONVENTIONS.md` | — |
+| Windsurf | `.windsurfrules` | - |
+| Any tool | `CONVENTIONS.md` | - |
 
 ### What to Include
 
@@ -66,9 +66,9 @@ Every project should have a **context layer** — a set of files that any AI age
 ### The 80/20 Rule
 
 80% of context value comes from:
-1. **How to run things** — build, test, lint commands
-2. **Where things are** — project structure, key directories
-3. **What not to do** — gotchas, anti-patterns, past mistakes
+1. **How to run things**, build, test, lint commands
+2. **Where things are**, project structure, key directories
+3. **What not to do**, gotchas, anti-patterns, past mistakes
 
 ## Progressive Context
 
@@ -88,9 +88,9 @@ Project root/
 
 Context files are the **static** layer. For **dynamic** context (what was done, what's next, decisions made), use:
 
-1. **File-based memory** — `.claude/memory/`, `.serena/memories/`
-2. **Session persistence** — tools that save/restore session state
-3. **Git history** — commit messages as context (write good ones)
+1. **File-based memory**, `.claude/memory/`, `.serena/memories/`
+2. **Session persistence**, tools that save/restore session state
+3. **Git history**, commit messages as context (write good ones)
 
 See: [Memory Systems](memory-systems.md)
 

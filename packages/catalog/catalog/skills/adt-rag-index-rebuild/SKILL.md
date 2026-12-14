@@ -16,11 +16,11 @@ Reindex the local RAG corpus to add new documents, update stale chunks, or recov
 
 | Scenario | Command | Time |
 |----------|---------|------|
-| First setup or full refresh | Full rebuild | ~5–10 min |
+| First setup or full refresh | Full rebuild | ~5-10 min |
 | Add new docs to corpus | Incremental | <1 min |
 | Update stale chunks after editing files | Incremental | <1 min |
-| Corpus corruption suspected | Full rebuild | ~5–10 min |
-| Drift accumulation >50 chunks | Full rebuild | ~5–10 min |
+| Corpus corruption suspected | Full rebuild | ~5-10 min |
+| Drift accumulation >50 chunks | Full rebuild | ~5-10 min |
 
 ## When NOT to rebuild
 
@@ -145,6 +145,6 @@ If counts drop significantly, the rebuild may have skipped a source. Check `buil
 
 ## See also
 
-- `adt-rag-quality` — evaluate retrieval quality and find zero-hit gaps
-- `adt-rag-drift` — detect and fix stale chunks
-- `adt-rag-curate` — improve corpus coverage by adding missing docs
+- `adt-rag-quality`, evaluate retrieval quality and find zero-hit gaps
+- `adt-rag-drift`, detect and fix stale chunks
+- `adt-rag-curate`, improve corpus coverage by adding missing docs

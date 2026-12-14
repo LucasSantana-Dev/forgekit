@@ -15,18 +15,18 @@ Use for broken checks, flaky tests, or merge-blocking pipeline noise.
 
 ## Phases
 
-### Phase 1 — Triage
+### Phase 1, Triage
 1. Identify the active PR or HEAD commit.
 2. List non-passing checks.
 3. Separate required failures from advisory noise.
 
 Read PR state: `gh pr view N --json mergeable,mergeStateStatus,reviewDecision,statusCheckRollup`
 
-### Phase 2 — Diagnose
+### Phase 2, Diagnose
 4. Inspect the first failing required job deeply (logs, not just the summary line).
-5. Name the smallest fix — or the exact reason the failure is pre-existing / unrelated to the current change.
+5. Name the smallest fix, or the exact reason the failure is pre-existing / unrelated to the current change.
 
-### Phase 3 — Fix or Monitor
+### Phase 3, Fix or Monitor
 6. If fixable: apply smallest fix, push, watch checks settle.
 7. If not fixable now: document the blocker and surface it as output.
 8. For checks that take >1 min to settle: use a Monitor until-loop rather than busy-waiting.
@@ -34,17 +34,17 @@ Read PR state: `gh pr view N --json mergeable,mergeStateStatus,reviewDecision,st
 ## Output
 
 ```
-BLOCKED — <job name>: <one-line cause>
+BLOCKED, <job name>: <one-line cause>
   Fix: <smallest concrete action>
   Blocks shipping: yes / no
 
-CLEAR — all required checks green
+CLEAR, all required checks green
 ```
 
 ## Reconciliation
 
 ```
-CI WATCH — <PR/SHA>
+CI WATCH, <PR/SHA>
 
 Phase 1 Triage:   N failing checks (<X> required, <Y> advisory) ✅
 Phase 2 Diagnose: root cause: <description> ✅

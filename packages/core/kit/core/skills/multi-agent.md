@@ -1,6 +1,6 @@
 ---
 name: multi-agent
-description: Orchestrate teams of specialized agents — DAG execution, task distribution, state sharing, failure recovery
+description: Orchestrate teams of specialized agents, DAG execution, task distribution, state sharing, failure recovery
 triggers:
   - multi-agent
   - parallel agents
@@ -982,14 +982,14 @@ When multi-agent execution fails:
 
 ## Rules
 
-1. **One agent, one job** — avoid multi-purpose agents
-2. **Explicit contracts** — define input/output schemas, error types
-3. **Shared context only** — no shared mutable state between agents
-4. **Versioned checkpoints** — enable resumption from failures
-5. **Exponential backoff** — retry transient failures, don't hammer
-6. **Escalate non-recoverable errors** — orchestrator decides next step
-7. **Spawn only when it matters** — parallelism, isolation, or long-running tasks
-8. **Detect cycles** — run topological sort at DAG initialization
-9. **Cap concurrency** — prevent resource exhaustion from unbounded fan-out
-10. **Log context transitions** — breadcrumbs enable debugging at scale
+1. **One agent, one job**, avoid multi-purpose agents
+2. **Explicit contracts**, define input/output schemas, error types
+3. **Shared context only**, no shared mutable state between agents
+4. **Versioned checkpoints**, enable resumption from failures
+5. **Exponential backoff**, retry transient failures, don't hammer
+6. **Escalate non-recoverable errors**, orchestrator decides next step
+7. **Spawn only when it matters**, parallelism, isolation, or long-running tasks
+8. **Detect cycles**, run topological sort at DAG initialization
+9. **Cap concurrency**, prevent resource exhaustion from unbounded fan-out
+10. **Log context transitions**, breadcrumbs enable debugging at scale
 

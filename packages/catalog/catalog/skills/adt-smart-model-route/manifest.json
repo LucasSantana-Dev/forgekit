@@ -1,7 +1,7 @@
 {
   "id": "adt-smart-model-route",
   "name": "Smart Model Route",
-  "description": "Auto-classify prompt complexity via Sonnet (with heuristic fallback) and inject model routing hints for Agent tool calls. Wired as a UserPromptSubmit hook — fires on every prompt, routes low and standard tasks to Sonnet, complex to Sonnet with thorough reasoning, and critical (security/arch/migrations) to Opus, with Fable for apex reasoning. Haiku is retired.",
+  "description": "Auto-classify prompt complexity via Sonnet (with heuristic fallback) and inject model routing hints for Agent tool calls. Wired as a UserPromptSubmit hook, fires on every prompt, routes low and standard tasks to Sonnet, complex to Sonnet with thorough reasoning, and critical (security/arch/migrations) to Opus, with Fable for apex reasoning. Haiku is retired.",
   "version": "0.2.0",
   "tags": [
     "skill-md",
@@ -24,7 +24,7 @@
   "translations": {
     "pt-BR": {
       "name": "Roteamento Inteligente de Modelo",
-      "description": "Auto-classificar complexidade de prompt via Sonnet (com fallback heurístico) e injetar dicas de roteamento de modelo para chamadas de ferramenta Agent. Conectado como um hook UserPromptSubmit — dispara em cada prompt, roteia tarefas baixas e padrão para Sonnet, complexas para Sonnet com raciocínio aprofundado, e críticas (segurança/arq/migrações) para Opus, com Fable para raciocínio de ponta. Haiku está aposentado."
+      "description": "Auto-classificar complexidade de prompt via Sonnet (com fallback heurístico) e injetar dicas de roteamento de modelo para chamadas de ferramenta Agent. Conectado como um hook UserPromptSubmit, dispara em cada prompt, roteia tarefas baixas e padrão para Sonnet, complexas para Sonnet com raciocínio aprofundado, e críticas (segurança/arq/migrações) para Opus, com Fable para raciocínio de ponta. Haiku está aposentado."
     }
   }
 }

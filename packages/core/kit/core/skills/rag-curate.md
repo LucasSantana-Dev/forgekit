@@ -92,7 +92,7 @@ Commit any doc edits or new standards files to the appropriate repo.
 
 ## See also
 
-- `adt-rag-coverage` — find gaps
-- `adt-rag-quality` — confirm curation worked
-- `adt-rag-inspect` — verify chunk shape
-- `adt-rag-index-rebuild` — full rebuild fallback
+- `adt-rag-coverage`, find gaps
+- `adt-rag-quality`, confirm curation worked
+- `adt-rag-inspect`, verify chunk shape
+- `adt-rag-index-rebuild`, full rebuild fallback

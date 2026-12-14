@@ -13,7 +13,7 @@ triggers:
 
 Use for broken checks, flaky tests, or merge-blocking pipeline noise.
 
-## Phase 1 — Triage
+## Phase 1, Triage
 
 1. Identify the active PR or HEAD commit.
 2. List non-passing checks.
@@ -24,12 +24,12 @@ Read PR state first:
 gh pr view N --json mergeable,mergeStateStatus,reviewDecision,statusCheckRollup
 ```
 
-## Phase 2 — Diagnose
+## Phase 2, Diagnose
 
 4. Inspect the first failing required job deeply (logs, not just the summary line).
-5. Name the smallest fix — or the exact reason the failure is pre-existing / unrelated to the current change.
+5. Name the smallest fix, or the exact reason the failure is pre-existing / unrelated to the current change.
 
-## Phase 3 — Fix or Monitor
+## Phase 3, Fix or Monitor
 
 6. If fixable: apply smallest fix, push, watch checks settle.
 7. If not fixable now: document the blocker and surface it as output.
@@ -40,17 +40,17 @@ gh pr view N --json mergeable,mergeStateStatus,reviewDecision,statusCheckRollup
 Signal-first: verdict on the first line.
 
 ```
-BLOCKED — <job name>: <one-line cause>
+BLOCKED, <job name>: <one-line cause>
   Fix: <smallest concrete action>
   Blocks shipping: yes / no
 
-CLEAR — all required checks green
+CLEAR, all required checks green
 ```
 
 ## Reconciliation
 
 ```
-CI WATCH — <PR/SHA>
+CI WATCH, <PR/SHA>
 
 Phase 1 Triage:   N failing checks (<X> required, <Y> advisory) ✅
 Phase 2 Diagnose: root cause: <description> ✅
@@ -70,7 +70,7 @@ Read `gh pr view N --json mergeable,mergeStateStatus,reviewDecision` first, then
 | `MERGEABLE` + `BEHIND` | `gh pr update-branch` or local rebase + force-push |
 | `MERGEABLE` + `BLOCKED` | check `reviewDecision` and branch protection; if self-PR → enforce_admins toggle pattern |
 | `CONFLICTING` + `DIRTY` | local rebase first; if `git merge-tree` reports clean but GH disagrees → webhook desync, close+recreate PR |
-| `UNKNOWN` + `UNKNOWN` | GitHub still computing — wait 15s, recheck once; if STILL UNKNOWN, try `gh pr merge` directly (may already be merged) |
+| `UNKNOWN` + `UNKNOWN` | GitHub still computing, wait 15s, recheck once; if STILL UNKNOWN, try `gh pr merge` directly (may already be merged) |
 
 ## Polling with Monitor
 
@@ -81,7 +81,7 @@ Monitor command: until s=$(gh pr view N --json statusCheckRollup); \
   pend=$(echo "$s" | python3 -c "..."); [ "$pend" = "0" ]; do sleep 15; done
 ```
 
-Don't issue a single long `sleep` — the harness blocks chained sleeps.
+Don't issue a single long `sleep`, the harness blocks chained sleeps.
 
 ## Common gotchas
 

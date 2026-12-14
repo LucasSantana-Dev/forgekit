@@ -25,12 +25,12 @@ Increase resilience. Instead of crashing on first failure, attempt a ladder of f
 
 ## Fallback Ladder Pattern
 
-1. **Try primary** — Execute preferred approach.
-2. **On failure** — Capture error, severity, and root cause.
-3. **Try secondary** — Run alternate (lower cost, lower latency, or lower feature fidelity).
-4. **Try tertiary** — Final fallback (minimal viable approach).
-5. **Escalate** — If all fail, ask user or escalate to architect.
-6. **Record** — Log which path succeeded + why for future routing.
+1. **Try primary**, Execute preferred approach.
+2. **On failure**, Capture error, severity, and root cause.
+3. **Try secondary**, Run alternate (lower cost, lower latency, or lower feature fidelity).
+4. **Try tertiary**, Final fallback (minimal viable approach).
+5. **Escalate**, If all fail, ask user or escalate to architect.
+6. **Record**, Log which path succeeded + why for future routing.
 
 ## Example Ladder
 

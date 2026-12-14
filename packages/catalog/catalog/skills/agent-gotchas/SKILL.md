@@ -14,7 +14,7 @@ description: >-
 
 AI coding agents fail in consistent, predictable ways. They fabricate npm packages that don't exist. They catch errors and continue silently. They add features you never asked for. They lose context mid-session and forget what they were doing.
 
-These aren't bugs—they're fundamental characteristics of LLM-based agents. You can't fix them, but you can work around them.
+These aren't bugs, they're fundamental characteristics of LLM-based agents. You can't fix them, but you can work around them.
 
 The insight: AI agents are reliable tools with unreliable execution. Build guardrails, verify outputs, and design workflows that assume failure.
 

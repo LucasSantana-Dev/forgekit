@@ -25,7 +25,7 @@
   "translations": {
     "pt-BR": {
       "name": "Vercel Patterns",
-      "description": "Padrões para apps na Vercel — composition patterns, melhores práticas de React, otimizações de bundle, async patterns, server actions, rendering. Mesclado de vercel-composition-patterns + vercel-react-best-practices."
+      "description": "Padrões para apps na Vercel, composition patterns, melhores práticas de React, otimizações de bundle, async patterns, server actions, rendering. Mesclado de vercel-composition-patterns + vercel-react-best-practices."
     }
   }
 }

@@ -1,4 +1,4 @@
-# Stop Conditions & Failure Handling — audit-deep
+# Stop Conditions & Failure Handling, audit-deep
 
 ## Abort (entire skill stops)
 
@@ -11,9 +11,9 @@
 
 | Condition | Phase | Reconcile | Behavior |
 |---|---|---|---|
-| External drive unmounted | 0 | `Pre-flight: (skipped: External drive unmounted; RAG unavailable — continuing with local discovery only)` | Set `RAG_AVAILABLE=false`, skip skip-if-fresh gate, continue to Phase 1. |
+| External drive unmounted | 0 | `Pre-flight: (skipped: External drive unmounted; RAG unavailable, continuing with local discovery only)` | Set `RAG_AVAILABLE=false`, skip skip-if-fresh gate, continue to Phase 1. |
 | Prior audit exists, < freshness_days, no new commits | 0 | `Pre-flight: (skipped: prior audit from <date> within freshness threshold; user chose re-run)` | Present cached summary; on user "use cached", jump to Phase 3. On "re-run", continue to Phase 1. |
-| No prior audit, or audit ≥ freshness_days | 0 | `Pre-flight: (skipped: no prior audit or stale — running discovery)` | Continue to Phase 1. |
+| No prior audit, or audit ≥ freshness_days | 0 | `Pre-flight: (skipped: no prior audit or stale, running discovery)` | Continue to Phase 1. |
 | Some (≥1 but not all) audit skills error | 1 | `Discover: <N completed skills>✓, <M errored skills>✗` | Mark errored audits PARTIAL, continue with completed findings. |
 | All audits return CLEAN (no findings) | 1 | `Discover: (skipped: all audits returned CLEAN)` | Write "no findings" memory baseline, jump to Phase 5 (memory). Reconciliation shows "no remediation needed". |
 | Critic subagent unavailable | 2.5 | `Critic: (skipped: no subagent capability)` | Continue to Phase 3 with all findings assigned confidence=high (no critic notes). |
@@ -24,7 +24,7 @@
 
 ### Clean abort (not git repo)
 ```
-AUDIT DEEP — (repo detection failed)
+AUDIT DEEP, (repo detection failed)
 
 ERROR: Not in a git repository. Aborting.
 
@@ -33,7 +33,7 @@ Pre-flight: (failed: not a git repo)
 
 ### Partial discovery (some audits failed)
 ```
-AUDIT DEEP — <repo> — <date>
+AUDIT DEEP, <repo>, <date>
 
 STATUS: PARTIAL (1+ audit skills errored)
 
@@ -43,8 +43,8 @@ Completed audits (✓):
   • hook-effectiveness
 
 Errored audits (✗):
-  • security-audit — [error message]
-  • mcp-audit — [error message]
+  • security-audit, [error message]
+  • mcp-audit, [error message]
 
 VERDICT: <SCORE/100> <STATUS> (based on completed audits only)
 
@@ -65,9 +65,9 @@ Next steps:
 
 ### Clean baseline (no findings)
 ```
-AUDIT DEEP — <repo> — <date>
+AUDIT DEEP, <repo>, <date>
 
-VERDICT: 100/100 CLEAN — All audits passed.
+VERDICT: 100/100 CLEAN, All audits passed.
 
 [No findings to report]
 
@@ -77,12 +77,12 @@ Rank: (skipped: no findings)
 Critic: (skipped: no findings)
 Recall: (skipped: no findings)
 Remediation: (skipped: no findings)
-Snapshot: ~/.claude/projects/.../audit_deep_<repo>_<date>.md (baseline — zero findings)
+Snapshot: ~/.claude/projects/.../audit_deep_<repo>_<date>.md (baseline, zero findings)
 ```
 
 ### Memory unavailable (External drive unmounted at Phase 3)
 ```
-AUDIT DEEP — <repo> — <date>
+AUDIT DEEP, <repo>, <date>
 
 VERDICT: <SCORE/100> <STATUS>
 
@@ -90,16 +90,16 @@ TOP ISSUES (N total):
   [all top-3 findings]
 
 REMEDIATION STATUS: ⚠️ BLOCKED
-  Cannot verify prior decisions — External drive unmounted.
+  Cannot verify prior decisions, External drive unmounted.
   All findings downgraded to NEEDS_REVIEW for manual reconciliation.
 
 Pre-flight: <cache status>
 Discover: <N findings>
 Rank: <M ranked>
 Critic: <confidence scores | skipped>
-Recall: (blocked: External drive unmounted — downgrading findings to NEEDS_REVIEW)
+Recall: (blocked: External drive unmounted, downgrading findings to NEEDS_REVIEW)
 Remediation: (blocked: all findings require manual review)
-Snapshot: [memory file path — zero AUTO_FIX tags]
+Snapshot: [memory file path, zero AUTO_FIX tags]
 
 ⚠️ ACTION: Mount the external drive and re-run /audit-deep to complete Phase 3.
 ```

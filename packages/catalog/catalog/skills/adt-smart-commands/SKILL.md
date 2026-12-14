@@ -1,6 +1,6 @@
 ---
 name: smart-commands
-description: Decision guide for when to proactively use Claude Code slash commands — /think, /model, /compact, /clear. Use when choosing whether to invoke a command before or during a task, or when a complexity-classifier hook has flagged a task as high or critical. Pairs with the complexity-classifier UserPromptSubmit hook. Answers when to compact, should I switch models, and whether to use extended thinking. Use to pick the right /model command and switch model.
+description: Decision guide for when to proactively use Claude Code slash commands, /think, /model, /compact, /clear. Use when choosing whether to invoke a command before or during a task, or when a complexity-classifier hook has flagged a task as high or critical. Pairs with the complexity-classifier UserPromptSubmit hook. Answers when to compact, should I switch models, and whether to use extended thinking. Use to pick the right /model command and switch model.
 triggers:
   - smart commands
   - when to use /think
@@ -16,9 +16,9 @@ triggers:
 
 # smart-commands
 
-When to invoke Claude Code slash commands — and when not to.
+When to invoke Claude Code slash commands, and when not to.
 
-## /think — Extended reasoning
+## /think, Extended reasoning
 
 **Use before:**
 - Designing something you'll have to live with (API contracts, schema, auth flow)
@@ -35,7 +35,7 @@ When to invoke Claude Code slash commands — and when not to.
 
 ---
 
-## /model — Switch model
+## /model, Switch model
 
 | Switch to | When |
 |-----------|------|
@@ -44,13 +44,13 @@ When to invoke Claude Code slash commands — and when not to.
 | `/model claude-fable-5-2` | Apex reasoning only (Opus is the fallback) |
 
 **Rules:**
-- Switch back to Sonnet after finishing a critical section — Opus is expensive
+- Switch back to Sonnet after finishing a critical section, Opus is expensive
 - For Agent tool calls, always set `model:` explicitly; the session model is independent
 - `CLAUDE_CODE_SUBAGENT_MODEL=claude-sonnet-5-5` is the default for subagents
 
 ---
 
-## /compact — Context compression
+## /compact, Context compression
 
 **Use when:**
 - Switching to a different feature or codebase area
@@ -58,18 +58,18 @@ When to invoke Claude Code slash commands — and when not to.
 - You're about to start a long phase and want a clean baseline
 
 **Don't use when:**
-- Mid-task — compaction may lose intermediate reasoning you need
+- Mid-task, compaction may lose intermediate reasoning you need
 - The previous turns contain decisions you'll need to defend in the next turn
 
 ---
 
-## /clear — Full reset
+## /clear, Full reset
 
 **Rarely needed.** Use only when:
 - Starting a completely unrelated task after a compact is insufficient
 - The session has persistent tool failures and state is corrupt
 
-**Never use mid-task** — you'll lose all accumulated context.
+**Never use mid-task**, you'll lose all accumulated context.
 
 ---
 

@@ -1,7 +1,7 @@
 {
   "id": "adt-auto-invoke",
   "name": "Auto Invoke",
-  "description": "Meta-skill — defines when to apply other skills automatically without being asked",
+  "description": "Meta-skill, defines when to apply other skills automatically without being asked",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -24,7 +24,7 @@
   "translations": {
     "pt-BR": {
       "name": "Auto Invoke",
-      "description": "Meta-skill — define quando aplicar outras skills automaticamente sem ser perguntado. Aprendia dos padrões de uso do usuário e ativa skills relevantes sem prompt explícito."
+      "description": "Meta-skill, define quando aplicar outras skills automaticamente sem ser perguntado. Aprendia dos padrões de uso do usuário e ativa skills relevantes sem prompt explícito."
     }
   }
 }

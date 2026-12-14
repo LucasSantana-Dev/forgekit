@@ -1,6 +1,6 @@
 ---
 name: security-sweep
-description: Composite skill — full security pass across secrets, dependencies, code paths, and OWASP risks. Chains socket-audit (npm supply chain) + semgrep (pattern scan) + code-security (code review for vulns) in parallel, reconciles into one severity-ranked report with remediation plan. Use quarterly per active repo or before any release of security-sensitive code.
+description: Composite skill, full security pass across secrets, dependencies, code paths, and OWASP risks. Chains socket-audit (npm supply chain) + semgrep (pattern scan) + code-security (code review for vulns) in parallel, reconciles into one severity-ranked report with remediation plan. Use quarterly per active repo or before any release of security-sensitive code.
 triggers:
   - security-sweep
   - quarterly-per-repo
@@ -20,22 +20,22 @@ clutter the actionable list.
 ## Auto-invocation triggers
 
 - User says "security audit", "check for vulns", "is this safe to deploy"
-- Quarterly per active repo (manual cadence — not auto-scheduled to avoid noise)
+- Quarterly per active repo (manual cadence, not auto-scheduled to avoid noise)
 - Before any release of security-sensitive code (auth, payments, PII, file uploads)
 - Post-incident as part of `production-incident` Phase 6 if the incident was
   security-related
 
 ## Workflow
 
-### Phase 1 — Parallel scan dispatch (always)
+### Phase 1, Parallel scan dispatch (always)
 Invoke in parallel:
-- `socket-audit` — npm supply chain (malicious packages, typosquats) — npm only
-- `semgrep` — pattern-based scan (custom rules + community packs)
-- `code-security` — review of recent diffs for unsafe patterns
+- `socket-audit`, npm supply chain (malicious packages, typosquats), npm only
+- `semgrep`, pattern-based scan (custom rules + community packs)
+- `code-security`, review of recent diffs for unsafe patterns
 
 Each returns structured findings.
 
-### Phase 2 — Reconcile + dedupe (always)
+### Phase 2, Reconcile + dedupe (always)
 Combine findings into one set:
 - Same vulnerability flagged by multiple tools → keep one entry, list which tools
   caught it (high-confidence finding)
@@ -43,13 +43,13 @@ Combine findings into one set:
 - False positives the user has documented before (read memory) → suppress
 
 Severity ranking:
-- **CRITICAL** — exploitable now, in prod, no mitigation
-- **HIGH** — exploitable but mitigated by other controls, or only on auth paths
-- **MEDIUM** — limited exploitability, fix in the next release
-- **LOW** — best-practice violations, no immediate risk
-- **INFO** — track only
+- **CRITICAL**, exploitable now, in prod, no mitigation
+- **HIGH**, exploitable but mitigated by other controls, or only on auth paths
+- **MEDIUM**, limited exploitability, fix in the next release
+- **LOW**, best-practice violations, no immediate risk
+- **INFO**, track only
 
-### Phase 3 — Remediation plan (always)
+### Phase 3, Remediation plan (always)
 For each CRITICAL + HIGH:
 - Specific fix with code snippet or command
 - Estimated effort (5min / 30min / 2h / day+)
@@ -58,7 +58,7 @@ For each CRITICAL + HIGH:
 
 Sort by impact-per-effort.
 
-### Phase 4 — Capture
+### Phase 4, Capture
 Write report to `~/.claude/projects/<slug>/memory/security_sweep_<repo>_<date>.md`.
 Update MEMORY.md index. Trend visible across quarterly runs.
 
@@ -67,7 +67,7 @@ If CRITICAL findings: create a Linear ticket manually and link to the sweep repo
 ## Reconciliation
 
 ```
-SECURITY SWEEP — <repo> — <date>
+SECURITY SWEEP, <repo>, <date>
 
 Tools run:   socket-audit, semgrep, code-security
 Total findings: N (after dedup)
@@ -107,6 +107,6 @@ Memory: <report path>
 ## Memory Hooks
 
 - Read prior reports to surface trend (e.g., "secrets-in-config CRITICAL flagged
-  3 quarters running — structural fix needed")
+  3 quarters running, structural fix needed")
 - Read documented false-positive list to suppress noise
 - Write report as primary output

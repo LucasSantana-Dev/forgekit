@@ -12,7 +12,7 @@ description: >-
 
 SKILL.md is an open specification released by Anthropic in 2025 that standardizes how tools discover and auto-invoke procedural knowledge (skills, patterns, guides, rules). Instead of each tool (Claude, Cursor, VSCode, CLI) maintaining isolated skill registries, SKILL.md enables a single skill to be published once and auto-invoked across any tool that speaks the spec.
 
-> _Analog: npm packages aren't Node-specific—they work in browsers, Deno, and serverless runtimes. SKILL.md does for procedural knowledge what package specs do for code: decouple the artifact from the runtime._
+> _Analog: npm packages aren't Node-specific, they work in browsers, Deno, and serverless runtimes. SKILL.md does for procedural knowledge what package specs do for code: decouple the artifact from the runtime._
 
 ## Why SKILL.md matters
 
@@ -89,17 +89,17 @@ else
 | `deprecated` | date | optional | Format `YYYY-MM-DD`. Signals EOL; tools show warning. |
 | `author` | string | optional | Name or handle of original author. |
 | `tags` | array | optional | `[orchestration, security, testing, cli]` etc. for filtering. |
-| `applies_to` | array | optional | `[claude, cursor, cli, vscode]`—which tools support this skill. |
+| `applies_to` | array | optional | `[claude, cursor, cli, vscode]`, which tools support this skill. |
 | `migration_target` | string | optional | If deprecated, link to replacement skill `name`. |
 
 ### Body structure (recommended sections)
 
-1. **Purpose** — Why this skill exists. What problem does it solve?
-2. **Invocation** — How tools trigger it. Show all platforms if multi-tool.
-3. **Example** — Real usage. Input → Output.
-4. **When NOT to use** — Anti-patterns or edge cases where the skill fails.
-5. **Implementation** — Pseudocode, links to validators, or shell commands.
-6. **Troubleshooting** — Common errors and fixes (optional but helpful).
+1. **Purpose**, Why this skill exists. What problem does it solve?
+2. **Invocation**, How tools trigger it. Show all platforms if multi-tool.
+3. **Example**, Real usage. Input → Output.
+4. **When NOT to use**, Anti-patterns or edge cases where the skill fails.
+5. **Implementation**, Pseudocode, links to validators, or shell commands.
+6. **Troubleshooting**, Common errors and fixes (optional but helpful).
 
 Keep the body **under 300 lines** for readability. Link to external docs rather than paste long reference material.
 
@@ -238,7 +238,7 @@ For now, distribute skills via signed git commits or signed releases on GitHub.
 
 Bad: A single "development workflow" skill that validates, deploys, tests, and commits.
 
-Good: Five focused skills—one per task. Chain them in a \`workflow\` (separate artifact type) if coordination is needed.
+Good: Five focused skills, one per task. Chain them in a \`workflow\` (separate artifact type) if coordination is needed.
 
 ### 2. Overlapping triggers
 
@@ -299,9 +299,9 @@ If you rename a skill or realize it's a mistake, mark it deprecated and point to
 
 ## Links
 
-- [OWASP LLM Top 10: Prompt Injection](https://owasp.org/www-project-top-10-for-large-language-model-applications/) — Understanding injection risks in skill triggers and bodies.
-- [packages/core/patterns/prompt-injection-defense.md](prompt-injection-defense.md) — Layered strategies for securing skill execution.
-- [packages/core/best-practices/ai-skill-stewardship.md](../packages/core/best-practices/ai-skill-stewardship.md) — Governance, versioning, and team workflows for shared skill repos.
+- [OWASP LLM Top 10: Prompt Injection](https://owasp.org/www-project-top-10-for-large-language-model-applications/), Understanding injection risks in skill triggers and bodies.
+- [packages/core/patterns/prompt-injection-defense.md](prompt-injection-defense.md), Layered strategies for securing skill execution.
+- [packages/core/best-practices/ai-skill-stewardship.md](../packages/core/best-practices/ai-skill-stewardship.md), Governance, versioning, and team workflows for shared skill repos.
 
 ---
 

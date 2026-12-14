@@ -11,7 +11,7 @@ triggers:
 
 # Config Drift Detect
 
-Project gates that are too strict don't make a project safer — they force workarounds,
+Project gates that are too strict don't make a project safer, they force workarounds,
 test bloat, and skill bail-outs. This skill audits every gate and flags incompatibilities
 with the project's app type, before they cause concrete pain.
 
@@ -44,11 +44,11 @@ Map to defaults table:
 
 | App type | LOC | Sane coverage gate | Sane test count | Sane suite runtime |
 |---|---|---|---|---|
-| Discord bot | ~5k | lines ≥80%, fn ≥80% | 50–200 | <30s |
-| Browser extension | ~3k | lines ≥80%, fn ≥80% | 40–150 | <20s |
-| REST API | ~4k | lines ≥85%, fn ≥85% | 80–250 | <60s |
-| CLI tool | ~2k | lines ≥80%, fn ≥80% | 30–120 | <15s |
-| Full-stack app | ~15k | lines ≥75%, fn ≥75% | 200–600 | <2min |
+| Discord bot | ~5k | lines ≥80%, fn ≥80% | 50-200 | <30s |
+| Browser extension | ~3k | lines ≥80%, fn ≥80% | 40-150 | <20s |
+| REST API | ~4k | lines ≥85%, fn ≥85% | 80-250 | <60s |
+| CLI tool | ~2k | lines ≥80%, fn ≥80% | 30-120 | <15s |
+| Full-stack app | ~15k | lines ≥75%, fn ≥75% | 200-600 | <2min |
 | Library (published) | varies | lines ≥90%, fn ≥90% | proportional | <30s |
 
 ### 2. Audit each gate
@@ -80,9 +80,9 @@ gh api "repos/:owner/:repo/branches/main/protection" 2>/dev/null \
 ### 3. Compare each gate to the app-type default
 
 For each gate found, compute:
-- **delta** — current value vs sane default for app type
-- **implied cost** — what does this gate force the team to do?
-- **compatibility** — is this gate compatible with normal proportionality targets?
+- **delta**, current value vs sane default for app type
+- **implied cost**, what does this gate force the team to do?
+- **compatibility**, is this gate compatible with normal proportionality targets?
 
 Example:
 ```
@@ -108,7 +108,7 @@ Recommended: lower to 85% (industry norm for browser extensions)
 ### 5. Output
 
 ```
-CONFIG DRIFT REPORT — <repo>
+CONFIG DRIFT REPORT, <repo>
 
 App type:    Browser extension (~3k LOC)
 Audited:    7 gate categories
@@ -130,7 +130,7 @@ MEDIUM (1):
   → Slows commits; recommend lint-staged only
 
 INFO (3):
-  branch protection, sonar quality gate, prettier — within sane defaults
+  branch protection, sonar quality gate, prettier, within sane defaults
 ```
 
 ### 6. Write to memory

@@ -16,11 +16,11 @@ Not zero tests. Not maximum deletion. The minimum set of well-written tests that
 
 A bloated suite of 1.4k shallow tests gives worse protection than 150 integration tests
 that actually exercise real code paths. Many shallow tests count coverage lines the same
-way one integration test does — but the integration test finds real bugs.
+way one integration test does, but the integration test finds real bugs.
 
 ---
 
-## Step 1 — Gather baseline numbers
+## Step 1, Gather baseline numbers
 
 ```bash
 # Coverage threshold (check jest.config / vitest.config / package.json)
@@ -47,37 +47,37 @@ find src -name '*.ts' -not -path '*/spec*' -not -path '*/test*' \
 Record all four baseline metrics before touching anything:
 - **Test count**
 - **Suite runtime** (seconds)
-- **Coverage %** (lines or statements — whichever the threshold uses)
+- **Coverage %** (lines or statements, whichever the threshold uses)
 - **Source LOC**
 
 Map source LOC to the proportionality table to set your count target:
 
 | App type | Source LOC | Efficient test count |
 |---|---|---|
-| Discord bot (≤30 commands) | ~5k | 50–200 |
-| Browser extension | ~3k | 40–150 |
-| REST API (≤20 routes) | ~4k | 80–250 |
-| CLI tool | ~2k | 30–120 |
-| Full-stack app | ~15k | 200–600 |
-| Polyglot bot / multi-feature app | 15k–50k | 500–1500 |
+| Discord bot (≤30 commands) | ~5k | 50-200 |
+| Browser extension | ~3k | 40-150 |
+| REST API (≤20 routes) | ~4k | 80-250 |
+| CLI tool | ~2k | 30-120 |
+| Full-stack app | ~15k | 200-600 |
+| Polyglot bot / multi-feature app | 15k-50k | 500-1500 |
 
 The "polyglot bot" row covers full-stack-tier bots/services that are well past the
-≤30-commands bracket — Discord bots with 30+ commands across distinct subsystems
+≤30-commands bracket, Discord bots with 30+ commands across distinct subsystems
 (music + scrobble + automod + giveaways + moderation + levels + …), platform plugins,
 or feature-rich CLIs that ship multiple domain modules. Treat the count as a ceiling,
 not a floor: aggressive deletion below 500 should only happen if the suite shrinks
 organically and integration coverage stays. See
 `docs/decisions/2026-05-09-bot-test-suite-cleanup-strategy.md` in the Lucky repo for
-a worked example of why 50–200 was unreachable for a 39k LOC bot.
+a worked example of why 50-200 was unreachable for a 39k LOC bot.
 
 **Plan: reach the count target while maintaining coverage and cutting suite runtime.**
-At 1.4k tests targeting 50–200, plan to delete ~85% of the suite. You will likely write a
+At 1.4k tests targeting 50-200, plan to delete ~85% of the suite. You will likely write a
 small number of replacement integration tests to recover coverage lost from deleting shallow
 units. Net count and runtime still drop dramatically.
 
 ---
 
-## Step 1.5 — Reality check: is the target reachable under the current gate?
+## Step 1.5, Reality check: is the target reachable under the current gate?
 
 Before touching anything, verify the proportionality target is achievable given the
 project's coverage threshold. This is the most common reason cleanup stalls at "still
@@ -95,7 +95,7 @@ find src extension lib -name '*.ts' -o -name '*.js' 2>/dev/null \
 
 If the gate is `functions: ≥99%` and source has 1500 functions, the suite **cannot**
 have fewer than ~1485 tests unless you write integration tests that each cover ~10
-functions. The proportionality target of 40–150 tests is then mathematically unreachable
+functions. The proportionality target of 40-150 tests is then mathematically unreachable
 without one of:
 
 - **Lowering the gate** to a number compatible with the target (e.g., functions ≥85%)
@@ -112,7 +112,7 @@ COVERAGE/TARGET CONFLICT
 Project gate:        functions ≥99% over <path>
 Functions in scope:  1480
 Implied min tests:   ~1480 (1 per function) or ~150 with 10x integration coverage
-Proportionality:     40–150 (browser extension, ~3k LOC)
+Proportionality:     40-150 (browser extension, ~3k LOC)
 
 The current gate makes the proportionality target unreachable through deletion alone.
 Choose one before continuing:
@@ -133,7 +133,7 @@ gate will always stall at "still way over target" and waste the cleanup effort.
 
 ---
 
-## Step 2 — Delete skipped and pending tests immediately
+## Step 2, Delete skipped and pending tests immediately
 
 Before any analysis, sweep for dead tests. These have zero coverage contribution and zero
 behavioral value. Delete without checking anything else.
@@ -152,7 +152,7 @@ coming back. Delete them now, before the baseline run pollutes the count.
 
 ---
 
-## Step 3 — Use test names as a triage signal
+## Step 3, Use test names as a triage signal
 
 Bad names reliably indicate bad tests. Scan for them to decide which files to audit first.
 
@@ -163,15 +163,15 @@ grep -rn "should work\|test 1\|test 2\|handles the case\|it works\|works correct
 ```
 
 Files with many hits in this list go to the top of the audit queue. A test named
-"should work" almost never tests anything meaningful — it was written to close a coverage
+"should work" almost never tests anything meaningful, it was written to close a coverage
 gap, not to catch a bug. Read those tests first; they are usually the first deletions.
 
-Do not skip files with good names — good naming doesn't guarantee good tests. But bad
+Do not skip files with good names, good naming doesn't guarantee good tests. But bad
 naming is a reliable fast-path to the worst offenders.
 
 ---
 
-## Step 4 — Delete whole files
+## Step 4, Delete whole files
 
 Assess entire files before reading individual tests.
 
@@ -193,13 +193,13 @@ done
 
 ---
 
-## Step 5 — Delete waste patterns within remaining files
+## Step 5, Delete waste patterns within remaining files
 
 Within each file, delete `it()` blocks matching these patterns.
 
 ### Mocked-everything units (largest source of bloat)
 
-The file under test is mocked inside its own spec — nothing real runs:
+The file under test is mocked inside its own spec, nothing real runs:
 ```ts
 jest.mock('../myService')  // myService is what this file is supposed to test
 ```
@@ -257,14 +257,14 @@ grep -rn "sleep\|setTimeout\|setInterval\|waitFor.*\d{4,}" \
 ```
 
 Tests with multi-second waits are usually testing timing rather than behavior. If the
-source code has a hardcoded delay, that's a source bug — not something to test in the
+source code has a hardcoded delay, that's a source bug, not something to test in the
 suite. Delete the timing-dependent tests; fix the source if needed.
 
 ---
 
-## Step 6 — Check coverage after each batch of deletions
+## Step 6, Check coverage after each batch of deletions
 
-After deleting a batch (every 5–10 files):
+After deleting a batch (every 5-10 files):
 
 ```bash
 npm test -- --coverage 2>&1 | tail -10
@@ -273,18 +273,18 @@ npm test -- --coverage 2>&1 | tail -10
 If coverage drops **below the threshold**, that batch deleted sole coverage contributors.
 Two options:
 
-**Option A — Write one replacement integration test** covering those paths as a natural
+**Option A, Write one replacement integration test** covering those paths as a natural
 side effect of exercising a real flow. One integration test covering 80 lines is better
 than 12 shallow mocks covering the same 80 lines one at a time.
 
-**Option B — Restore the single best test from that batch** (not all of them) — the one
+**Option B, Restore the single best test from that batch** (not all of them), the one
 that covers the most uncovered lines with the least mocking.
 
 Never restore a whole batch. Find the gap, fix it surgically.
 
 ---
 
-## Step 7 — Write replacement integration tests (mandatory when stuck)
+## Step 7, Write replacement integration tests (mandatory when stuck)
 
 This step is **not optional** when the count target hasn't been reached and you're up
 against the coverage gate. Bailing out with "further deletion needs replacement tests
@@ -292,7 +292,7 @@ and that's a separate scope" is the failure mode this skill exists to prevent.
 
 When pure deletion stalls because the gate is binding:
 
-1. **Identify the structural cluster** — group remaining tests by the source file or
+1. **Identify the structural cluster**, group remaining tests by the source file or
    feature they cover. Look for groups of 5+ tests covering one module via different
    inputs/branches.
 
@@ -300,13 +300,13 @@ When pure deletion stalls because the gate is binding:
    - Enter through the public API of the module (exported function, command handler,
      route, message handler)
    - Drive the input that exercises every branch the cluster was covering, in one or
-     a few realistic scenarios (table-driven `it.each` is fine — that's still one test)
+     a few realistic scenarios (table-driven `it.each` is fine, that's still one test)
    - Use real implementations of internal collaborators; mock only external boundaries
      (network, file system, time)
    - Assert on the observable output / side effect, not internal call sequences
 
 3. **Delete the cluster.** All of it. Re-run coverage to confirm the gate still holds.
-   If coverage drops, the integration test is missing a branch — extend it (don't
+   If coverage drops, the integration test is missing a branch, extend it (don't
    restore the deleted unit tests).
 
 4. **Repeat for every cluster** until either the count target is hit or every remaining
@@ -342,15 +342,15 @@ identical.
 ### Failure modes when the agent stops here
 
 If you find yourself writing "further deletion needs replacement integration tests and
-that's separate scope" — that means you stopped exactly where the value was. The
+that's separate scope", that means you stopped exactly where the value was. The
 replacement-test phase IS the cleanup. Going through this step is what converts
 "deleted 16 tests" into "deleted 1200 tests".
 
 ---
 
-## Step 8 — Consolidate fragmented spec files
+## Step 8, Consolidate fragmented spec files
 
-After deletion, many files will have 2–3 surviving tests that all cover the same module.
+After deletion, many files will have 2-3 surviving tests that all cover the same module.
 A module with 5 spec files each containing 2 tests is harder to navigate than one spec
 file with 10 tests.
 
@@ -372,7 +372,7 @@ is arbitrary or historical.
 
 ---
 
-## Step 9 — Final count, timing, and coverage
+## Step 9, Final count, timing, and coverage
 
 ```bash
 npm test -- --coverage --verbose 2>&1 | tee /tmp/test-after.txt
@@ -398,21 +398,21 @@ If count is above the proportionality target, continue deleting.
 
 ---
 
-## Step 10 — Optional: mutation testing to validate the survivors
+## Step 10, Optional: mutation testing to validate the survivors
 
 Run mutation testing against the cleaned suite to verify that the tests that survived
 actually catch failures when the source is broken. This is the definitive answer to
 "is what's left actually protective?"
 
 ```bash
-# JavaScript/TypeScript — Stryker
+# JavaScript/TypeScript, Stryker
 npx stryker run
 
-# Python — mutmut
+# Python, mutmut
 mutmut run
 mutmut results
 
-# Go — go-mutesting
+# Go, go-mutesting
 go-mutesting ./...
 ```
 
@@ -428,9 +428,9 @@ Stryker config if not present:
 ```
 
 **Mutation score interpretation:**
-- >80% — the suite is genuinely protective
-- 60–80% — acceptable, some gaps remain
-- <60% — significant portions of the surviving suite are not catching failures;
+- >80%, the suite is genuinely protective
+- 60-80%, acceptable, some gaps remain
+- <60%, significant portions of the surviving suite are not catching failures;
   consider another deletion pass to remove tests with 0 mutation kills and replace
   them with tests that actually verify outcomes
 
@@ -443,9 +443,9 @@ catching anything meaningful.
 ## Failure / Stop Conditions
 
 - If a deletion causes cascading failures in unrelated tests: shared state or bad
-  isolation — fix the isolation, then continue deleting
+  isolation, fix the isolation, then continue deleting
 - Writing integration tests is **never** out of scope for this skill. If you find
-  yourself wanting to declare it so, that's the signal to do it now — see step 7. The
+  yourself wanting to declare it so, that's the signal to do it now, see step 7. The
   only valid stop conditions related to coverage are: (a) the user explicitly accepted
   a higher count in the step-1.5 conflict resolution, (b) coverage gate has already
   been lowered to a number compatible with the proportionality target, or (c) the

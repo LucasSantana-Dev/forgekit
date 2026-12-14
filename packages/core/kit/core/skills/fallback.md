@@ -14,12 +14,12 @@ Graceful degradation when primary approach fails.
 
 ## Fallback Ladder
 
-1. **Try primary** — Execute preferred approach.
-2. **On failure** — Capture error, severity, and root cause.
-3. **Try secondary** — Run alternate (lower cost, lower latency, or lower fidelity).
-4. **Try tertiary** — Final fallback (minimal viable approach).
-5. **Escalate** — If all fail, surface blocker and ask the user.
-6. **Record** — Note which path succeeded for future routing.
+1. **Try primary**, Execute preferred approach.
+2. **On failure**, Capture error, severity, and root cause.
+3. **Try secondary**, Run alternate (lower cost, lower latency, or lower fidelity).
+4. **Try tertiary**, Final fallback (minimal viable approach).
+5. **Escalate**, If all fail, surface blocker and ask the user.
+6. **Record**, Note which path succeeded for future routing.
 
 ## Examples
 
@@ -30,9 +30,9 @@ Graceful degradation when primary approach fails.
 
 ## Failure / Stop Conditions
 
-- One attempt per fallback level — do not retry a fallback that already failed.
+- One attempt per fallback level, do not retry a fallback that already failed.
 - If all safe paths are exhausted, checkpoint current state and escalate: "All paths blocked: [last failure]. Next option requires user decision."
-- Do not invent a workaround that changes the security posture (e.g., disabling a check, widening permissions) as a fallback — surface it instead.
+- Do not invent a workaround that changes the security posture (e.g., disabling a check, widening permissions) as a fallback, surface it instead.
 
 ## Memory Hooks
 

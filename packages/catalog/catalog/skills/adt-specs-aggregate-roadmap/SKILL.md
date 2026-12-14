@@ -6,7 +6,7 @@ type: skill
 
 # aggregate-roadmap
 
-Cross-repo TL;DR — one file, every curated repo's active/proposed/recently-shipped specs.
+Cross-repo TL;DR, one file, every curated repo's active/proposed/recently-shipped specs.
 
 ## Usage
 
@@ -20,26 +20,26 @@ The PostToolUse hook reindexes it automatically; `rag_query "what's in flight ac
 ## When to run
 
 - Start of a session when you need a bird's-eye view of all active work.
-- After any `spec-new` or `spec-ship` — keeps the aggregate in sync with per-repo roadmaps.
+- After any `spec-new` or `spec-ship`, keeps the aggregate in sync with per-repo roadmaps.
 - Before planning the next sprint.
 
 ## Data source
 
-- `CURATED_REPOS` from `~/.claude/rag-index/build.py` — **single source of truth**. Add a repo there to have it appear in aggregates.
+- `CURATED_REPOS` from `~/.claude/rag-index/build.py`, **single source of truth**. Add a repo there to have it appear in aggregates.
 - Spec frontmatters (`status:`, `tags:`, `pr:`) drive the buckets. Hand-editing the aggregate file gets overwritten.
 
 ## Output shape
 
 ```markdown
-# Cross-repo roadmap — YYYY-MM-DD
+# Cross-repo roadmap, YYYY-MM-DD
 
 ## Lucky
 
-### Active — …
+### Active, …
 
-### Proposed — …
+### Proposed, …
 
-### Recently shipped — …
+### Recently shipped, …
 
 ## homelab
 

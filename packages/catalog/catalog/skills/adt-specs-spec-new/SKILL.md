@@ -26,8 +26,8 @@ Agent-OS-style spec creation, adapted to our stack.
 ```
 
 Outputs a new folder `docs/specs/<date>-<slug>/` containing:
-- `spec.md` — goal + context + approach + verification, with YAML frontmatter (`status: proposed` by default).
-- `tasks.md` — checkbox list. If `--from-plan` was used, headers like `### Phase N` become tasks automatically.
+- `spec.md`, goal + context + approach + verification, with YAML frontmatter (`status: proposed` by default).
+- `tasks.md`, checkbox list. If `--from-plan` was used, headers like `### Phase N` become tasks automatically.
 
 ## Typical flow
 1. Draft plan in `~/.claude/plans/<name>.md` via `plan` skill.
@@ -43,6 +43,6 @@ Specs index under `source_type=spec`, roadmaps under `source_type=roadmap`. Retr
 ```
 
 ## See also
-- `spec-ship` — archive a shipped spec.
-- `roadmap-refresh` — regenerate `docs/roadmap.md` from spec frontmatters.
-- `plan` — ephemeral session planning.
+- `spec-ship`, archive a shipped spec.
+- `roadmap-refresh`, regenerate `docs/roadmap.md` from spec frontmatters.
+- `plan`, ephemeral session planning.

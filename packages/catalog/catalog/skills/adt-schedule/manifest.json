@@ -1,7 +1,7 @@
 {
   "id": "adt-schedule",
   "name": "Schedule",
-  "description": "Define and manage recurring automated agent runs — CI monitoring, dep updates, security scans",
+  "description": "Define and manage recurring automated agent runs, CI monitoring, dep updates, security scans",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Schedule",
-      "description": "Defina e gerencie execuções de agente recorrentes automatizadas — monitoramento CI, atualizações de deps, sync periódica."
+      "description": "Defina e gerencie execuções de agente recorrentes automatizadas, monitoramento CI, atualizações de deps, sync periódica."
     }
   }
 }

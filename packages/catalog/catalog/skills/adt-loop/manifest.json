@@ -1,7 +1,7 @@
 {
   "id": "adt-loop",
   "name": "Loop",
-  "description": "Autonomous development cycle — plan, implement, test, review, fix, commit, and PR without stopping",
+  "description": "Autonomous development cycle, plan, implement, test, review, fix, commit, and PR without stopping",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -29,7 +29,7 @@
   "translations": {
     "pt-BR": {
       "name": "Loop",
-      "description": "Ciclo de desenvolvimento autônomo — plan, implement, test, review, fix, commit, and PR com checkpoints de salvação."
+      "description": "Ciclo de desenvolvimento autônomo, plan, implement, test, review, fix, commit, and PR com checkpoints de salvação."
     }
   }
 }

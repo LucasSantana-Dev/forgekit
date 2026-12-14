@@ -9,7 +9,7 @@ triggers:
 
 ## Skills Index
 
-This directory contains reusable skills — domain-specific behaviors that solve recurring problems.
+This directory contains reusable skills, domain-specific behaviors that solve recurring problems.
 
 ## Personal-branch skills
 

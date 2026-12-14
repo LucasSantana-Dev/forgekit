@@ -11,14 +11,14 @@ triggers:
 
 # Ship Check
 
-Run the repo's own verification commands and report pass/fail with evidence — before any git operation.
+Run the repo's own verification commands and report pass/fail with evidence, before any git operation.
 
 ## Steps
 
-1. **Inspect changes** — review staged and unstaged files, diff summary
-2. **Discover verification commands** — look for lint, typecheck, test, build scripts
-3. **Run each command** — capture exact output and exit codes
-4. **Report results** — pass/fail per command with evidence
+1. **Inspect changes**, review staged and unstaged files, diff summary
+2. **Discover verification commands**, look for lint, typecheck, test, build scripts
+3. **Run each command**, capture exact output and exit codes
+4. **Report results**, pass/fail per command with evidence
 
 ## Output
 

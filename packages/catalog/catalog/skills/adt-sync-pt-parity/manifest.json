@@ -25,7 +25,7 @@
   "translations": {
     "pt-BR": {
       "name": "Sync PT Parity",
-      "description": "Mantenha README.md EN/PT em paridade — sincronize conteúdo traduzido e abra PR."
+      "description": "Mantenha README.md EN/PT em paridade, sincronize conteúdo traduzido e abra PR."
     }
   }
 }

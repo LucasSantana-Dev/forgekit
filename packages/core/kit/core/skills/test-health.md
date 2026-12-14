@@ -1,6 +1,6 @@
 ---
 name: test-health
-description: Read-only diagnostic that reports the state of a project's test suite — count vs. proportionality, coverage vs. threshold, runtime, slowest tests, flaky test estimate, dead tests, and which other testing skills to run next. Use as the entry point before any test cleanup, generation, or mutation work.
+description: Read-only diagnostic that reports the state of a project's test suite, count vs. proportionality, coverage vs. threshold, runtime, slowest tests, flaky test estimate, dead tests, and which other testing skills to run next. Use as the entry point before any test cleanup, generation, or mutation work.
 triggers:
   - test-health
   - cleanup
@@ -10,7 +10,7 @@ triggers:
 # Test Health
 
 A non-destructive checkup. Runs the diagnostics and tells you what (if anything) needs
-attention — and which skill to run next. Makes no changes to source or tests.
+attention, and which skill to run next. Makes no changes to source or tests.
 
 ## Use When
 
@@ -22,8 +22,8 @@ attention — and which skill to run next. Makes no changes to source or tests.
 
 ## Do Not Use When
 
-- You already know what's wrong and want to fix it — go straight to the relevant skill
-- The project has no tests yet — use `/generate-tests` or `/test-driven-development`
+- You already know what's wrong and want to fix it, go straight to the relevant skill
+- The project has no tests yet, use `/generate-tests` or `/test-driven-development`
 
 ## Inputs / Prereqs
 
@@ -67,11 +67,11 @@ Map to the proportionality table:
 
 | App type | Source LOC | Healthy test count |
 |---|---|---|
-| Discord bot (≤30 commands) | ~5k | 50–200 |
-| Browser extension | ~3k | 40–150 |
-| REST API (≤20 routes) | ~4k | 80–250 |
-| CLI tool | ~2k | 30–120 |
-| Full-stack app | ~15k | 200–600 |
+| Discord bot (≤30 commands) | ~5k | 50-200 |
+| Browser extension | ~3k | 40-150 |
+| REST API (≤20 routes) | ~4k | 80-250 |
+| CLI tool | ~2k | 30-120 |
+| Full-stack app | ~15k | 200-600 |
 
 Record the **target range**. Compare current count to it.
 
@@ -106,7 +106,7 @@ grep -E "^\s+✓.*\(\d+\s*ms\)" /tmp/test-health.txt \
 ```
 
 A single test taking >2s is suspect. The 10 slowest tests often account for half the
-suite runtime — listing them by name shows where the time goes.
+suite runtime, listing them by name shows where the time goes.
 
 ### 5. Dead test detection
 
@@ -115,7 +115,7 @@ suite runtime — listing them by name shows where the time goes.
 grep -rnE "it\.skip|xit|xdescribe|describe\.skip|test\.skip|it\.todo|test\.todo" \
   --include="*.spec.*" --include="*.test.*" . | grep -v node_modules | wc -l
 
-# Tests with bad names (smell signal — usually low value)
+# Tests with bad names (smell signal, usually low value)
 grep -rnE "it\(['\"]should work|it\(['\"]test [0-9]|it\(['\"]works correctly\
 |it\(['\"]basic test|it\(['\"]dummy" \
   --include="*.spec.*" --include="*.test.*" . | grep -v node_modules | wc -l
@@ -141,7 +141,7 @@ done
 ```
 
 If pass/fail counts differ between runs, flag flakiness. If they match, mark as stable
-(could still have rare flakes — only the deeper skill catches those).
+(could still have rare flakes, only the deeper skill catches those).
 
 ### 7. Mocked-everything signal
 
@@ -163,7 +163,7 @@ echo "spec files mocking their own SUT: $SUSPICIOUS"
 Build a one-page report:
 
 ```
-TEST HEALTH REPORT — <project>
+TEST HEALTH REPORT, <project>
 
 App type:           <detected>
 Source LOC:         <number>
@@ -181,7 +181,7 @@ Dead weight:
 Flakiness (3 runs): STABLE / FLAKY (<n> tests differed)
 
 Slowest 10 tests:
-  <time>ms — <test name>
+  <time>ms, <test name>
   ...
 
 VERDICT: <one of>
@@ -199,11 +199,11 @@ VERDICT: <one of>
 
 | Metric | Healthy | Warning | Critical |
 |---|---|---|---|
-| Count vs. target | within range | 1.5–3× ceiling | >3× ceiling |
-| Runtime | <2 min | 2–5 min | >5 min |
+| Count vs. target | within range | 1.5-3× ceiling | >3× ceiling |
+| Runtime | <2 min | 2-5 min | >5 min |
 | Coverage | ≥ threshold | within 5% | >5% below threshold |
-| Skipped tests | 0 | 1–10 | >10 |
-| Mocked-SUT files | 0 | 1–5 | >5 |
+| Skipped tests | 0 | 1-10 | >10 |
+| Mocked-SUT files | 0 | 1-5 | >5 |
 
 ### Verdict mapping
 

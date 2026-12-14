@@ -1,6 +1,6 @@
 ---
 name: smart-model-route
-description: Auto-classify prompt complexity via Sonnet (with heuristic fallback) and inject model routing hints for Agent tool calls. Wired as a UserPromptSubmit hook — fires on every prompt, routes low and standard tasks to Sonnet, complex to Sonnet with thorough reasoning, and critical (security/arch/migrations) to Opus, with Fable for apex reasoning. Haiku is retired. Handles model selection, for example choose model by task complexity.
+description: Auto-classify prompt complexity via Sonnet (with heuristic fallback) and inject model routing hints for Agent tool calls. Wired as a UserPromptSubmit hook, fires on every prompt, routes low and standard tasks to Sonnet, complex to Sonnet with thorough reasoning, and critical (security/arch/migrations) to Opus, with Fable for apex reasoning. Haiku is retired. Handles model selection, for example choose model by task complexity.
 triggers:
   - smart model routing
   - model selection

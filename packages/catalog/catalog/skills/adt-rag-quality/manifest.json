@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Qualidade RAG",
-      "description": "Avalia qualidade de recuperação — queries sem resultado, pontuações baixas, gaps do corpus"
+      "description": "Avalia qualidade de recuperação, queries sem resultado, pontuações baixas, gaps do corpus"
     }
   }
 }

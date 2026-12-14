@@ -19,7 +19,7 @@ Handoffs burn turns. Wakeups amplify the burn. This skill documents the pattern 
 2. ScheduleWakeup(600)   ← "check back in 10 min"
 3. On wakeup: "PR still pending, re-check in 5 min"
 4. ScheduleWakeup(300)
-5. ...repeat 6–8 times...
+5. ...repeat 6-8 times...
 ```
 
 **Cost**: Each wakeup = 1 handoff + 1 compaction cycle. Over 6 wakeups: 12 turns burned on status polling.
@@ -103,6 +103,6 @@ Returns immediately. Build + restart completes in bg without blocking session.
 
 ## Related skills
 
-- `auto-ship` — the pattern in action
-- `version-bump` — uses --auto merge internally
-- `prod-rebuild` — detached watcher pattern for long-running builds
+- `auto-ship`, the pattern in action
+- `version-bump`, uses --auto merge internally
+- `prod-rebuild`, detached watcher pattern for long-running builds

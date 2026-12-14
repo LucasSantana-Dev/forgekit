@@ -51,7 +51,7 @@ Stale chunks by type:
 
 **Drift thresholds:**
 - <5 stale chunks: normal churn; can wait for next full rebuild
-- 5–20 chunks: fix incrementally today
+- 5-20 chunks: fix incrementally today
 - >20 chunks: full rebuild recommended (faster than 20+ incremental ops)
 
 ## Fix missing chunks (deleted files)
@@ -149,6 +149,6 @@ This marks the time drift was last resolved. The sessionstart hook checks this t
 
 ## See also
 
-- `adt-rag-index-rebuild` — full or incremental reindex after drift
-- `adt-rag-quality` — check retrieval quality; zero-hits may indicate drift
-- `adt-rag-inspect` — examine chunks in the database
+- `adt-rag-index-rebuild`, full or incremental reindex after drift
+- `adt-rag-quality`, check retrieval quality; zero-hits may indicate drift
+- `adt-rag-inspect`, examine chunks in the database

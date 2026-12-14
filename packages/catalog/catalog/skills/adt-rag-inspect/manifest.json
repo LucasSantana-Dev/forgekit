@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Inspeção RAG",
-      "description": "Inspeciona chunks armazenados no índice — contagem, tamanho, metadados, conteúdo"
+      "description": "Inspeciona chunks armazenados no índice, contagem, tamanho, metadados, conteúdo"
     }
   }
 }

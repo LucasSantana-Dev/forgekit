@@ -2,7 +2,7 @@
 
 Complete event catalog, patterns, and advanced techniques.
 
-## Hook Events — Full Catalog
+## Hook Events, Full Catalog
 
 ### PreToolUse
 

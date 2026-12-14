@@ -28,10 +28,10 @@ Compresses a whole-codebase-style context into the chunks that actually matter f
 
 Options:
 
-- `--files path1 path2 …` — explicit paths the task will touch.
-- `--diff` — auto-populate `--files` from `git diff --name-only`.
-- `--budget N` — token budget (default 4 000; chars/4 heuristic).
-- `--cwd <path>` — override working dir for repo auto-scoping.
+- `--files path1 path2 …`, explicit paths the task will touch.
+- `--diff`, auto-populate `--files` from `git diff --name-only`.
+- `--budget N`, token budget (default 4 000; chars/4 heuristic).
+- `--cwd <path>`, override working dir for repo auto-scoping.
 
 Always pipe the output back into context:
 
@@ -43,10 +43,10 @@ pack.py "fix send_discord retry logic" --diff --budget 3500
 
 Four sections in priority order, each capped per-chunk so the budget stays honest:
 
-1. **Relevant code** — top-6 symbol-level code chunks (cwd auto-scopes to the current repo).
-2. **Applicable standards** — top-3 sliced rules from `~/.claude/standards/*.md` matching the task.
-3. **Past decisions / memory** — top-4 chunks from memory, plans, and handoffs (cross-repo).
-4. **Explicit files** — if `--files` given, best chunks for each; falls back to first 40 lines when no match exists in the index.
+1. **Relevant code**, top-6 symbol-level code chunks (cwd auto-scopes to the current repo).
+2. **Applicable standards**, top-3 sliced rules from `~/.claude/standards/*.md` matching the task.
+3. **Past decisions / memory**, top-4 chunks from memory, plans, and handoffs (cross-repo).
+4. **Explicit files**, if `--files` given, best chunks for each; falls back to first 40 lines when no match exists in the index.
 
 ## Output format
 
