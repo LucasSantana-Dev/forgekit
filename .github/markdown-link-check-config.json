@@ -23,6 +23,12 @@
     },
     {
       "pattern": "https://vercel\\.com/"
+    },
+    {
+      "pattern": "https://csrc\\.nist\\.gov/"
+    },
+    {
+      "pattern": "^http://uncut\\.wtf/"
     }
   ],
   "replacementPatterns": [],
