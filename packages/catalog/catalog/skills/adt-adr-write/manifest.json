@@ -2,7 +2,7 @@
   "id": "adt-adr-write",
   "name": "ADR Write",
   "description": "Capture an Architecture Decision Record — what was decided, why, what alternatives were considered, and when to revisit. Writes a numbered ADR file to docs/adr/ in the active repo, with consistent formatting that downstream skills (improve-codebase-architecture, refactor-plan) can read. Use right after deciding something non-obvious so the reasoning isn't lost.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "skill-md",
     "forgekit",

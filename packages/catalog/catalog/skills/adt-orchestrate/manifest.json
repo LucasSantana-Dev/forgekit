@@ -2,7 +2,7 @@
   "id": "adt-orchestrate",
   "name": "Orchestrate",
   "description": "Coordinate multiple subagents/worktrees for parallel workstreams. Decomposes larger tasks into independent sub-tasks, dispatches each to a dedicated agent.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "skill-md",
     "forgekit",

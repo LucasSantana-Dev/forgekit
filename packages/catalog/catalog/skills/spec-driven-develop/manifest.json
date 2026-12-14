@@ -2,7 +2,7 @@
   "id": "spec-driven-develop",
   "name": "Spec Driven Develop",
   "description": "Mandatory default for non-trivial build/add/fix/implement/refactor requests. Chains existing skills through spec-kit's workflow phases (specify, clarify, plan, tasks, implement, verify) without installing spec-kit's CLI. Adapts docs/specs/ convention. Supersedes /plan as the default for multi-step work. Skip trivial edits (<3 files).",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "skill-md",
     "planning",

@@ -1,72 +1,90 @@
 ---
 name: xp
-description: "Extreme Programming for AI-human pair development. Use when: pair programming with your AI, building incrementally with tests, working with clear role division, or the user mentions XP/YAGNI/simple design/continuous refactoring. Use for small batch delivery with review and test driven incremental development."
+description: "Extreme Programming for AI-human pair development. Use when: pair programming with your AI, building incrementally with tests, working with clear role division, or the user mentions XP/YAGNI/simple design/continuous refactoring."
+metadata:
+  tier: "methodology"
+  owner: "lucas"
+  canonical_source: "https://github.com/<github-user>/claude-code"
 triggers:
-  - pair programming with structured cycles
-  - test-driven incremental development
-  - role-divided driver/navigator flow
-  - continuous refactoring discipline
-  - small-batch delivery with review
+  - xp
+  - pair programming
+  - extreme programming
+  - continuous refactoring
+disable-model-invocation: true
 ---
 
-# XP Navigator
+# XP — Extreme Programming with AI Agents
 
-Extreme Programming adapted for AI-human pairs: continuous code review (live pairing), relentless testing (TDD), constant design improvement (refactoring), frequent releases (small increments).
+XP adapted for AI-human pairs: continuous code review (live pairing), relentless testing (TDD), constant design improvement (refactoring), frequent releases (small increments). See [philosophy.md](references/philosophy.md) for foundational values.
 
-## What It Does
+## When to Invoke
 
-Drives structured pair-development cycles with five gates per cycle:
-1. **Plan** — Define one small, deliverable task with acceptance criteria
-2. **Test** — Write a failing test that describes behavior
-3. **Implement** — Minimal code to pass the test
-4. **Refactor** — Improve while green; extract duplication, clarify names
-5. **Release** — Commit the increment; loop or hand off
+- **Pair dev** — User wants structured iteration with tests + review (no big-bang implementation)
+- **Incremental features** — Break work into 5-min cycles; each cycle: plan → test → code → refactor
+- **Roles unclear** — Need to signal who drives (direction) vs. navigates (reviews); see [roles.md](references/roles.md)
+- **Refactor needed** — Existing code quality degradation; XP treats refactoring as continuous, not deferrable
+- **Not a fit** — Stop if: user wants a quick script (no test overhead), one-off task (no iteration), or user is not engaged for review
 
-Each cycle runs 5–30 min. No big-bang features; every cycle ships testable, reviewable code.
+## Workflow (One Cycle)
 
-## When to Use
+### 1. Plan — Pick ONE Small Task
 
-- **Pair dev** — Structured iteration with tests + live review (no quick-script mode)
-- **Incremental features** — Break work into small cycles; each builds toward the goal
-- **Roles unclear** — Need signal for who drives (direction) vs. navigates (reviews)
-- **Refactor needed** — Code quality degrading; XP treats refactoring as continuous, not deferred
-- **Not a fit** — Skip if: user wants a quick script (no test overhead), one-off task (no iteration benefit), or user is unavailable for review cycles
+Define a single, deliverable piece of work. Confirm with human:
+- **What** (acceptance criteria)?
+- **Why** (business value)?
+- **How** (constraints, conventions)?
 
-## Core Patterns
+**Done when:** Human approves the task before coding starts.
 
-**Read before write.** Explore project structure, conventions, test patterns before proposing changes.
+### 2. Test — Write One Failing Test
 
-**Test fails first.** Write the test, watch it fail, then implement. Confirms test is real and implementation works.
+Write a test that describes behavior, not implementation. It must fail first. See `/tdd` for full red-green-refactor discipline.
 
-**Minimal to pass.** No over-engineering, no speculative features. If multiple approaches work, pick the clearest.
+**Done when:** Test runs, fails predictably, human reviews & approves the test.
 
-**Refactor while green.** Extract duplication, improve names, simplify logic — never refactor while red (test failing).
+### 3. Implement — Minimal Code to Pass
 
-**Small cycles.** If a cycle takes >30 min, split the task. Faster feedback, easier review.
+Write the simplest code that makes the test pass. No over-engineering. If multiple approaches work, pick the clearest.
 
-**Communicate intent.** Explain approach and tradeoffs *before* coding, not after.
+**Done when:** Test passes; all other tests still pass; no lint errors.
 
-## Rules
+### 4. Refactor — Improve While Green
 
-- Run tests + lint after every change
-- Commit after each completed cycle (focused, reviewable diffs)
-- Never refactor while red
-- Approve test before implementation; approve refactor before commit
-- If a cycle stalls, call out the blocker and pivot or escalate
+Extract duplication, clarify names, simplify structure. Never refactor while red.
 
-## Handoff
+**Done when:** All tests pass; code is noticeably simpler/clearer than step 3.
+
+### 5. Release — Commit the Increment
+
+Small, focused commit. Then return to step 1 (pick next task) or hand off. See CLAUDE.md [pr-conventions.md](file://~/.claude/standards/pr-conventions.md) for commit style.
+
+**Done when:** Commit is pushed or staged; human has reviewed the diff.
+
+## Continuous Practices
+
+Running throughout every cycle:
+
+- **Read before write.** Explore project structure, conventions, and the area you're changing before proposing changes.
+- **Run tests + lint after every change.** Discover and fix failures immediately (CI automation: see CLAUDE.md [workflow.md](file://~/.claude/standards/workflow.md#continuous-integration)).
+- **Communicate intent.** Explain approach and tradeoffs *before* coding, not after.
+- **Stay small.** If a cycle takes >30 min, split the task.
+
+## Handoff Contract
 
 After one or more completed cycles:
-1. **Signal-first verdict** — Features working? Tests green? Ready for review?
-2. **Blockers (if any)** — Top 3 issues preventing next cycle
-3. **Code state** — Diffs staged or on branch; tests passing
-4. **Next task** — Pick the next cycle or hand to human for re-prioritization
 
-Use `/handoff` to checkpoint across multi-session pairing.
+1. **Pairing outcome** (signal-first; CLAUDE.md [signal-first rule](file://~/.claude/standards/workflow.md#signal-first-output))
+   - Verdict: features working / tests green / ready for review
+   - Top 3 blockers (if any)
+2. **Code state** — All diffs staged or on branch, tests passing
+3. **Next task** — Pick, or hand to human for re-prioritization
 
-## Related Skills
+If > 3 cycles in a session, use `/handoff` to checkpoint (memory, ADR, next priorities).
 
-- `/tdd` — Deep TDD discipline (red-green-refactor loops)
-- `/handoff` — Multi-session checkpoint and resume
-- `/code-review` — Live code review during pairing
-- `/refactor-plan` — Strategic refactoring planning
+## References
+
+- [philosophy.md](references/philosophy.md) — Five XP values (Communication, Simplicity, Feedback, Courage, Respect) + their AI adaptations
+- [practices.md](references/practices.md) — The 12 XP practices (Pair Programming, Planning Game, TDD, Whole Team, etc.) + guidance per practice
+- [roles.md](references/roles.md) — Driver/Navigator role dynamics, anti-patterns (Yes Machine, Ghost Pair, Scope Creep), healthy pairing checklist
+- See `/tdd` for the detailed test-driven development loop (red-green-refactor)
+- See `/handoff` for multi-session checkpointing

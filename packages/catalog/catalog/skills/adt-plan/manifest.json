@@ -2,7 +2,7 @@
   "id": "adt-plan",
   "name": "Plan",
   "description": "Analyze the codebase and create a structured implementation plan before writing any code",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "skill-md",
     "forgekit",
