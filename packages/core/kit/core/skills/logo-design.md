@@ -2,6 +2,10 @@
 name: logo-design
 description: "Design logos and brand marks from brief to SVG files: concepts, mark type, refinement, testing, guidelines; 1,400+ reference logos. Use for any logo, wordmark, monogram, app icon, favicon or branding request, even without the word \"logo\"."
 
+triggers:
+  - design a logo
+  - make a wordmark
+  - app icon design
 ---
 
 # Logo Design

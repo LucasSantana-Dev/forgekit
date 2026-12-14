@@ -8,6 +8,10 @@ metadata:
   tier: contextual
   canonical_source: ~/.claude/skills/identity-studio
 mcp_servers: [rag-index]
+triggers:
+  - weak visual identity
+  - brand identity for this product
+  - recognition board
 ---
 
 # identity-studio

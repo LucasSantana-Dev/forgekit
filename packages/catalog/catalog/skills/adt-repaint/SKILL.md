@@ -4,6 +4,10 @@ description: 'Build production-grade frontend UI that does not look AI-made or b
 license: Apache-2.0
 metadata:
   homepage: https://github.com/LucasSantana-Dev/repaint
+triggers:
+  - build this page
+  - looks generic
+  - frontend that does not look AI-made
 ---
 
 # repaint

@@ -4,6 +4,10 @@ description: "Rewrite AI-sounding text so it reads like the writer without chang
 license: MIT
 metadata:
   version: "3.1.0"
+triggers:
+  - humanize this text
+  - remove AI tells
+  - sounds like AI
 ---
 
 # Humanizer: remove AI writing patterns

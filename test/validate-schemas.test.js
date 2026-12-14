@@ -228,9 +228,6 @@ describe("validateKit", () => {
       fs.readFileSync(path.join(rootDir, "packages/core/kit/core/agents.json"), "utf8"),
     );
     const registry = agents.toolRegistry;
-    const writeTools = Object.entries(registry)
-      .filter(([, m]) => m.access === "write")
-      .map(([t]) => t);
     const delegateTools = Object.entries(registry)
       .filter(([, m]) => m.access === "delegate")
       .map(([t]) => t);

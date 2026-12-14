@@ -1,16 +1,16 @@
 {
-  "n": 591,
-  "mrr": 0.754,
-  "hit@1": 0.677,
-  "hit@3": 0.831,
-  "hit@5": 0.868,
+  "n": 606,
+  "mrr": 0.758,
+  "hit@1": 0.682,
+  "hit@3": 0.833,
+  "hit@5": 0.87,
   "by_scope": {
     "none": {
-      "n": 591,
-      "mrr": 0.754,
-      "hit@1": 0.677,
-      "hit@3": 0.831,
-      "hit@5": 0.868
+      "n": 606,
+      "mrr": 0.758,
+      "hit@1": 0.682,
+      "hit@3": 0.833,
+      "hit@5": 0.87
     }
   },
   "by_intent": {
@@ -22,11 +22,11 @@
       "hit@5": 0.98
     },
     "skill-trigger": {
-      "n": 541,
-      "mrr": 0.735,
-      "hit@1": 0.651,
-      "hit@3": 0.817,
-      "hit@5": 0.858
+      "n": 556,
+      "mrr": 0.739,
+      "hit@1": 0.656,
+      "hit@3": 0.82,
+      "hit@5": 0.86
     }
   },
   "per_case": [
@@ -1135,6 +1135,30 @@
       "top_hit": "/skills/adt-gh-fix-ci/SKILL.md:?"
     },
     {
+      "query": "graphify query",
+      "expect": "/skills/adt-graphify/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-graphify/SKILL.md:?"
+    },
+    {
+      "query": "knowledge graph of the codebase",
+      "expect": "/skills/adt-graphify/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-graphify/SKILL.md:?"
+    },
+    {
+      "query": "how do these files relate",
+      "expect": "/skills/adt-graphify/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": null,
+      "top_hit": "/skills/adt-token-audit/SKILL.md:?"
+    },
+    {
       "query": "grill-with-options",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
@@ -1301,6 +1325,54 @@
       "intent": "skill-trigger",
       "hit_rank": null,
       "top_hit": "/skills/adt-logo-design/SKILL.md:?"
+    },
+    {
+      "query": "humanize this text",
+      "expect": "/skills/adt-humanizer/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 2,
+      "top_hit": "/docs/rag-architecture.md:?"
+    },
+    {
+      "query": "remove AI tells",
+      "expect": "/skills/adt-humanizer/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-humanizer/SKILL.md:?"
+    },
+    {
+      "query": "sounds like AI",
+      "expect": "/skills/adt-humanizer/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-humanizer/SKILL.md:?"
+    },
+    {
+      "query": "weak visual identity",
+      "expect": "/skills/adt-identity-studio/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-identity-studio/SKILL.md:?"
+    },
+    {
+      "query": "brand identity for this product",
+      "expect": "/skills/adt-identity-studio/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-identity-studio/SKILL.md:?"
+    },
+    {
+      "query": "recognition board",
+      "expect": "/skills/adt-identity-studio/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-identity-studio/SKILL.md:?"
     },
     {
       "query": "sem identidade",
@@ -1549,6 +1621,30 @@
       "intent": "skill-trigger",
       "hit_rank": 1,
       "top_hit": "/skills/adt-learn/SKILL.md:?"
+    },
+    {
+      "query": "design a logo",
+      "expect": "/skills/adt-logo-design/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-logo-design/SKILL.md:?"
+    },
+    {
+      "query": "make a wordmark",
+      "expect": "/skills/adt-logo-design/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-logo-design/SKILL.md:?"
+    },
+    {
+      "query": "app icon design",
+      "expect": "/skills/adt-logo-design/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-logo-design/SKILL.md:?"
     },
     {
       "query": "loop",
@@ -2501,6 +2597,30 @@
       "intent": "skill-trigger",
       "hit_rank": 1,
       "top_hit": "/skills/adt-release-flow/SKILL.md:?"
+    },
+    {
+      "query": "build this page",
+      "expect": "/skills/adt-repaint/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-repaint/SKILL.md:?"
+    },
+    {
+      "query": "looks generic",
+      "expect": "/skills/adt-repaint/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-repaint/SKILL.md:?"
+    },
+    {
+      "query": "frontend that does not look AI-made",
+      "expect": "/skills/adt-repaint/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-repaint/SKILL.md:?"
     },
     {
       "query": "new repo",
@@ -5038,6 +5158,12 @@
       "shadowed_by": "/skills/adt-ci-watch/SKILL.md"
     },
     {
+      "query": "how do these files relate",
+      "expect": "/skills/adt-graphify/SKILL.md",
+      "rank": null,
+      "shadowed_by": "/skills/adt-token-audit/SKILL.md"
+    },
+    {
       "query": "brainstorming",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "rank": null,
@@ -5108,6 +5234,12 @@
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "rank": null,
       "shadowed_by": "/skills/adt-logo-design/SKILL.md"
+    },
+    {
+      "query": "humanize this text",
+      "expect": "/skills/adt-humanizer/SKILL.md",
+      "rank": 2,
+      "shadowed_by": "/docs/rag-architecture.md"
     },
     {
       "query": "sem identidade",
