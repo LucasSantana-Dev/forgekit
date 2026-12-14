@@ -3,17 +3,9 @@
   "name": "Three Man Team",
   "description": "Parallel Architect (Opus), Builder, Reviewer (Sonnet) dispatch for complex multi-phase tasks. Use for 3+ phase features, CRITICAL work, or PRs over 5 files.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "orchestration",
-    "agents",
-    "review"
-  ],
+  "tags": ["skill-md", "forgekit", "orchestration", "agents", "review"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

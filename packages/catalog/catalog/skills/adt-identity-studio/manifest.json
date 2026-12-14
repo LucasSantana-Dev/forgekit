@@ -3,17 +3,9 @@
   "name": "Identity Studio",
   "description": "Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "design",
-    "branding",
-    "frontend"
-  ],
+  "tags": ["skill-md", "forgekit", "design", "branding", "frontend"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

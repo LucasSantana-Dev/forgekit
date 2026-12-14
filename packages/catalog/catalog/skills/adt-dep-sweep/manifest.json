@@ -3,17 +3,9 @@
   "name": "Dependency Sweep",
   "description": "Batch-process Dependabot/Renovate PRs by risk: auto-merge safe ones, surface risky ones for review. Use when bot PRs pile up.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "dependencies",
-    "git",
-    "automation"
-  ],
+  "tags": ["skill-md", "forgekit", "dependencies", "git", "automation"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

@@ -3,17 +3,9 @@
   "name": "Loop Engineer",
   "description": "Designs and builds autonomous agent loops. Use for \"design a loop\", \"build an agent loop\", \"I want this to run automatically\", or self-running feedback cycles.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "orchestration",
-    "automation",
-    "agents"
-  ],
+  "tags": ["skill-md", "forgekit", "orchestration", "automation", "agents"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

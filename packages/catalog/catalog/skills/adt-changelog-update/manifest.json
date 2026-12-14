@@ -3,17 +3,9 @@
   "name": "Changelog Update",
   "description": "Update CHANGELOG.md (Keep a Changelog): promote [Unreleased] to a versioned section. --bump also infers semver, syncs monorepo versions, refreshes lockfiles and opens the release-prep PR. For repos without release-please.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "release",
-    "changelog",
-    "git"
-  ],
+  "tags": ["skill-md", "forgekit", "release", "changelog", "git"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

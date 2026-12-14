@@ -3,17 +3,9 @@
   "name": "Prototype",
   "description": "Build a throwaway prototype before committing to a design: terminal app or UI variations. Use for \"prototype this\", \"let me play with it\", \"try a few designs\".",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "planning",
-    "prototyping",
-    "frontend"
-  ],
+  "tags": ["skill-md", "forgekit", "planning", "prototyping", "frontend"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

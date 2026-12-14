@@ -3,17 +3,9 @@
   "name": "Graphify",
   "description": "Answer codebase, architecture and file-relationship questions via a graphify knowledge graph (query/path/explain), especially when graphify-out/ exists.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "codebase",
-    "knowledge-graph",
-    "onboarding"
-  ],
+  "tags": ["skill-md", "forgekit", "codebase", "knowledge-graph", "onboarding"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

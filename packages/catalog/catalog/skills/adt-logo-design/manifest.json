@@ -3,17 +3,9 @@
   "name": "Logo Design",
   "description": "Design logos and brand marks from brief to SVG files: concepts, mark type, refinement, testing, guidelines; 1,400+ reference logos. Use for any logo, wordmark, monogram, app icon, favicon or branding request, even without the word \"logo\".",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "design",
-    "branding",
-    "svg"
-  ],
+  "tags": ["skill-md", "forgekit", "design", "branding", "svg"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

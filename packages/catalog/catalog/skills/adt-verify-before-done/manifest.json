@@ -3,17 +3,9 @@
   "name": "Verify Before Done",
   "description": "Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for \"is this ready?\", verify, run checks, validate this.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "testing",
-    "verification",
-    "quality"
-  ],
+  "tags": ["skill-md", "forgekit", "testing", "verification", "quality"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

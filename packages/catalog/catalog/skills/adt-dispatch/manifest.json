@@ -3,17 +3,9 @@
   "name": "Dispatch",
   "description": "Parallelize independent audit or evidence-gathering work into 2+ concurrent agent tracks and reconcile into one verdict; also dispatches to the homelab host over SSH.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "orchestration",
-    "agents",
-    "parallel"
-  ],
+  "tags": ["skill-md", "forgekit", "orchestration", "agents", "parallel"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",

@@ -3,17 +3,9 @@
   "name": "Debate",
   "description": "Run a structured multi-agent debate on a decision: independent positions, rebuttal, reconciled synthesis. Use to weigh alternatives before deciding.",
   "version": "0.1.0",
-  "tags": [
-    "skill-md",
-    "forgekit",
-    "decision",
-    "orchestration",
-    "agents"
-  ],
+  "tags": ["skill-md", "forgekit", "decision", "orchestration", "agents"],
   "provider": "claude",
-  "editors": [
-    "claude-code"
-  ],
+  "editors": ["claude-code"],
   "source": {
     "type": "git",
     "repo": "https://github.com/LucasSantana-Dev/forgekit",
