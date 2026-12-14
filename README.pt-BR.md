@@ -44,14 +44,14 @@ Flags (`--tools`, `--dry-run`, `--status`, `--uninstall`), perfis e o wizard int
 
 | Componente | Qtde | Navegar |
 | --- | --- | --- |
-| Skills | 111 | [catálogo](https://forgekit.lucassantana.tech/skills/) · [`packages/catalog/catalog/skills/`](packages/catalog/catalog/skills/) |
-| Hooks | 27 | [catálogo](https://forgekit.lucassantana.tech/hooks/) |
+| Skills | 125 | [catálogo](https://forgekit.lucassantana.tech/skills/) · [`packages/catalog/catalog/skills/`](packages/catalog/catalog/skills/) |
+| Hooks | 28 | [catálogo](https://forgekit.lucassantana.tech/hooks/) |
 | Agentes | 22 | [catálogo](https://forgekit.lucassantana.tech/agents/) |
 | Servidores MCP | 22 | [catálogo](https://forgekit.lucassantana.tech/servers/) |
 | Coleções | 21 | [catálogo](https://forgekit.lucassantana.tech/collections/) |
-| Padrões de playbook | 21 | [`packages/core/patterns/`](packages/core/patterns/) |
+| Padrões de playbook | 33 | [`packages/core/patterns/`](packages/core/patterns/) |
 | Ferramentas | 14 | [catálogo](https://forgekit.lucassantana.tech/tools/) |
-| Arquivos de regras drop-in | 5 | [`packages/core/rules/`](packages/core/rules/) |
+| Arquivos de regras drop-in | 9 | [`packages/core/rules/`](packages/core/rules/) |
 
 Tudo com tradução pt-BR ([`locales/pt-BR/`](locales/pt-BR/)).
 

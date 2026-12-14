@@ -1426,7 +1426,7 @@
       "kind": "hook",
       "id": "session-cost-telemetry",
       "name": "Session Cost Telemetry",
-      "description": "Claude Code SessionEnd hook: parse the session transcript's per-message token usage and append one per-session cost row — tokens + estimated USD, broken down by model — to ~/.claude/metrics/sessions.jsonl. Built-in pricing table for Opus/Sonnet/Haiku so down-tiering shows up as dollars saved. Silent, never blocks (exit 0). Feeds the harness-metrics rolling cost trend.",
+      "description": "Claude Code SessionEnd hook: parse the session transcript's per-message token usage and append one per-session cost row — tokens + estimated USD, broken down by model — to ~/.claude/metrics/sessions.jsonl. Built-in pricing table for Fable/Opus/Sonnet (Haiku kept only for historical transcripts, retired 2026-09-17) so down-tiering shows up as dollars saved. Silent, never blocks (exit 0). Feeds the harness-metrics rolling cost trend.",
       "tags": [
         "hook",
         "claude-code",
@@ -1988,7 +1988,7 @@
       "collectionMembership": [
         "spec-and-planning"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2006,7 +2006,7 @@
       "collectionMembership": [
         "verification-review-gate"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2039,6 +2039,24 @@
       ],
       "collectionMembership": [
         "verification-review-gate"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-changelog-update",
+      "name": "Changelog Update",
+      "description": "Update CHANGELOG.md (Keep a Changelog): promote [Unreleased] to a versioned section. --bump also infers semver, syncs monorepo versions, refreshes lockfiles and opens the release-prep PR. For repos without release-please.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "release",
+        "changelog",
+        "git"
+      ],
+      "collectionMembership": [
+        "release-and-deploy"
       ],
       "version": "0.1.0",
       "deprecated": false
@@ -2176,6 +2194,24 @@
     },
     {
       "kind": "skill",
+      "id": "adt-debate",
+      "name": "Debate",
+      "description": "Run a structured multi-agent debate on a decision: independent positions, rebuttal, reconciled synthesis. Use to weigh alternatives before deciding.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "decision",
+        "orchestration",
+        "agents"
+      ],
+      "collectionMembership": [
+        "multi-agent-orchestration"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
       "id": "adt-debug-deep",
       "name": "Debug Deep",
       "description": "Composite skill — full debugging workflow from \"this is broken\" to root cause and fix. Chains systematic-debugging (root-cause hypotheses) → tracer agent (evidence walk) → sentry (production correlation if applicable) → ci-watch (regression check) → incident-response (if production-impacting). Use when a bug needs deep investigation, not just a quick fix.",
@@ -2213,18 +2249,36 @@
     },
     {
       "kind": "skill",
-      "id": "adt-design-build",
-      "name": "Design Build",
-      "description": "Composite skill — design, scaffold, build, and verify a UI in one workflow. Chains ui-ux-pro-max or web-design-guidelines (audit/principles) → shadcn or tailwind-design-system (component scaffold) → impeccable or frontend-design (build) → webapp-testing (verify). Use when the task is \"build this page\", \"design and implement X\", or any new UI surface.",
+      "id": "adt-dep-sweep",
+      "name": "Dependency Sweep",
+      "description": "Batch-process Dependabot/Renovate PRs by risk: auto-merge safe ones, surface risky ones for review. Use when bot PRs pile up.",
       "tags": [
         "skill-md",
         "forgekit",
-        "core",
-        "composite",
-        "frontend"
+        "dependencies",
+        "git",
+        "automation"
       ],
       "collectionMembership": [
-        "web-app-development"
+        "git-and-version-control"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-dispatch",
+      "name": "Dispatch",
+      "description": "Parallelize independent audit or evidence-gathering work into 2+ concurrent agent tracks and reconcile into one verdict; also dispatches to the homelab host over SSH.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "orchestration",
+        "agents",
+        "parallel"
+      ],
+      "collectionMembership": [
+        "multi-agent-orchestration"
       ],
       "version": "0.1.0",
       "deprecated": false
@@ -2270,7 +2324,7 @@
       "kind": "skill",
       "id": "adt-feature-from-zero",
       "name": "Feature From Zero",
-      "description": "Mega-composite — full greenfield feature development from idea to live. Chains research-and-decide (validate the idea + capture decision) → scope-and-execute (analysis + plan + implement) → design-build (if UI involved) → fix-the-suite (if tests need work) → merge-confidently → ship-it → knowledge-loop. The single command for \"build feature X end-to-end.\"",
+      "description": "Mega-composite — full greenfield feature development from idea to live. Chains research-and-decide (validate the idea + capture decision) → scope-and-execute (analysis + plan + implement) → repaint (if UI involved) → fix-the-suite (if tests need work) → merge-confidently → ship-it → knowledge-loop. The single command for \"build feature X end-to-end.\"",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2303,6 +2357,96 @@
     },
     {
       "kind": "skill",
+      "id": "adt-gh-fix-ci",
+      "name": "GitHub Fix CI",
+      "description": "Diagnose red, flaky or blocked PR checks: isolate the first real blocker from noise, read Actions logs, and fix failing checks on your own PR branch. Handles Buildkite and SonarCloud by reporting. Use when CI is red before merge.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "ci",
+        "git",
+        "debugging",
+        "github"
+      ],
+      "collectionMembership": [
+        "verification-review-gate"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-graphify",
+      "name": "Graphify",
+      "description": "Answer codebase, architecture and file-relationship questions via a graphify knowledge graph (query/path/explain), especially when graphify-out/ exists.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "codebase",
+        "knowledge-graph",
+        "onboarding"
+      ],
+      "collectionMembership": [
+        "codebase-onboarding"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-grill-with-options",
+      "name": "Grill With Options",
+      "description": "Interview skill with four modes: options (default, bounded 2-4 option AskUserQuestion forks), open (Q plus GUESS), docs (vs CONTEXT.md and ADRs), explore (2-3 approaches, no code). Use for grill me, help me decide, brainstorm.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "planning",
+        "decision",
+        "interview"
+      ],
+      "collectionMembership": [
+        "spec-and-planning"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-humanizer",
+      "name": "Humanizer",
+      "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler. Based on Wikipedia's \"Signs of AI writing.\"",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "writing",
+        "editing"
+      ],
+      "collectionMembership": [
+        "research-and-writing"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-identity-studio",
+      "name": "Identity Studio",
+      "description": "Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "design",
+        "branding",
+        "frontend"
+      ],
+      "collectionMembership": [
+        "web-app-development"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
       "id": "adt-knowledge-loop",
       "name": "Knowledge Loop",
       "description": "Composite skill — query, capture, improve, and persist knowledge in one workflow. Chains recall (RAG query) → sync-memories (write durable note) → rag-curate (improve weak retrievals) → handoff (durable snapshot if session-ending). Use when the work involves \"what did we decide\", \"remember this\", \"save where we are\", or any closing checkpoint.",
@@ -2316,7 +2460,7 @@
       "collectionMembership": [
         "token-and-context-optimization"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2338,6 +2482,24 @@
     },
     {
       "kind": "skill",
+      "id": "adt-logo-design",
+      "name": "Logo Design",
+      "description": "Design logos and brand marks from brief to SVG files: concepts, mark type, refinement, testing, guidelines; 1,400+ reference logos. Use for any logo, wordmark, monogram, app icon, favicon or branding request, even without the word \"logo\".",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "design",
+        "branding",
+        "svg"
+      ],
+      "collectionMembership": [
+        "web-app-development"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
       "id": "adt-loop",
       "name": "Loop",
       "description": "Autonomous development cycle — plan, implement, test, review, fix, commit, and PR without stopping",
@@ -2350,6 +2512,24 @@
         "git",
         "planning",
         "orchestration"
+      ],
+      "collectionMembership": [
+        "multi-agent-orchestration"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-loop-engineer",
+      "name": "Loop Engineer",
+      "description": "Designs and builds autonomous agent loops. Use for \"design a loop\", \"build an agent loop\", \"I want this to run automatically\", or self-running feedback cycles.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "orchestration",
+        "automation",
+        "agents"
       ],
       "collectionMembership": [
         "multi-agent-orchestration"
@@ -2445,7 +2625,7 @@
       "collectionMembership": [
         "claude-code-power-user"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2498,7 +2678,7 @@
       "collectionMembership": [
         "multi-agent-orchestration"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2553,7 +2733,7 @@
         "solo-developer-starter",
         "spec-and-planning"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2589,7 +2769,7 @@
       "collectionMembership": [
         "git-and-version-control"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2606,6 +2786,24 @@
       ],
       "collectionMembership": [
         "production-debugging"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-prototype",
+      "name": "Prototype",
+      "description": "Build a throwaway prototype before committing to a design: terminal app or UI variations. Use for \"prototype this\", \"let me play with it\", \"try a few designs\".",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "planning",
+        "prototyping",
+        "frontend"
+      ],
+      "collectionMembership": [
+        "spec-and-planning"
       ],
       "version": "0.1.0",
       "deprecated": false
@@ -2687,7 +2885,7 @@
       "collectionMembership": [
         "rag-maintenance"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2800,6 +2998,25 @@
     },
     {
       "kind": "skill",
+      "id": "adt-repaint",
+      "name": "Repaint",
+      "description": "Build production-grade frontend UI that does not look AI-made or borrowed: identity from the client's world, references, tokens, interaction, a11y/SEO, slop audit. Use when building any page, component or dashboard; when the owner says the result looks generic; or when a product needs a visual language of its own.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "frontend",
+        "design",
+        "accessibility",
+        "seo"
+      ],
+      "collectionMembership": [
+        "web-app-development"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
       "id": "adt-repo-intake",
       "name": "Repo Intake",
       "description": "Onboard into an unfamiliar repository fast before making any changes",
@@ -2847,7 +3064,7 @@
         "research-and-writing",
         "spec-and-planning"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2865,7 +3082,7 @@
       "collectionMembership": [
         "context-rag-launchpad"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2936,7 +3153,7 @@
       "collectionMembership": [
         "professional-work-toolkit"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -2978,7 +3195,7 @@
       "kind": "skill",
       "id": "adt-seo-a11y-audit",
       "name": "SEO A11y Audit",
-      "description": "Composite skill — full SEO + Accessibility audit of a website or webapp in one workflow. Chains audit-website (squirrelscan SEO + tech + perf scan) + seo-audit (SEO framing) + playwright-best-practices (axe-core a11y) + ui-audit (design-system accessibility patterns) → reconciled severity-ranked report split by SEO vs A11y vs Both. Use for periodic site health checks, pre-launch audits, or when search rankings drop.",
+      "description": "Composite skill — full SEO + Accessibility audit of a website or webapp in one workflow. Chains audit-website (squirrelscan SEO + tech + perf scan) + seo-audit (SEO framing) + playwright-best-practices (axe-core a11y) + repaint (design-system accessibility patterns) → reconciled severity-ranked report split by SEO vs A11y vs Both. Use for periodic site health checks, pre-launch audits, or when search rankings drop.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3008,7 +3225,7 @@
         "codebase-onboarding",
         "solo-developer-starter"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -3063,7 +3280,7 @@
       "collectionMembership": [
         "release-and-deploy"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -3091,7 +3308,7 @@
       "kind": "skill",
       "id": "adt-smart-model-route",
       "name": "Smart Model Route",
-      "description": "Auto-classify prompt complexity via Haiku (with heuristic fallback) and inject model routing hints for Agent tool calls. Wired as a UserPromptSubmit hook — fires on every prompt, routes low tasks to Haiku, standard to Sonnet, complex to Sonnet with thorough reasoning, and critical (security/arch/migrations) to Opus.",
+      "description": "Auto-classify prompt complexity via Sonnet (with heuristic fallback) and inject model routing hints for Agent tool calls. Wired as a UserPromptSubmit hook — fires on every prompt, routes low and standard tasks to Sonnet, complex to Sonnet with thorough reasoning, and critical (security/arch/migrations) to Opus, with Fable for apex reasoning. Haiku is retired.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3106,7 +3323,7 @@
         "multi-agent-orchestration",
         "token-and-context-optimization"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -3166,7 +3383,7 @@
       "collectionMembership": [
         "token-and-context-optimization"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -3223,6 +3440,24 @@
     },
     {
       "kind": "skill",
+      "id": "adt-three-man-team",
+      "name": "Three Man Team",
+      "description": "Parallel Architect (Opus), Builder, Reviewer (Sonnet) dispatch for complex multi-phase tasks. Use for 3+ phase features, CRITICAL work, or PRs over 5 files.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "orchestration",
+        "agents",
+        "review"
+      ],
+      "collectionMembership": [
+        "multi-agent-orchestration"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
       "id": "adt-ticket",
       "name": "Ticket",
       "description": "Assemble a Jira/Linear/GitHub-Issue body from recent commits, diff, and branch context",
@@ -3258,23 +3493,6 @@
       ],
       "collectionMembership": [
         "token-and-context-optimization"
-      ],
-      "version": "0.1.0",
-      "deprecated": false
-    },
-    {
-      "kind": "skill",
-      "id": "adt-ui-audit",
-      "name": "UI Audit",
-      "description": "UI/UX design system reference, pattern library, and focused review guidance for web and mobile applications. Use for targeted design research, pattern selection, UX audits, accessibility guidance, palette and typography selection, layout heuristics, and component pattern research. Covers 50+ styles, 97 color palettes, 57 font pairings, Web Interface Guidelines compliance, and concrete visual/usability improvements for modern SaaS and product interfaces.",
-      "tags": [
-        "skill-md",
-        "forgekit",
-        "core",
-        "diagnostics"
-      ],
-      "collectionMembership": [
-        "web-app-development"
       ],
       "version": "0.1.0",
       "deprecated": false
@@ -3330,6 +3548,24 @@
         "production-debugging",
         "professional-work-toolkit",
         "release-and-deploy",
+        "verification-review-gate"
+      ],
+      "version": "0.1.0",
+      "deprecated": false
+    },
+    {
+      "kind": "skill",
+      "id": "adt-verify-before-done",
+      "name": "Verify Before Done",
+      "description": "Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for \"is this ready?\", verify, run checks, validate this.",
+      "tags": [
+        "skill-md",
+        "forgekit",
+        "testing",
+        "verification",
+        "quality"
+      ],
+      "collectionMembership": [
         "verification-review-gate"
       ],
       "version": "0.1.0",
@@ -3890,7 +4126,7 @@
       "collectionMembership": [
         "spec-and-planning"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {
@@ -4021,7 +4257,7 @@
         "claude-code-power-user",
         "spec-and-planning"
       ],
-      "version": "0.1.0",
+      "version": "0.2.0",
       "deprecated": false
     },
     {

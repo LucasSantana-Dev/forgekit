@@ -1,17 +1,17 @@
-# AI Dev Toolkit
+# Forge Kit
 
 > Reusable patterns, drop-in rules, portable skills, and cross-tool setup automation for AI-assisted development. Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, and Antigravity.
 
 <!-- llms-catalog-start -->
 Key capabilities:
 - 33 tool-agnostic workflow patterns
-- 111 portable skills for autonomous development
+- 125 portable skills for autonomous development
 - 22 catalog agents in `packages/catalog/catalog/agents/`
 - Cross-tool installer (forge-kit) with interactive setup wizard
 - Autonomous loop engine with governance gates
 
 ## Catalog overview
-- 111 portable skills in `packages/catalog/catalog/skills/`
+- 125 portable skills in `packages/catalog/catalog/skills/`
 - 22 catalog agents in `packages/catalog/catalog/agents/`
 - 21 collections organizing workflows and personas
 - 22 MCP server definitions in `packages/catalog/catalog/servers/`
