@@ -2,11 +2,6 @@
   "$schema": "../schema/routing.schema.json",
   "version": "2.0.0",
   "tiers": {
-    "haiku": {
-      "description": "Fast, cheap — search, lookup, grep, simple Q&A",
-      "maxTokens": 2000,
-      "contextBudget": "low"
-    },
     "sonnet": {
       "description": "Balanced — standard implementation, code review, debugging",
       "maxTokens": 8000,
@@ -16,11 +11,16 @@
       "description": "Powerful — architecture, planning, complex multi-file work",
       "maxTokens": 16000,
       "contextBudget": "high"
+    },
+    "fable": {
+      "description": "Apex reasoning, reserved for the hardest planning and architecture calls (Opus is the fallback)",
+      "maxTokens": 32000,
+      "contextBudget": "high"
     }
   },
   "categories": {
     "quick": {
-      "tier": "haiku",
+      "tier": "sonnet",
       "signals": ["<20 lines", "single file", "typo", "config edit", "rename"]
     },
     "standard": {
@@ -62,7 +62,7 @@
       ]
     },
     "planning": {
-      "tier": "opus",
+      "tier": "fable",
       "signals": [
         "PRD",
         "architecture decision",
@@ -87,41 +87,45 @@
     "escalation": {
       "trigger": "2 consecutive failures at current tier",
       "action": "promote to next tier",
-      "chain": ["haiku", "sonnet", "opus"]
+      "chain": ["sonnet", "opus", "fable"]
     }
   },
   "providers": {
     "anthropic": {
-      "haiku": "claude-haiku-4-5",
-      "sonnet": "claude-sonnet-4-6",
-      "opus": "claude-opus-4-6"
+      "sonnet": "claude-sonnet-5-5",
+      "opus": "claude-opus-5-5",
+      "fable": "claude-fable-5-2"
     },
     "openai": {
-      "haiku": "gpt-5.4-mini",
       "sonnet": "gpt-5.4",
-      "opus": "gpt-5-codex"
+      "opus": "gpt-5-codex",
+      "fable": "gpt-5-codex"
     },
     "google": {
-      "haiku": "gemini-2.0-flash",
       "sonnet": "gemini-2.5-pro",
-      "opus": "gemini-2.5-pro"
+      "opus": "gemini-2.5-pro",
+      "fable": "gemini-2.5-pro"
     },
     "openrouter": {
-      "haiku": "anthropic/claude-haiku-4-5",
-      "sonnet": "anthropic/claude-sonnet-4-6",
-      "opus": "anthropic/claude-opus-4-6"
+      "sonnet": "anthropic/claude-sonnet-5-5",
+      "opus": "anthropic/claude-opus-5-5",
+      "fable": "anthropic/claude-fable-5-2"
     },
     "ollama": {
-      "haiku": "qwen3.5:9b",
       "sonnet": "qwen3.5:27b",
-      "opus": "qwen3.5:27b"
+      "opus": "qwen3.5:27b",
+      "fable": "qwen3.5:27b"
     }
   },
   "heuristics": {
     "lines_threshold_quick": 20,
     "lines_threshold_deep": 200,
     "cross_repo_always_deep": true,
-    "target_distribution": { "haiku": 0.4, "sonnet": 0.45, "opus": 0.15 },
-    "fallback_order": ["sonnet", "haiku", "opus"]
+    "target_distribution": {
+      "sonnet": 0.75,
+      "opus": 0.2,
+      "fable": 0.05
+    },
+    "fallback_order": ["sonnet", "opus", "fable"]
   }
 }

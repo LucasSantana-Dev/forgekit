@@ -69,7 +69,7 @@ forgekit/
 └── locales/pt-BR         # Portuguese mirror
 ```
 
-Agents execute in gated phases (`PLAN → IMPLEMENT → VERIFY → REVIEW → SECURE → COMMIT`), auto-fixing lint/type/test failures, and always pausing for destructive actions (deploys, migrations, force pushes). Specialist agents route by domain and reference model *tiers* (`haiku`/`sonnet`/`opus`), so you can swap providers without touching definitions. Details: [primitives](docs/guides/primitives.md) · [agents vs skills](docs/guides/agents-vs-skills.md) · [tool matrix](docs/guides/tool-matrix.md).
+Agents execute in gated phases (`PLAN → IMPLEMENT → VERIFY → REVIEW → SECURE → COMMIT`), auto-fixing lint/type/test failures, and always pausing for destructive actions (deploys, migrations, force pushes). Specialist agents route by domain and reference model *tiers* (`sonnet`/`opus`/`fable`), so you can swap providers without touching definitions. Details: [primitives](docs/guides/primitives.md) · [agents vs skills](docs/guides/agents-vs-skills.md) · [tool matrix](docs/guides/tool-matrix.md).
 
 ---
 

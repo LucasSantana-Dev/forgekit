@@ -12,7 +12,7 @@ Usar um modelo de fronteira para toda tarefa desperdiça dinheiro e tempo. Usar 
 
 | Tier | Use para | Exemplos |
 |------|---------|---------|
-| **Rápido** (Haiku, GPT-5.4 mini, Flash) | Edições simples, formatação, mudanças de config, renomear arquivos, lookups rápidos | Corrigir typo, renomear variável, atualizar versão de dependência |
+| **Rápido** (Sonnet no Claude; GPT-5.4 mini, Flash nos demais) | Edições simples, formatação, mudanças de config, renomear arquivos, lookups rápidos | Corrigir typo, renomear variável, atualizar versão de dependência |
 | **Padrão** (Sonnet, GPT-5.4, Pro) | Implementação, debugging, refatoração, escrita de testes | Construir feature, corrigir bug, escrever testes, fazer code review |
 | **Profundo** (Opus, GPT-5-Codex, Deep Research) | Design de arquitetura, impacto cross-system, debugging complexo, planejamento | Desenhar API, analisar race condition, planejar migração |
 
@@ -50,9 +50,9 @@ Um dia típico pode ser: 70% Rápido, 25% Padrão, 5% Profundo.
 
 | Tier | Claude | OpenAI | Google |
 |------|--------|--------|--------|
-| Rápido | Haiku 4.5 | GPT-5.4 mini | Flash 2.5 |
-| Padrão | Sonnet 4.6 | GPT-5.4 | Pro 2.5 |
-| Profundo | Opus 4.6 | GPT-5-Codex | Deep Research |
+| Rápido | Sonnet 5.5 (Haiku aposentado em 2026-09-17) | GPT-5.4 mini | Flash 2.5 |
+| Padrão | Sonnet 5.5 | GPT-5.4 | Pro 2.5 |
+| Profundo | Opus 5.5 (Fable 5.2 para raciocínio de ponta) | GPT-5-Codex | Deep Research |
 
 ## Implementação
 
@@ -63,7 +63,7 @@ Defina agentes nomeados com assignments fixos de modelo:
 ```json
 {
   "agents": {
-    "fast": { "model": "haiku-tier", "tools": ["read", "write", "edit", "bash"] },
+    "fast": { "model": "fast-tier", "tools": ["read", "write", "edit", "bash"] },
     "primary": { "model": "standard-tier", "tools": ["all"] },
     "architect": { "model": "deep-tier", "tools": ["all"] }
   }

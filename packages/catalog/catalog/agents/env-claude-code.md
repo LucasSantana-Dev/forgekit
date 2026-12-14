@@ -67,7 +67,7 @@ tags: [agent, ...]
 # Agent body (system prompt in Markdown)
 ```
 
-Current model IDs: `claude-opus-4-7`, `claude-sonnet-4-6`, `claude-haiku-4-5-20251001`.
+Current model IDs: `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5` (Haiku retired 2026-09-17).
 
 ## Hooks
 

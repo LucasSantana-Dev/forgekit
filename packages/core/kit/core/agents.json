@@ -171,7 +171,6 @@
       "fallback": {
         "chain": [
           "sonnet",
-          "haiku",
           "opus"
         ],
         "onFailure": "retry-then-escalate"
@@ -211,7 +210,6 @@
       "fallback": {
         "chain": [
           "sonnet",
-          "haiku",
           "opus"
         ],
         "onFailure": "retry-then-escalate"
@@ -245,8 +243,7 @@
       "reportsTo": "architect",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "retry-then-escalate"
       },
@@ -280,8 +277,7 @@
       "reportsTo": "architect",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "retry-then-escalate"
       },
@@ -312,8 +308,7 @@
       "reportsTo": "architect",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "degrade-gracefully"
       },
@@ -341,8 +336,7 @@
       "reportsTo": "orchestrator",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "skip-review-log-warning"
       },
@@ -370,8 +364,7 @@
       "reportsTo": "reviewer",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "fall-back-to-reviewer"
       },
@@ -398,8 +391,7 @@
       "reportsTo": "reviewer",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "fall-back-to-reviewer"
       },
@@ -425,8 +417,7 @@
       "reportsTo": "reviewer",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "fall-back-to-reviewer"
       },
@@ -452,8 +443,7 @@
       "reportsTo": "reviewer",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "fall-back-to-reviewer"
       },
@@ -480,8 +470,7 @@
       "reportsTo": "orchestrator",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "degrade-gracefully"
       },
@@ -513,8 +502,7 @@
       "reportsTo": "orchestrator",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "proceed-without"
       },
@@ -525,7 +513,7 @@
       ]
     },
     "explorer": {
-      "tier": "haiku",
+      "tier": "sonnet",
       "title": "Codebase Scout",
       "role": "Fast codebase grep, file lookups, symbol search \u2014 cheapest possible",
       "skills": [],
@@ -538,9 +526,7 @@
       "async": true,
       "reportsTo": "orchestrator",
       "fallback": {
-        "chain": [
-          "haiku"
-        ],
+        "chain": [],
         "onFailure": "use-direct-tools"
       },
       "aliases": [
@@ -568,8 +554,7 @@
       "reportsTo": "reviewer",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "skip-review-log-warning"
       },
@@ -596,8 +581,7 @@
       "reportsTo": "security",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "degrade-gracefully"
       },
@@ -623,8 +607,7 @@
       "reportsTo": "backend",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "degrade-gracefully"
       },
@@ -653,8 +636,7 @@
       "reportsTo": "backend",
       "fallback": {
         "chain": [
-          "sonnet",
-          "haiku"
+          "sonnet"
         ],
         "onFailure": "retry-then-escalate"
       },

@@ -99,7 +99,7 @@ git push -u origin feature/my-feature
 <!-- section: agent-routing -->
 ## Agent Routing
 Use specialized agents for parallel work. Delegate by complexity:
-- **Quick lookups / grep / file reads**: cheapest/fastest model (Haiku tier)
+- **Quick lookups / grep / file reads**: cheapest/fastest live model (Sonnet; Haiku retired 2026-09-17)
 - **Standard implementation**: mid-tier model (Sonnet tier)
 - **Architecture decisions / complex debugging**: top-tier model (Opus tier)
 

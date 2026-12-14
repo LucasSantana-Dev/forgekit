@@ -151,13 +151,12 @@ Route subagents to the cheapest model that can do the job:
 
 | Tier | Model | Task Types |
 |------|-------|-----------|
-| Haiku | Fast/cheap | Trivial fixes, config edits, lookups, spec review (mechanical) |
-| Sonnet | Default | Standard implementation, bug fixes, test writing, code quality review |
+| Sonnet | Default | Trivial fixes, lookups, standard implementation, bug fixes, test writing, code quality review (Haiku retired 2026-09-17) |
 | Opus | Slow/expensive | Architecture decisions, cross-repo analysis, ambiguous requirements |
 
 **Routing heuristics:**
-- Lines changed < 20 → Haiku; 20–200 → Sonnet; >200 or architectural → Opus
-- Single file → Haiku; multi-file → Sonnet; cross-repo → Opus
+- Lines changed < 20 → Sonnet (low effort); 20–200 → Sonnet; >200 or architectural → Opus
+- Single file → Sonnet (low effort); multi-file → Sonnet; cross-repo → Opus
 
 ### Ralph — PRD-Driven Persistence
 

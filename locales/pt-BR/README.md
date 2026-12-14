@@ -170,7 +170,7 @@ Tarefas são roteadas para o especialista certo automaticamente:
 }
 ```
 
-Agentes referenciam tiers (`haiku`/`sonnet`/`opus`), não models específicos. Troque providers sem alterar definições de agent.
+Agentes referenciam tiers (`sonnet`/`opus`/`fable`), não models específicos. Troque providers sem alterar definições de agent.
 
 ## Como funciona a execução autônoma?
 

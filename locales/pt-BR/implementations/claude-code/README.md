@@ -10,7 +10,7 @@ Ele se destaca em:
 - exploração profunda de codebases com ferramentas de busca embutidas
 - memória persistente entre sessões
 - extensibilidade via servidores MCP, skills e hooks
-- roteamento multi-modelo (Sonnet, Opus, Haiku)
+- roteamento multi-modelo (Fable, Opus, Sonnet)
 - workflow de tool-calling com gates de confirmação
 
 Esta implementação mostra como aplicar os patterns do toolkit à arquitetura do Claude Code.
@@ -662,13 +662,15 @@ chave `teams` configurada em `settings.json`.
 
 ## Roteamento Multi-Model
 
-Claude Code suporta três tiers de modelo:
+Claude Code roteia entre três tiers de modelo ativos (Haiku foi aposentado em 2026-09-17):
 
-| Model                     | ID         | Use For                              | Cost (in/out) | Context |
-| ------------------------- | ---------- | ------------------------------------ | ------------- | ------- |
-| claude-sonnet-4-6         | Sonnet 4.6 | Trabalho default, maior parte das tarefas | $3/$15        | 200K    |
-| claude-opus-4-6           | Opus 4.6   | Arquitetura complexa, análise profunda | $15/$75       | 1M      |
-| claude-haiku-4-5-20251001 | Haiku 4.5  | Subagentes, checks rápidos, formatação | $1/$5         | 200K    |
+| Model             | ID         | Use For                                        | Cost (in/out)  | Context |
+| ----------------- | ---------- | ---------------------------------------------- | -------------- | ------- |
+| claude-sonnet-5-5 | Sonnet 5.5 | Trabalho default, subagentes, checks rápidos   | $3/$15         | 200K    |
+| claude-opus-5-5   | Opus 5.5   | Arquitetura complexa, análise profunda         | ver preços     | 1M      |
+| claude-fable-5-2  | Fable 5.2  | Raciocínio de ponta (Opus é o fallback)        | ver preços     | 1M      |
+
+Haiku 4.5 ($1/$5) foi aposentado em 2026-09-17. O que ia para Haiku agora vai para Sonnet.
 
 **Estratégia de roteamento:**
 
@@ -681,7 +683,9 @@ Claude Code suporta três tiers de modelo:
   - Complex debugging requiring deep trace analysis
   - Refactoring with cross-cutting concerns
   - Security-critical code review
-- **Use Haiku for:**
+- **Use Fable for:**
+  - Apex reasoning calls where Opus is not enough (fall back to Opus if unavailable)
+- **Keep Sonnet for:**
   - Formatting/linting fixes
   - Simple test generation
   - Documentation updates
@@ -691,19 +695,19 @@ Claude Code suporta três tiers de modelo:
 
 1. Comece com Sonnet para trabalho geral
 2. Troque para Opus se Claude travar depois de 2-3 turnos
-3. Use Haiku para operações em lote (via API programática, não pela CLI)
+3. Reserve Fable para os raciocínios mais difíceis, com Opus como fallback
 
 ### Roteamento de Modelo para Subagentes
 
 Claude Code cria subagentes para trabalho em background (compactação, tarefas paralelas).
-Por padrão, eles usam o mesmo modelo da sessão principal. Direcione-os para Haiku automaticamente:
+Por padrão, eles usam o mesmo modelo da sessão principal. Direcione-os para Sonnet automaticamente:
 
 Em `~/.claude/settings.json` (ou rode `bash tools/setup-claude-code.sh` — ele faz isso por você):
 
 ```json
 {
   "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-haiku-4-5-20251001"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5"
   }
 }
 ```
@@ -734,18 +738,18 @@ npm install -g @musistudio/claude-code-router
       "api_base_url": "https://api.anthropic.com/v1/messages",
       "api_key": "$ANTHROPIC_API_KEY",
       "models": [
-        "claude-sonnet-4-6",
-        "claude-opus-4-6",
-        "claude-haiku-4-5-20251001"
+        "claude-sonnet-5-5",
+        "claude-opus-5-5",
+        "claude-fable-5-2"
       ],
       "transformer": { "use": ["Anthropic"] }
     }
   ],
   "Router": {
-    "default": "anthropic,claude-sonnet-4-6",
-    "background": "anthropic,claude-haiku-4-5-20251001",
-    "think": "anthropic,claude-opus-4-6",
-    "longContext": "anthropic,claude-opus-4-6",
+    "default": "anthropic,claude-sonnet-5-5",
+    "background": "anthropic,claude-sonnet-5-5",
+    "think": "anthropic,claude-opus-5-5",
+    "longContext": "anthropic,claude-opus-5-5",
     "longContextThreshold": 120000
   }
 }

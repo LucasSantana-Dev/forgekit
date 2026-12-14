@@ -69,7 +69,7 @@ forgekit/
 └── locales/pt-BR         # Espelho em português
 ```
 
-Agentes executam em fases com gates (`PLAN → IMPLEMENT → VERIFY → REVIEW → SECURE → COMMIT`), corrigindo lint/tipos/testes sozinhos e sempre pausando para ações destrutivas (deploys, migrations, force push). Agentes especialistas roteiam por domínio e referenciam *tiers* de modelo (`haiku`/`sonnet`/`opus`), permitindo trocar de provider sem tocar nas definições. Detalhes: [primitives](docs/guides/primitives.md) · [agents vs skills](docs/guides/agents-vs-skills.md) · [tool matrix](docs/guides/tool-matrix.md).
+Agentes executam em fases com gates (`PLAN → IMPLEMENT → VERIFY → REVIEW → SECURE → COMMIT`), corrigindo lint/tipos/testes sozinhos e sempre pausando para ações destrutivas (deploys, migrations, force push). Agentes especialistas roteiam por domínio e referenciam *tiers* de modelo (`sonnet`/`opus`/`fable`), permitindo trocar de provider sem tocar nas definições. Detalhes: [primitives](docs/guides/primitives.md) · [agents vs skills](docs/guides/agents-vs-skills.md) · [tool matrix](docs/guides/tool-matrix.md).
 
 ---
 

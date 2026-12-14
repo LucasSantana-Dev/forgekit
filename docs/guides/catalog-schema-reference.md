@@ -145,7 +145,7 @@ entirely = section doesn't render.
 
 ### `agent`
 
-- **`model`** — model ID (e.g. `claude-opus-4-7`, `claude-sonnet-4-6`).
+- **`model`** — model ID (e.g. `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5-2`).
 - **`level`** — 1–5, autonomy/permission tier if the upstream source uses one.
 - **`disallowed_tools`** — array of tool names the sub-agent must not call
   (defence-in-depth; the host is expected to enforce).

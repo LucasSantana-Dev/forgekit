@@ -29,7 +29,7 @@ Model choice is now a cost/quality tradeoff, not a binary "do I need reasoning" 
 
 Three realities changed the game in Q1 2026:
 
-1. **Frontier models have frontier pricing.** Opus 4 reasoning tokens cost 15x base Claude Haiku 4.5. o3-mini costs more than Sonnet per input token.
+1. **Frontier models have frontier pricing.** Opus-class reasoning tokens cost several times the base Claude Sonnet 5.5 rate (Haiku was retired 2026-09-17). o3-mini costs more than Sonnet per input token.
 2. **Iterative workflows are expensive.** Generating prose, asking the model to reformat it, then parsing the output burns 3-5x tokens compared to schema-first design.
 3. **Cache hits vary wildly by provider.** Anthropic prompt caching (TTL 5 min, automatic reuse) saves 90% of cached-segment cost; OpenAI cache hits reset on model/parameter changes; local Ollama has no cache.
 
@@ -39,7 +39,7 @@ The three-tier routing heuristic is still correct, but incomplete. You now need 
 
 ```
 Is this a one-off, low-stakes question (explain, brainstorm, summarize)?
-  ├─ YES → Haiku 4.5 (1x cost, 5-10 ms latency)
+  ├─ YES → Sonnet 5.5 (1x cost, lowest latency of the live Claude tiers)
   └─ NO  → continue
 
 Does the task require extended reasoning (multi-step math, proof writing, hard logic)?
@@ -48,14 +48,14 @@ Does the task require extended reasoning (multi-step math, proof writing, hard l
   └─ NO  → continue
 
 Is the task code generation, refactoring, test writing (needs context awareness)?
-  ├─ YES → Claude Sonnet 4.6 or Haiku 4.5 depending on context size
-  │         (Sonnet: 5-8x Haiku, better for >10 file scope; Haiku for small diffs)
+  ├─ YES → Claude Sonnet 5.5, Opus 5.5 only when the scope is large
+  │         (Sonnet for most diffs; step up to Opus for >10 file scope)
   └─ NO  → continue
 
 Is this embeddings, semantic search, or lightweight classification?
-  ├─ YES → Haiku-small / Gemini Flash or local Ollama embed
+  ├─ YES → a small Sonnet-class model / Gemini Flash or local Ollama embed
   │         (10-100x cheaper than reasoning; use only if accuracy <97% acceptable)
-  └─ NO  → Standard task: Sonnet 4.6
+  └─ NO  → Standard task: Sonnet 5.5
 ```
 
 ## Real-World Token Cost Breakdown
@@ -125,7 +125,7 @@ Tag every request with user, feature, and model choice. Route through OpenTeleme
 
 Use this data to:
 - **Cost by feature**: Which features are expensive? (Migrate to cheaper model or optimize prompts.)
-- **Cost by user tier**: Free users → Haiku only; paid → Sonnet; enterprise → Opus + reasoning.
+- **Cost by user tier**: Free users → Sonnet only; paid → Sonnet; enterprise → Opus (or Fable) + reasoning.
 - **Cache ROI**: If cached-segment hit rate >20%, evaluate prompt caching on that request type.
 - **Model performance**: o3-mini vs Sonnet on the same task — which one had higher quality (lower retry rate)?
 

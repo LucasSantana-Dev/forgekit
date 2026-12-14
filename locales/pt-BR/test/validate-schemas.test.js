@@ -204,7 +204,7 @@ describe("validateKit", () => {
       fs.readFileSync(path.join(rootDir, "kit/core/agents.json"), "utf8"),
     );
     for (const [, agent] of Object.entries(agents.agents)) {
-      expect(["haiku", "sonnet", "opus"]).toContain(agent.tier);
+      expect(["sonnet", "opus", "fable"]).toContain(agent.tier);
     }
   });
 
@@ -236,14 +236,7 @@ describe("validateKit", () => {
       .map(([t]) => t);
 
     for (const [name, agent] of Object.entries(agents.agents)) {
-      if (agent.tier === "haiku") {
-        const writesHeld = agent.tools.filter((t) => writeTools.includes(t));
-        expect({ agent: name, writesHeld }).toEqual({
-          agent: name,
-          writesHeld: [],
-        });
-      }
-      if (agent.tier !== "opus") {
+      if (!["opus", "fable"].includes(agent.tier)) {
         const delegatesHeld = agent.tools.filter((t) =>
           delegateTools.includes(t),
         );

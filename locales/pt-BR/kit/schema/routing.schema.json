@@ -14,7 +14,7 @@
         "type": "object",
         "required": ["tier"],
         "properties": {
-          "tier": { "type": "string", "enum": ["haiku", "sonnet", "opus"] }
+          "tier": { "type": "string", "enum": ["sonnet", "opus", "fable"] }
         },
         "additionalProperties": true
       }

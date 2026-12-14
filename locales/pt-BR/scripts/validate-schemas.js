@@ -144,7 +144,7 @@ const REQUIRED_KIT_CONFIGS = [
   "kit/core/mcp.json",
 ];
 
-const VALID_TIERS = ["haiku", "sonnet", "opus"];
+const VALID_TIERS = ["sonnet", "opus", "fable"];
 
 function validateJsonSchema(rootDir, configPath) {
   const full = path.join(rootDir, configPath);

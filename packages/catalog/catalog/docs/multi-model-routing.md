@@ -30,7 +30,7 @@ Using a frontier model for every task wastes money and time. Using a weak model 
 
 | Tier | Use For | Examples |
 |------|---------|---------|
-| **Fast** (Haiku, GPT-5.4 mini, Flash) | Simple edits, formatting, config changes, file renames, quick lookups | Fix a typo, rename a variable, update a dependency version |
+| **Fast** (Sonnet on Claude; GPT-5.4 mini, Flash elsewhere) | Simple edits, formatting, config changes, file renames, quick lookups | Fix a typo, rename a variable, update a dependency version |
 | **Standard** (Sonnet, GPT-5.4, Pro) | Implementation, debugging, refactoring, test writing | Build a feature, fix a bug, write tests, code review |
 | **Deep** (Opus, GPT-5-Codex, Deep Research) | Architecture design, cross-system impact, complex debugging, planning | Design an API, analyze a race condition, plan a migration |
 
@@ -68,9 +68,9 @@ A typical day might be: 70% Fast, 25% Standard, 5% Deep.
 
 | Tier | Claude | OpenAI | Google |
 |------|--------|--------|--------|
-| Fast | Haiku 4.5 | GPT-5.4 mini | Flash 2.5 |
-| Standard | Sonnet 4.6 | GPT-5.4 | Pro 2.5 |
-| Deep | Opus 4.6 | GPT-5-Codex | Deep Research |
+| Fast | Sonnet 5.5 (Haiku retired 2026-09-17) | GPT-5.4 mini | Flash 2.5 |
+| Standard | Sonnet 5.5 | GPT-5.4 | Pro 2.5 |
+| Deep | Opus 5.5 (Fable 5.2 for apex reasoning) | GPT-5-Codex | Deep Research |
 
 ## Implementation
 
@@ -81,7 +81,7 @@ Define named agents with fixed model assignments:
 ```json
 {
   "agents": {
-    "fast": { "model": "haiku-tier", "tools": ["read", "write", "edit", "bash"] },
+    "fast": { "model": "fast-tier", "tools": ["read", "write", "edit", "bash"] },
     "primary": { "model": "standard-tier", "tools": ["all"] },
     "architect": { "model": "deep-tier", "tools": ["all"] }
   }
@@ -111,7 +111,7 @@ Claude Code sub-agents (background compaction, parallel task agents) default to 
 ```json
 {
   "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-haiku-4-5-20251001"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5"
   }
 }
 ```
@@ -130,7 +130,7 @@ routes requests to different models based on request slot type.
 | Slot | Triggered by | Recommended model |
 |------|-------------|-------------------|
 | `default` | Interactive work | Sonnet |
-| `background` | Auto-compaction, sub-agents | Haiku |
+| `background` | Auto-compaction, sub-agents | Sonnet |
 | `think` | Complex reasoning tasks | Opus |
 | `longContext` | Conversations > threshold | Opus |
 
@@ -145,15 +145,15 @@ routes requests to different models based on request slot type.
       "name": "anthropic",
       "api_base_url": "https://api.anthropic.com/v1/messages",
       "api_key": "$ANTHROPIC_API_KEY",
-      "models": ["claude-sonnet-4-6", "claude-opus-4-6", "claude-haiku-4-5-20251001"],
+      "models": ["claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-2"],
       "transformer": { "use": ["Anthropic"] }
     }
   ],
   "Router": {
-    "default": "anthropic,claude-sonnet-4-6",
-    "background": "anthropic,claude-haiku-4-5-20251001",
-    "think": "anthropic,claude-opus-4-6",
-    "longContext": "anthropic,claude-opus-4-6",
+    "default": "anthropic,claude-sonnet-5-5",
+    "background": "anthropic,claude-sonnet-5-5",
+    "think": "anthropic,claude-opus-5-5",
+    "longContext": "anthropic,claude-opus-5-5",
     "longContextThreshold": 120000
   }
 }
