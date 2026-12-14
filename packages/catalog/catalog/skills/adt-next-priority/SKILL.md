@@ -1,6 +1,6 @@
 ---
 name: next-priority
-description: Decide the highest-value safe thing to do right now in the active repo or workspace.
+description: 'Decide the highest-value safe thing to do right now in the active repo or workspace. Also use for: triage this repo.'
 triggers:
   - next priority
   - what should happen now

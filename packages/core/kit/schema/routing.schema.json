@@ -14,7 +14,7 @@
         "type": "object",
         "required": ["tier"],
         "properties": {
-          "tier": { "type": "string", "enum": ["sonnet", "opus", "fable"] }
+          "tier": { "type": "string", "enum": ["sonnet", "opus", "fable", "haiku"], "description": "haiku is deprecated (retired 2026-09-17) and treated as sonnet" }
         },
         "additionalProperties": true
       }

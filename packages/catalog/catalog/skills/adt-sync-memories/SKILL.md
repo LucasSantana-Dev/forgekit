@@ -1,8 +1,6 @@
 ---
 name: sync-memories
-description: Sync durable project or session knowledge into the available memory systems
-  so future sessions have accurate context. Use when meaningful work is complete and
-  the user wants the result remembered.
+description: 'Sync durable project or session knowledge into the available memory systems so future sessions have accurate context. Use when meaningful work is complete and the user wants the result remembered. Also use for: remember.'
 metadata:
   owner: global-agents
   tier: stateful

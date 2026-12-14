@@ -2,7 +2,7 @@
 name: audit-deep
 agent: general-purpose
 context: fork
-description: Composite project health check (testing, config, hooks, security, MCP, plugins) into one severity-ranked report. Use weekly or before major releases.
+description: 'Composite project health check (testing, config, hooks, security, MCP, plugins) into one severity-ranked report. Use weekly or before major releases. Also use for: audit repo, tech debt review, before release, weekly-per-repo + pre-release + tech-debt-review.'
 user-invocable: true
 auto-invoke: weekly-per-repo + pre-release + tech-debt-review
 metadata:

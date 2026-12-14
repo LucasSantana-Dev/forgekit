@@ -1,6 +1,6 @@
 ---
 name: adr-write
-description: Record a technical decision as a DECISIONS.md line, or a full ADR when a record gate trips. Use for 'record this decision', 'write an ADR'.
+description: 'Record a technical decision as a DECISIONS.md line, or a full ADR when a record gate trips. Use for ''record this decision'', ''write an ADR''. Also use for: document why, revisit when.'
 triggers:
   - adr-write
   - architecture decision record

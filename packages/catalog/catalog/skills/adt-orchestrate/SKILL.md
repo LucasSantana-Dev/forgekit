@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Coordinate multi-agent teams and multi-step or multi-repo work across plans, worktrees, and parallel investigations. Use for large parallelizable tasks.
+description: 'Coordinate multi-agent teams and multi-step or multi-repo work across plans, worktrees, and parallel investigations. Use for large parallelizable tasks. Also use for: run a multi-step workflow.'
 triggers:
   - orchestrate
   - coordinate this

@@ -1,16 +1,16 @@
 {
   "n": 606,
-  "mrr": 0.758,
-  "hit@1": 0.682,
-  "hit@3": 0.833,
-  "hit@5": 0.87,
+  "mrr": 0.867,
+  "hit@1": 0.777,
+  "hit@3": 0.959,
+  "hit@5": 0.993,
   "by_scope": {
     "none": {
       "n": 606,
-      "mrr": 0.758,
-      "hit@1": 0.682,
-      "hit@3": 0.833,
-      "hit@5": 0.87
+      "mrr": 0.867,
+      "hit@1": 0.777,
+      "hit@3": 0.959,
+      "hit@5": 0.993
     }
   },
   "by_intent": {
@@ -23,10 +23,10 @@
     },
     "skill-trigger": {
       "n": 556,
-      "mrr": 0.739,
-      "hit@1": 0.656,
-      "hit@3": 0.82,
-      "hit@5": 0.86
+      "mrr": 0.858,
+      "hit@1": 0.761,
+      "hit@3": 0.957,
+      "hit@5": 0.995
     }
   },
   "per_case": [
@@ -91,8 +91,8 @@
       "expect": "/skills/adt-adr-write/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-adr-write/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
     },
     {
       "query": "capture decision",
@@ -107,8 +107,8 @@
       "expect": "/skills/adt-adr-write/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/planner.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-adr-write/SKILL.md:?"
     },
     {
       "query": "decision rationale",
@@ -131,8 +131,8 @@
       "expect": "/skills/adt-adr-write/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/reasoning-model-prompting.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-adr-write/SKILL.md:?"
     },
     {
       "query": "decision log",
@@ -155,7 +155,7 @@
       "expect": "/skills/adt-audit-deep/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 2,
       "top_hit": "/skills/adt-onboard-new-repo/SKILL.md:?"
     },
     {
@@ -171,15 +171,15 @@
       "expect": "/skills/adt-audit-deep/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-seo-a11y-audit/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-audit-deep/SKILL.md:?"
     },
     {
       "query": "before release",
       "expect": "/skills/adt-audit-deep/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 3,
       "top_hit": "/skills/adt-security-sweep/SKILL.md:?"
     },
     {
@@ -187,8 +187,8 @@
       "expect": "/skills/adt-audit-deep/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-security-sweep/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-audit-deep/SKILL.md:?"
     },
     {
       "query": "which skill",
@@ -227,8 +227,8 @@
       "expect": "/skills/adt-build-fix/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
-      "top_hit": "/agents/debugger.md:?"
+      "hit_rank": 3,
+      "top_hit": "/skills/spec-driven-develop/SKILL.md:?"
     },
     {
       "query": "build error",
@@ -299,7 +299,7 @@
       "expect": "/skills/adt-changelog-update/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 4,
+      "hit_rank": 3,
       "top_hit": "/skills/adt-release-flow/SKILL.md:?"
     },
     {
@@ -307,7 +307,7 @@
       "expect": "/skills/adt-changelog-update/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 4,
+      "hit_rank": 3,
       "top_hit": "/skills/adt-release-flow/SKILL.md:?"
     },
     {
@@ -363,8 +363,8 @@
       "expect": "/skills/adt-ci-watch/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-ci-watch/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-gh-fix-ci/SKILL.md:?"
     },
     {
       "query": "failing checks",
@@ -387,8 +387,8 @@
       "expect": "/skills/adt-ci-watch/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-ci-watch/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-gh-fix-ci/SKILL.md:?"
     },
     {
       "query": "checks failing",
@@ -635,24 +635,24 @@
       "expect": "/skills/adt-debate/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-debate/SKILL.md:?"
     },
     {
       "query": "multiple perspectives",
       "expect": "/skills/adt-debate/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/critic.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-debate/SKILL.md:?"
     },
     {
       "query": "critique options",
       "expect": "/skills/adt-debate/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-debate/SKILL.md:?"
     },
     {
       "query": "debug-deep",
@@ -755,8 +755,8 @@
       "expect": "/skills/adt-dep-sweep/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-dep-lifecycle/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-dep-sweep/SKILL.md:?"
     },
     {
       "query": "bot prs",
@@ -803,8 +803,8 @@
       "expect": "/skills/adt-dep-sweep/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-dep-lifecycle/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-dep-sweep/SKILL.md:?"
     },
     {
       "query": "weekly if \u226510 open bot PRs",
@@ -819,8 +819,8 @@
       "expect": "/skills/adt-dispatch/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-dispatch/SKILL.md:?"
+      "hit_rank": 3,
+      "top_hit": "/skills/adt-three-man-team/SKILL.md:?"
     },
     {
       "query": "parallelize this",
@@ -835,16 +835,16 @@
       "expect": "/skills/adt-dispatch/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-parallel-investigate/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-dispatch/SKILL.md:?"
     },
     {
       "query": "run N scans in parallel",
       "expect": "/skills/adt-dispatch/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-schedule/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-dispatch/SKILL.md:?"
     },
     {
       "query": "concurrent audits",
@@ -859,7 +859,7 @@
       "expect": "/skills/adt-dispatch/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 2,
       "top_hit": "/skills/agent-teams/SKILL.md:?"
     },
     {
@@ -867,16 +867,16 @@
       "expect": "/skills/adt-dispatch/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/branch-hygiene/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-dispatch/SKILL.md:?"
     },
     {
       "query": "agent-box script",
       "expect": "/skills/adt-dispatch/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/claude-code-workflows.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-dispatch/SKILL.md:?"
     },
     {
       "query": "eval",
@@ -891,8 +891,8 @@
       "expect": "/skills/adt-eval/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
-      "top_hit": "/skills/adt-rag-quality/SKILL.md:?"
+      "hit_rank": 3,
+      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
     },
     {
       "query": "benchmark",
@@ -1083,7 +1083,7 @@
       "expect": "/skills/adt-gh-fix-ci/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 4,
+      "hit_rank": 3,
       "top_hit": "/docs/claude-code-routines-monitor.md:?"
     },
     {
@@ -1091,23 +1091,23 @@
       "expect": "/skills/adt-gh-fix-ci/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-debug-deep/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-gh-fix-ci/SKILL.md:?"
     },
     {
       "query": "ci watch",
       "expect": "/skills/adt-gh-fix-ci/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-ci-watch/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-gh-fix-ci/SKILL.md:?"
     },
     {
       "query": "check the pipeline",
       "expect": "/skills/adt-gh-fix-ci/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 2,
       "top_hit": "/skills/adt-ci-watch/SKILL.md:?"
     },
     {
@@ -1155,8 +1155,8 @@
       "expect": "/skills/adt-graphify/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-token-audit/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-graphify/SKILL.md:?"
     },
     {
       "query": "grill-with-options",
@@ -1187,8 +1187,8 @@
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": null
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "grill me",
@@ -1219,8 +1219,8 @@
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "bounded options",
@@ -1243,27 +1243,11 @@
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/architect.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "stress-test plan",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "scope": "none",
-      "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/planner.md:?"
-    },
-    {
-      "query": "stress-test design",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "scope": "none",
-      "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/test-engineer.md:?"
-    },
-    {
-      "query": "convergence interview",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
@@ -1271,28 +1255,44 @@
       "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
+      "query": "stress-test design",
+      "expect": "/skills/adt-grill-with-options/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
+    },
+    {
+      "query": "convergence interview",
+      "expect": "/skills/adt-grill-with-options/SKILL.md",
+      "scope": "none",
+      "intent": "skill-trigger",
+      "hit_rank": 2,
+      "top_hit": "/docs/braintrust-evals.md:?"
+    },
+    {
       "query": "challenge plan against domain",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/benchmark-reality-gap.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "sharpen terminology",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": null
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "update documentation inline",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/env-windsurf.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "brainstorm",
@@ -1307,24 +1307,24 @@
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-feature-from-zero/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "design direction",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/persona-startup-mvp.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "rough concepts",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-logo-design/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
     },
     {
       "query": "humanize this text",
@@ -1379,8 +1379,8 @@
       "expect": "/skills/adt-identity-studio/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": null
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-identity-studio/SKILL.md:?"
     },
     {
       "query": "n\u00e3o tem identidade visual",
@@ -1403,16 +1403,16 @@
       "expect": "/skills/adt-identity-studio/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/opentelemetry-genai.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-identity-studio/SKILL.md:?"
     },
     {
       "query": "cara de IA",
       "expect": "/skills/adt-identity-studio/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": null
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-identity-studio/SKILL.md:?"
     },
     {
       "query": "criar identidade visual",
@@ -1435,8 +1435,8 @@
       "expect": "/skills/adt-identity-studio/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": null
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-identity-studio/SKILL.md:?"
     },
     {
       "query": "no visual identity",
@@ -1491,7 +1491,7 @@
       "expect": "/skills/adt-knowledge-loop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
+      "hit_rank": 3,
       "top_hit": "/skills/adt-memory/SKILL.md:?"
     },
     {
@@ -1547,24 +1547,24 @@
       "expect": "/skills/adt-knowledge-loop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/git-worktrees/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-knowledge-loop/SKILL.md:?"
     },
     {
       "query": "memory persistence",
       "expect": "/skills/adt-knowledge-loop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/claude-managed-agents.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-knowledge-loop/SKILL.md:?"
     },
     {
       "query": "end session",
       "expect": "/skills/adt-knowledge-loop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/streaming-orchestration.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-knowledge-loop/SKILL.md:?"
     },
     {
       "query": "ship and remember",
@@ -1579,8 +1579,8 @@
       "expect": "/skills/adt-knowledge-loop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 3,
-      "top_hit": "/skills/adt-scope-and-execute/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-knowledge-loop/SKILL.md:?"
     },
     {
       "query": "learn",
@@ -1723,7 +1723,7 @@
       "expect": "/skills/adt-loop-engineer/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 2,
       "top_hit": "/skills/claude-automation-recommender/SKILL.md:?"
     },
     {
@@ -1875,8 +1875,8 @@
       "expect": "/skills/adt-next-priority/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-dep-lifecycle/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-next-priority/SKILL.md:?"
     },
     {
       "query": "onboard-new-repo",
@@ -1931,8 +1931,8 @@
       "expect": "/skills/adt-orchestrate/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/best-workflow.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-orchestrate/SKILL.md:?"
     },
     {
       "query": "agent teams",
@@ -1963,8 +1963,8 @@
       "expect": "/skills/adt-parallel-investigate/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-parallel-investigate/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-dispatch/SKILL.md:?"
     },
     {
       "query": "audit each",
@@ -2059,8 +2059,8 @@
       "expect": "/skills/adt-plan/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-fallback/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-plan/SKILL.md:?"
     },
     {
       "query": "draft a plan",
@@ -2075,8 +2075,8 @@
       "expect": "/skills/adt-plan/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-logo-design/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-plan/SKILL.md:?"
     },
     {
       "query": "phase this work",
@@ -2131,24 +2131,24 @@
       "expect": "/skills/adt-pr-merge-readiness/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-merge-confidently/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-pr-merge-readiness/SKILL.md:?"
     },
     {
       "query": "merge check",
       "expect": "/skills/adt-pr-merge-readiness/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-ci-watch/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "is this pr ready",
       "expect": "/skills/adt-pr-merge-readiness/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-merge-confidently/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-pr-merge-readiness/SKILL.md:?"
     },
     {
       "query": "merge readiness",
@@ -2163,8 +2163,8 @@
       "expect": "/skills/adt-pr-merge-readiness/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/env-codex-cli.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-pr-merge-readiness/SKILL.md:?"
     },
     {
       "query": "batch pr check",
@@ -2243,8 +2243,8 @@
       "expect": "/skills/adt-prototype/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/testing/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-prototype/SKILL.md:?"
     },
     {
       "query": "try designs",
@@ -2259,8 +2259,8 @@
       "expect": "/skills/adt-prototype/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-repo-intake/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-prototype/SKILL.md:?"
     },
     {
       "query": "rag",
@@ -2331,8 +2331,8 @@
       "expect": "/skills/adt-rag-coverage/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-rag-coverage/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-rag-curate/SKILL.md:?"
     },
     {
       "query": "coverage audit",
@@ -2379,8 +2379,8 @@
       "expect": "/skills/adt-rag-curate/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/tutorials/rag-recall-setup.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-rag-curate/SKILL.md:?"
     },
     {
       "query": "rag coverage gaps",
@@ -2731,16 +2731,16 @@
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 5,
-      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
     },
     {
       "query": "library choice",
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
-      "top_hit": "/skills/adt-research/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
     },
     {
       "query": "decide",
@@ -2755,15 +2755,15 @@
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/planner.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
     },
     {
       "query": "record decision",
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 2,
       "top_hit": "/skills/adt-adr-write/SKILL.md:?"
     },
     {
@@ -2787,32 +2787,32 @@
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-route/SKILL.md:?"
     },
     {
       "query": "stop deliberating",
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/streaming-orchestration.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
     },
     {
       "query": "force decision",
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
-      "top_hit": "/agents/git-master.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
     },
     {
       "query": "choice-questions + library-evaluations",
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/planner.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-research-and-decide/SKILL.md:?"
     },
     {
       "query": "resume",
@@ -2835,8 +2835,8 @@
       "expect": "/skills/adt-resume/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-resume/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-session-bootstrap/SKILL.md:?"
     },
     {
       "query": "where was I",
@@ -2859,24 +2859,24 @@
       "expect": "/skills/adt-resume/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/repo-bootstrap/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-resume/SKILL.md:?"
     },
     {
       "query": "quick start",
       "expect": "/skills/adt-resume/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-ship-check/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-resume/SKILL.md:?"
     },
     {
       "query": "get me going",
       "expect": "/skills/adt-resume/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-resume/SKILL.md:?"
     },
     {
       "query": "route this task",
@@ -2908,7 +2908,7 @@
       "scope": "none",
       "intent": "skill-trigger",
       "hit_rank": 2,
-      "top_hit": "/skills/adt-grill-with-options/SKILL.md:?"
+      "top_hit": "/skills/adt-resume/SKILL.md:?"
     },
     {
       "query": "schedule",
@@ -2971,7 +2971,7 @@
       "expect": "/skills/adt-scope-and-execute/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 3,
+      "hit_rank": 4,
       "top_hit": "/skills/adt-merge-confidently/SKILL.md:?"
     },
     {
@@ -2987,24 +2987,24 @@
       "expect": "/skills/adt-secure/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/agent-observability.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-secure/SKILL.md:?"
     },
     {
       "query": "secret hygiene",
       "expect": "/skills/adt-secure/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/branch-hygiene/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-secure/SKILL.md:?"
     },
     {
       "query": "auth change",
       "expect": "/skills/adt-secure/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/best-ai-skill-stewardship.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-secure/SKILL.md:?"
     },
     {
       "query": "secure coding",
@@ -3019,24 +3019,24 @@
       "expect": "/skills/adt-secure/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
-      "top_hit": "/skills/adt-security-sweep/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-secure/SKILL.md:?"
     },
     {
       "query": "code security check",
       "expect": "/skills/adt-secure/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/agents/code-reviewer.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-secure/SKILL.md:?"
     },
     {
       "query": "infrastructure security",
       "expect": "/skills/adt-secure/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/persona-fullstack-forge.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-secure/SKILL.md:?"
     },
     {
       "query": "security-sweep",
@@ -3059,8 +3059,8 @@
       "expect": "/skills/adt-security-sweep/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-security-sweep/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-audit-deep/SKILL.md:?"
     },
     {
       "query": "post-incident",
@@ -3235,8 +3235,8 @@
       "expect": "/skills/adt-ship/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 3,
-      "top_hit": "/skills/adt-scope-and-execute/SKILL.md:?"
+      "hit_rank": 5,
+      "top_hit": "/skills/adt-ship-it/SKILL.md:?"
     },
     {
       "query": "create PR",
@@ -3259,16 +3259,16 @@
       "expect": "/skills/adt-ship/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
-      "top_hit": "/skills/adt-merge-confidently/SKILL.md:?"
+      "hit_rank": 4,
+      "top_hit": "/skills/adt-pr-merge-readiness/SKILL.md:?"
     },
     {
       "query": "check before ship",
       "expect": "/skills/adt-ship-check/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/adt-ship-check/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "pre-commit check",
@@ -3307,8 +3307,8 @@
       "expect": "/skills/adt-ship-it/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-scope-and-execute/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-ship-it/SKILL.md:?"
     },
     {
       "query": "ship to prod",
@@ -3347,15 +3347,15 @@
       "expect": "/skills/adt-ship-it/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-release-flow/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-ship-it/SKILL.md:?"
     },
     {
       "query": "tag a release",
       "expect": "/skills/adt-ship-it/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 3,
+      "hit_rank": 2,
       "top_hit": "/skills/adt-release-flow/SKILL.md:?"
     },
     {
@@ -3523,7 +3523,7 @@
       "expect": "/skills/adt-sync-memories/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 2,
       "top_hit": "/skills/adt-memory/SKILL.md:?"
     },
     {
@@ -3643,8 +3643,8 @@
       "expect": "/skills/adt-three-man-team/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/tutorials/rag-recall-setup.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-three-man-team/SKILL.md:?"
     },
     {
       "query": "multi phase",
@@ -3851,56 +3851,56 @@
       "expect": "/skills/adt-verify-before-done/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 3,
-      "top_hit": "/skills/adt-ship/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-pr-merge-readiness/SKILL.md:?"
     },
     {
       "query": "can i ship",
       "expect": "/skills/adt-verify-before-done/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-merge-confidently/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "before i merge",
       "expect": "/skills/adt-verify-before-done/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-merge-confidently/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "pre-ship check",
       "expect": "/skills/adt-verify-before-done/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
-      "top_hit": "/skills/adt-ship-check/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "prepare to merge",
       "expect": "/skills/adt-verify-before-done/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-merge-confidently/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "release-ready check",
       "expect": "/skills/adt-verify-before-done/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/skills/adt-ship-check/SKILL.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "shippable",
       "expect": "/skills/adt-verify-before-done/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": null
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "verify before done",
@@ -3915,8 +3915,8 @@
       "expect": "/skills/adt-verify-before-done/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
-      "top_hit": "/docs/best-workflow.md:?"
+      "hit_rank": 1,
+      "top_hit": "/skills/adt-verify-before-done/SKILL.md:?"
     },
     {
       "query": "verify",
@@ -3971,8 +3971,8 @@
       "expect": "/skills/agent-teams/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 1,
-      "top_hit": "/skills/agent-teams/SKILL.md:?"
+      "hit_rank": 2,
+      "top_hit": "/skills/adt-orchestrate/SKILL.md:?"
     },
     {
       "query": "\"branch hygiene\"",
@@ -4371,7 +4371,7 @@
       "expect": "/skills/spec-driven-develop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 2,
       "top_hit": "/skills/adt-build-fix/SKILL.md:?"
     },
     {
@@ -4379,7 +4379,7 @@
       "expect": "/skills/spec-driven-develop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": 2,
+      "hit_rank": 3,
       "top_hit": "/skills/adt-add/SKILL.md:?"
     },
     {
@@ -4395,7 +4395,7 @@
       "expect": "/skills/spec-driven-develop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 2,
       "top_hit": "/agents/debugger.md:?"
     },
     {
@@ -4411,7 +4411,7 @@
       "expect": "/skills/spec-driven-develop/SKILL.md",
       "scope": "none",
       "intent": "skill-trigger",
-      "hit_rank": null,
+      "hit_rank": 3,
       "top_hit": "/skills/adt-feature-from-zero/SKILL.md:?"
     },
     {
@@ -4882,16 +4882,16 @@
   "docs": 169,
   "shadowed": [
     {
+      "query": "architecture decision record",
+      "expect": "/skills/adt-adr-write/SKILL.md",
+      "rank": 2,
+      "shadowed_by": "/skills/adt-research-and-decide/SKILL.md"
+    },
+    {
       "query": "capture decision",
       "expect": "/skills/adt-adr-write/SKILL.md",
       "rank": 3,
       "shadowed_by": "/skills/adt-feature-from-zero/SKILL.md"
-    },
-    {
-      "query": "document why",
-      "expect": "/skills/adt-adr-write/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/planner.md"
     },
     {
       "query": "decision rationale",
@@ -4900,33 +4900,15 @@
       "shadowed_by": "/agents/planner.md"
     },
     {
-      "query": "revisit when",
-      "expect": "/skills/adt-adr-write/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/reasoning-model-prompting.md"
-    },
-    {
       "query": "audit repo",
       "expect": "/skills/adt-audit-deep/SKILL.md",
-      "rank": null,
+      "rank": 2,
       "shadowed_by": "/skills/adt-onboard-new-repo/SKILL.md"
-    },
-    {
-      "query": "tech debt review",
-      "expect": "/skills/adt-audit-deep/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-seo-a11y-audit/SKILL.md"
     },
     {
       "query": "before release",
       "expect": "/skills/adt-audit-deep/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-security-sweep/SKILL.md"
-    },
-    {
-      "query": "weekly-per-repo + pre-release + tech-debt-review",
-      "expect": "/skills/adt-audit-deep/SKILL.md",
-      "rank": null,
+      "rank": 3,
       "shadowed_by": "/skills/adt-security-sweep/SKILL.md"
     },
     {
@@ -4938,8 +4920,8 @@
     {
       "query": "build-fix",
       "expect": "/skills/adt-build-fix/SKILL.md",
-      "rank": 2,
-      "shadowed_by": "/agents/debugger.md"
+      "rank": 3,
+      "shadowed_by": "/skills/spec-driven-develop/SKILL.md"
     },
     {
       "query": "promote unreleased",
@@ -4950,14 +4932,26 @@
     {
       "query": "version bump",
       "expect": "/skills/adt-changelog-update/SKILL.md",
-      "rank": 4,
+      "rank": 3,
       "shadowed_by": "/skills/adt-release-flow/SKILL.md"
     },
     {
       "query": "bump version",
       "expect": "/skills/adt-changelog-update/SKILL.md",
-      "rank": 4,
+      "rank": 3,
       "shadowed_by": "/skills/adt-release-flow/SKILL.md"
+    },
+    {
+      "query": "ci watch",
+      "expect": "/skills/adt-ci-watch/SKILL.md",
+      "rank": 2,
+      "shadowed_by": "/skills/adt-gh-fix-ci/SKILL.md"
+    },
+    {
+      "query": "ci blocker",
+      "expect": "/skills/adt-ci-watch/SKILL.md",
+      "rank": 2,
+      "shadowed_by": "/skills/adt-gh-fix-ci/SKILL.md"
     },
     {
       "query": "cleanup",
@@ -4990,24 +4984,6 @@
       "shadowed_by": "/skills/adt-smart-commands/SKILL.md"
     },
     {
-      "query": "cross-examine options",
-      "expect": "/skills/adt-debate/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-grill-with-options/SKILL.md"
-    },
-    {
-      "query": "multiple perspectives",
-      "expect": "/skills/adt-debate/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/critic.md"
-    },
-    {
-      "query": "critique options",
-      "expect": "/skills/adt-debate/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-grill-with-options/SKILL.md"
-    },
-    {
       "query": "complex-bug-reports",
       "expect": "/skills/adt-debug-deep/SKILL.md",
       "rank": 5,
@@ -5032,46 +5008,16 @@
       "shadowed_by": "/skills/adt-dep-sweep/SKILL.md"
     },
     {
-      "query": "update deps",
-      "expect": "/skills/adt-dep-sweep/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-dep-lifecycle/SKILL.md"
-    },
-    {
-      "query": "\"update deps\"",
-      "expect": "/skills/adt-dep-sweep/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-dep-lifecycle/SKILL.md"
-    },
-    {
-      "query": "investigate in parallel",
+      "query": "dispatch",
       "expect": "/skills/adt-dispatch/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-parallel-investigate/SKILL.md"
-    },
-    {
-      "query": "run N scans in parallel",
-      "expect": "/skills/adt-dispatch/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-schedule/SKILL.md"
+      "rank": 3,
+      "shadowed_by": "/skills/adt-three-man-team/SKILL.md"
     },
     {
       "query": "run agent task",
       "expect": "/skills/adt-dispatch/SKILL.md",
-      "rank": null,
+      "rank": 2,
       "shadowed_by": "/skills/agent-teams/SKILL.md"
-    },
-    {
-      "query": "remote claude",
-      "expect": "/skills/adt-dispatch/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/branch-hygiene/SKILL.md"
-    },
-    {
-      "query": "agent-box script",
-      "expect": "/skills/adt-dispatch/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/claude-code-workflows.md"
     },
     {
       "query": "eval",
@@ -5082,8 +5028,8 @@
     {
       "query": "evaluate",
       "expect": "/skills/adt-eval/SKILL.md",
-      "rank": 2,
-      "shadowed_by": "/skills/adt-rag-quality/SKILL.md"
+      "rank": 3,
+      "shadowed_by": "/skills/adt-research-and-decide/SKILL.md"
     },
     {
       "query": "plan b",
@@ -5130,25 +5076,13 @@
     {
       "query": "ci failure",
       "expect": "/skills/adt-gh-fix-ci/SKILL.md",
-      "rank": 4,
+      "rank": 3,
       "shadowed_by": "/docs/claude-code-routines-monitor.md"
-    },
-    {
-      "query": "debug ci",
-      "expect": "/skills/adt-gh-fix-ci/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-debug-deep/SKILL.md"
-    },
-    {
-      "query": "ci watch",
-      "expect": "/skills/adt-gh-fix-ci/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-ci-watch/SKILL.md"
     },
     {
       "query": "check the pipeline",
       "expect": "/skills/adt-gh-fix-ci/SKILL.md",
-      "rank": null,
+      "rank": 2,
       "shadowed_by": "/skills/adt-ci-watch/SKILL.md"
     },
     {
@@ -5158,82 +5092,16 @@
       "shadowed_by": "/skills/adt-ci-watch/SKILL.md"
     },
     {
-      "query": "how do these files relate",
-      "expect": "/skills/adt-graphify/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-token-audit/SKILL.md"
-    },
-    {
-      "query": "brainstorming",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": null
-    },
-    {
-      "query": "pick path",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-research-and-decide/SKILL.md"
-    },
-    {
       "query": "decision interview",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
       "rank": 2,
       "shadowed_by": "/agents/planner.md"
     },
     {
-      "query": "trade-offs",
+      "query": "convergence interview",
       "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/architect.md"
-    },
-    {
-      "query": "stress-test plan",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/planner.md"
-    },
-    {
-      "query": "stress-test design",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/test-engineer.md"
-    },
-    {
-      "query": "challenge plan against domain",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/benchmark-reality-gap.md"
-    },
-    {
-      "query": "sharpen terminology",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": null
-    },
-    {
-      "query": "update documentation inline",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/env-windsurf.md"
-    },
-    {
-      "query": "idea exploration",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-feature-from-zero/SKILL.md"
-    },
-    {
-      "query": "design direction",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/persona-startup-mvp.md"
-    },
-    {
-      "query": "rough concepts",
-      "expect": "/skills/adt-grill-with-options/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-logo-design/SKILL.md"
+      "rank": 2,
+      "shadowed_by": "/docs/braintrust-evals.md"
     },
     {
       "query": "humanize this text",
@@ -5242,34 +5110,10 @@
       "shadowed_by": "/docs/rag-architecture.md"
     },
     {
-      "query": "sem identidade",
-      "expect": "/skills/adt-identity-studio/SKILL.md",
-      "rank": null,
-      "shadowed_by": null
-    },
-    {
       "query": "s\u00f3 tem o logo",
       "expect": "/skills/adt-identity-studio/SKILL.md",
       "rank": 2,
       "shadowed_by": "/skills/adt-logo-design/SKILL.md"
-    },
-    {
-      "query": "app parece gen\u00e9rico",
-      "expect": "/skills/adt-identity-studio/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/opentelemetry-genai.md"
-    },
-    {
-      "query": "cara de IA",
-      "expect": "/skills/adt-identity-studio/SKILL.md",
-      "rank": null,
-      "shadowed_by": null
-    },
-    {
-      "query": "rebrand",
-      "expect": "/skills/adt-identity-studio/SKILL.md",
-      "rank": null,
-      "shadowed_by": null
     },
     {
       "query": "looks generic",
@@ -5286,7 +5130,7 @@
     {
       "query": "remember this",
       "expect": "/skills/adt-knowledge-loop/SKILL.md",
-      "rank": 2,
+      "rank": 3,
       "shadowed_by": "/skills/adt-memory/SKILL.md"
     },
     {
@@ -5294,30 +5138,6 @@
       "expect": "/skills/adt-knowledge-loop/SKILL.md",
       "rank": 2,
       "shadowed_by": "/skills/adt-memory/SKILL.md"
-    },
-    {
-      "query": "session ending",
-      "expect": "/skills/adt-knowledge-loop/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/git-worktrees/SKILL.md"
-    },
-    {
-      "query": "memory persistence",
-      "expect": "/skills/adt-knowledge-loop/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/claude-managed-agents.md"
-    },
-    {
-      "query": "end session",
-      "expect": "/skills/adt-knowledge-loop/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/streaming-orchestration.md"
-    },
-    {
-      "query": "end-of-task + recall-questions + checkpoint-requests + session-end + context-budget-warning",
-      "expect": "/skills/adt-knowledge-loop/SKILL.md",
-      "rank": 3,
-      "shadowed_by": "/skills/adt-scope-and-execute/SKILL.md"
     },
     {
       "query": "loop",
@@ -5340,7 +5160,7 @@
     {
       "query": "automation",
       "expect": "/skills/adt-loop-engineer/SKILL.md",
-      "rank": null,
+      "rank": 2,
       "shadowed_by": "/skills/claude-automation-recommender/SKILL.md"
     },
     {
@@ -5374,28 +5194,22 @@
       "shadowed_by": "/agents/adt-systematic-debugger.md"
     },
     {
-      "query": "triage this repo",
-      "expect": "/skills/adt-next-priority/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-dep-lifecycle/SKILL.md"
-    },
-    {
       "query": "onboard-new-repo",
       "expect": "/skills/adt-onboard-new-repo/SKILL.md",
       "rank": 2,
       "shadowed_by": "/skills/adt-repo-intake/SKILL.md"
     },
     {
-      "query": "run a multi-step workflow",
-      "expect": "/skills/adt-orchestrate/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/best-workflow.md"
-    },
-    {
       "query": "agent teams",
       "expect": "/skills/adt-orchestrate/SKILL.md",
       "rank": 3,
       "shadowed_by": "/skills/agent-teams/SKILL.md"
+    },
+    {
+      "query": "parallel investigate",
+      "expect": "/skills/adt-parallel-investigate/SKILL.md",
+      "rank": 2,
+      "shadowed_by": "/skills/adt-dispatch/SKILL.md"
     },
     {
       "query": "slow build",
@@ -5410,22 +5224,10 @@
       "shadowed_by": "/skills/adt-test-pipeline/SKILL.md"
     },
     {
-      "query": "what is the approach",
-      "expect": "/skills/adt-plan/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-fallback/SKILL.md"
-    },
-    {
       "query": "draft a plan",
       "expect": "/skills/adt-plan/SKILL.md",
       "rank": 2,
       "shadowed_by": "/docs/claude-code-cloud-review-plan.md"
-    },
-    {
-      "query": "design the rollout",
-      "expect": "/skills/adt-plan/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-logo-design/SKILL.md"
     },
     {
       "query": "phase this work",
@@ -5446,28 +5248,10 @@
       "shadowed_by": "/agents/critic.md"
     },
     {
-      "query": "pr ready",
-      "expect": "/skills/adt-pr-merge-readiness/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-merge-confidently/SKILL.md"
-    },
-    {
       "query": "merge check",
       "expect": "/skills/adt-pr-merge-readiness/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-ci-watch/SKILL.md"
-    },
-    {
-      "query": "is this pr ready",
-      "expect": "/skills/adt-pr-merge-readiness/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-merge-confidently/SKILL.md"
-    },
-    {
-      "query": "pr-snapshot",
-      "expect": "/skills/adt-pr-merge-readiness/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/env-codex-cli.md"
+      "rank": 2,
+      "shadowed_by": "/skills/adt-verify-before-done/SKILL.md"
     },
     {
       "query": "sentry-spike",
@@ -5482,22 +5266,10 @@
       "shadowed_by": "/skills/adt-ship-it/SKILL.md"
     },
     {
-      "query": "mock up",
-      "expect": "/skills/adt-prototype/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/testing/SKILL.md"
-    },
-    {
-      "query": "explore design",
-      "expect": "/skills/adt-prototype/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-repo-intake/SKILL.md"
-    },
-    {
-      "query": "add to rag",
-      "expect": "/skills/adt-rag-curate/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/tutorials/rag-recall-setup.md"
+      "query": "rag gaps",
+      "expect": "/skills/adt-rag-coverage/SKILL.md",
+      "rank": 2,
+      "shadowed_by": "/skills/adt-rag-curate/SKILL.md"
     },
     {
       "query": "rag coverage gaps",
@@ -5548,46 +5320,16 @@
       "shadowed_by": "/skills/adt-research/SKILL.md"
     },
     {
-      "query": "evaluate options",
-      "expect": "/skills/adt-research-and-decide/SKILL.md",
-      "rank": 5,
-      "shadowed_by": "/skills/adt-grill-with-options/SKILL.md"
-    },
-    {
-      "query": "library choice",
-      "expect": "/skills/adt-research-and-decide/SKILL.md",
-      "rank": 2,
-      "shadowed_by": "/skills/adt-research/SKILL.md"
-    },
-    {
-      "query": "make a decision",
-      "expect": "/skills/adt-research-and-decide/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/planner.md"
-    },
-    {
       "query": "record decision",
       "expect": "/skills/adt-research-and-decide/SKILL.md",
-      "rank": null,
+      "rank": 2,
       "shadowed_by": "/skills/adt-adr-write/SKILL.md"
     },
     {
-      "query": "stop deliberating",
-      "expect": "/skills/adt-research-and-decide/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/streaming-orchestration.md"
-    },
-    {
-      "query": "force decision",
+      "query": "pick one",
       "expect": "/skills/adt-research-and-decide/SKILL.md",
       "rank": 2,
-      "shadowed_by": "/agents/git-master.md"
-    },
-    {
-      "query": "choice-questions + library-evaluations",
-      "expect": "/skills/adt-research-and-decide/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/planner.md"
+      "shadowed_by": "/skills/adt-route/SKILL.md"
     },
     {
       "query": "continue",
@@ -5596,70 +5338,28 @@
       "shadowed_by": "/skills/task-orchestration/SKILL.md"
     },
     {
-      "query": "bootstrap me",
+      "query": "what was I doing",
       "expect": "/skills/adt-resume/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/repo-bootstrap/SKILL.md"
-    },
-    {
-      "query": "quick start",
-      "expect": "/skills/adt-resume/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-ship-check/SKILL.md"
-    },
-    {
-      "query": "get me going",
-      "expect": "/skills/adt-resume/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-grill-with-options/SKILL.md"
+      "rank": 2,
+      "shadowed_by": "/skills/adt-session-bootstrap/SKILL.md"
     },
     {
       "query": "route me to",
       "expect": "/skills/adt-route/SKILL.md",
       "rank": 2,
-      "shadowed_by": "/skills/adt-grill-with-options/SKILL.md"
+      "shadowed_by": "/skills/adt-resume/SKILL.md"
     },
     {
       "query": "merge",
       "expect": "/skills/adt-scope-and-execute/SKILL.md",
-      "rank": 3,
+      "rank": 4,
       "shadowed_by": "/skills/adt-merge-confidently/SKILL.md"
     },
     {
-      "query": "security review",
-      "expect": "/skills/adt-secure/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/agent-observability.md"
-    },
-    {
-      "query": "secret hygiene",
-      "expect": "/skills/adt-secure/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/branch-hygiene/SKILL.md"
-    },
-    {
-      "query": "auth change",
-      "expect": "/skills/adt-secure/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/best-ai-skill-stewardship.md"
-    },
-    {
-      "query": "OWASP review",
-      "expect": "/skills/adt-secure/SKILL.md",
+      "query": "pre-security-release",
+      "expect": "/skills/adt-security-sweep/SKILL.md",
       "rank": 2,
-      "shadowed_by": "/skills/adt-security-sweep/SKILL.md"
-    },
-    {
-      "query": "code security check",
-      "expect": "/skills/adt-secure/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/agents/code-reviewer.md"
-    },
-    {
-      "query": "infrastructure security",
-      "expect": "/skills/adt-secure/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/persona-fullstack-forge.md"
+      "shadowed_by": "/skills/adt-audit-deep/SKILL.md"
     },
     {
       "query": "post-incident",
@@ -5682,8 +5382,8 @@
     {
       "query": "ship",
       "expect": "/skills/adt-ship/SKILL.md",
-      "rank": 3,
-      "shadowed_by": "/skills/adt-scope-and-execute/SKILL.md"
+      "rank": 5,
+      "shadowed_by": "/skills/adt-ship-it/SKILL.md"
     },
     {
       "query": "create PR",
@@ -5694,8 +5394,14 @@
     {
       "query": "ready to merge",
       "expect": "/skills/adt-ship/SKILL.md",
+      "rank": 4,
+      "shadowed_by": "/skills/adt-pr-merge-readiness/SKILL.md"
+    },
+    {
+      "query": "check before ship",
+      "expect": "/skills/adt-ship-check/SKILL.md",
       "rank": 2,
-      "shadowed_by": "/skills/adt-merge-confidently/SKILL.md"
+      "shadowed_by": "/skills/adt-verify-before-done/SKILL.md"
     },
     {
       "query": "ready to commit",
@@ -5710,12 +5416,6 @@
       "shadowed_by": "/skills/adt-verify/SKILL.md"
     },
     {
-      "query": "ship-it",
-      "expect": "/skills/adt-ship-it/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-scope-and-execute/SKILL.md"
-    },
-    {
       "query": "release to production",
       "expect": "/skills/adt-ship-it/SKILL.md",
       "rank": 2,
@@ -5728,15 +5428,9 @@
       "shadowed_by": "/skills/adt-production-incident/SKILL.md"
     },
     {
-      "query": "prepare release",
-      "expect": "/skills/adt-ship-it/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-release-flow/SKILL.md"
-    },
-    {
       "query": "tag a release",
       "expect": "/skills/adt-ship-it/SKILL.md",
-      "rank": 3,
+      "rank": 2,
       "shadowed_by": "/skills/adt-release-flow/SKILL.md"
     },
     {
@@ -5778,7 +5472,7 @@
     {
       "query": "remember",
       "expect": "/skills/adt-sync-memories/SKILL.md",
-      "rank": null,
+      "rank": 2,
       "shadowed_by": "/skills/adt-memory/SKILL.md"
     },
     {
@@ -5804,12 +5498,6 @@
       "expect": "/skills/adt-three-man-team/SKILL.md",
       "rank": 2,
       "shadowed_by": "/skills/adt-refactor-pipeline/SKILL.md"
-    },
-    {
-      "query": "big pr",
-      "expect": "/skills/adt-three-man-team/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/tutorials/rag-recall-setup.md"
     },
     {
       "query": "changelog",
@@ -5856,50 +5544,8 @@
     {
       "query": "is this ready",
       "expect": "/skills/adt-verify-before-done/SKILL.md",
-      "rank": 3,
-      "shadowed_by": "/skills/adt-ship/SKILL.md"
-    },
-    {
-      "query": "can i ship",
-      "expect": "/skills/adt-verify-before-done/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-merge-confidently/SKILL.md"
-    },
-    {
-      "query": "before i merge",
-      "expect": "/skills/adt-verify-before-done/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-merge-confidently/SKILL.md"
-    },
-    {
-      "query": "pre-ship check",
-      "expect": "/skills/adt-verify-before-done/SKILL.md",
       "rank": 2,
-      "shadowed_by": "/skills/adt-ship-check/SKILL.md"
-    },
-    {
-      "query": "prepare to merge",
-      "expect": "/skills/adt-verify-before-done/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-merge-confidently/SKILL.md"
-    },
-    {
-      "query": "release-ready check",
-      "expect": "/skills/adt-verify-before-done/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/skills/adt-ship-check/SKILL.md"
-    },
-    {
-      "query": "shippable",
-      "expect": "/skills/adt-verify-before-done/SKILL.md",
-      "rank": null,
-      "shadowed_by": null
-    },
-    {
-      "query": "double-check before release",
-      "expect": "/skills/adt-verify-before-done/SKILL.md",
-      "rank": null,
-      "shadowed_by": "/docs/best-workflow.md"
+      "shadowed_by": "/skills/adt-pr-merge-readiness/SKILL.md"
     },
     {
       "query": "verify",
@@ -5918,6 +5564,12 @@
       "expect": "/skills/agent-teams/SKILL.md",
       "rank": 2,
       "shadowed_by": "/skills/adt-multi-agent/SKILL.md"
+    },
+    {
+      "query": "run multi-agent workflow",
+      "expect": "/skills/agent-teams/SKILL.md",
+      "rank": 2,
+      "shadowed_by": "/skills/adt-orchestrate/SKILL.md"
     },
     {
       "query": "new-repo detection on first non-trivial work",
@@ -5994,19 +5646,19 @@
     {
       "query": "build X",
       "expect": "/skills/spec-driven-develop/SKILL.md",
-      "rank": null,
+      "rank": 2,
       "shadowed_by": "/skills/adt-build-fix/SKILL.md"
     },
     {
       "query": "add X",
       "expect": "/skills/spec-driven-develop/SKILL.md",
-      "rank": 2,
+      "rank": 3,
       "shadowed_by": "/skills/adt-add/SKILL.md"
     },
     {
       "query": "fix X",
       "expect": "/skills/spec-driven-develop/SKILL.md",
-      "rank": null,
+      "rank": 2,
       "shadowed_by": "/agents/debugger.md"
     },
     {
@@ -6018,7 +5670,7 @@
     {
       "query": "ship this feature",
       "expect": "/skills/spec-driven-develop/SKILL.md",
-      "rank": null,
+      "rank": 3,
       "shadowed_by": "/skills/adt-feature-from-zero/SKILL.md"
     },
     {

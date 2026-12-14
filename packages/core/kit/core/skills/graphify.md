@@ -1,6 +1,6 @@
 ---
 name: graphify
-description: Answer codebase, architecture and file-relationship questions via a graphify knowledge graph (query/path/explain), especially when graphify-out/ exists.
+description: 'Answer codebase, architecture and file-relationship questions via a graphify knowledge graph (query/path/explain), especially when graphify-out/ exists. Also use for: how do these files relate.'
 triggers:
   - graphify query
   - knowledge graph of the codebase

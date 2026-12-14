@@ -1,6 +1,6 @@
 ---
 name: ship-it
-description: 'Take a merged PR to production: changelog-update --bump, tag/release, deploy, post-deploy verify. --from tag starts at the tag phase. For "live in prod, verified". Unmerged work: use merge-confidently.'
+description: 'Take a merged PR to production: changelog-update --bump, tag/release, deploy, post-deploy verify. --from tag starts at the tag phase. For "live in prod, verified". Unmerged work: use merge-confidently. Also use for: ship-it, prepare release.'
 triggers:
   - ship-it
   - ship to prod

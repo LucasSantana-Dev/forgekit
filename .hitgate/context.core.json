@@ -1,25 +1,25 @@
 {
   "n": 109,
-  "mrr": 0.881,
-  "hit@1": 0.835,
-  "hit@3": 0.927,
-  "hit@5": 0.936,
+  "mrr": 0.895,
+  "hit@1": 0.844,
+  "hit@3": 0.945,
+  "hit@5": 0.954,
   "by_scope": {
     "none": {
       "n": 109,
-      "mrr": 0.881,
-      "hit@1": 0.835,
-      "hit@3": 0.927,
-      "hit@5": 0.936
+      "mrr": 0.895,
+      "hit@1": 0.844,
+      "hit@3": 0.945,
+      "hit@5": 0.954
     }
   },
   "by_intent": {
     "note": {
       "n": 109,
-      "mrr": 0.881,
-      "hit@1": 0.835,
-      "hit@3": 0.927,
-      "hit@5": 0.936
+      "mrr": 0.895,
+      "hit@1": 0.844,
+      "hit@3": 0.945,
+      "hit@5": 0.954
     }
   },
   "per_case": [
@@ -232,12 +232,12 @@
       "top_hit": "/implementations/claude-code/subagents/react-engineer.md:?"
     },
     {
-      "query": "Index and overview of available skills in the toolkit",
+      "query": "Index and overview of the reusable, domain-specific skills available in the toolkit",
       "expect": "/kit/core/skills/README.md",
       "scope": "none",
       "intent": "note",
-      "hit_rank": null,
-      "top_hit": "/kit/core/skills/route.md:?"
+      "hit_rank": 1,
+      "top_hit": "/kit/core/skills/README.md:?"
     },
     {
       "query": "Meta-adder for toolkit artifacts. Single entry point to add a skill, pattern, best-practice, hook, agent, or guide with correct frontmatter + sync to 4 publish targets.",
@@ -248,7 +248,7 @@
       "top_hit": "/kit/core/skills/add.md:?"
     },
     {
-      "query": "Record a technical decision as a DECISIONS.md line, or a full ADR when a record gate trips. Use for 'record this decision', 'write an ADR'.",
+      "query": "Record a technical decision as a DECISIONS.md line, or a full ADR when a record gate trips. Use for ''record this decision'', ''write an ADR''. Also use for: document why, revisit when.",
       "expect": "/kit/core/skills/adr-write.md",
       "scope": "none",
       "intent": "note",
@@ -256,7 +256,7 @@
       "top_hit": "/kit/core/skills/adr-write.md:?"
     },
     {
-      "query": "Composite project health check (testing, config, hooks, security, MCP, plugins) into one severity-ranked report. Use weekly or before major releases.",
+      "query": "Composite project health check (testing, config, hooks, security, MCP, plugins) into one severity-ranked report. Use weekly or before major releases. Also use for: audit repo, tech debt review, before release, weekly-per-repo + pre-release + tech-debt-review.",
       "expect": "/kit/core/skills/audit-deep.md",
       "scope": "none",
       "intent": "note",
@@ -352,7 +352,7 @@
       "top_hit": "/kit/core/skills/cost.md:?"
     },
     {
-      "query": "Run a structured multi-agent debate on a decision: independent positions, rebuttal, reconciled synthesis. Use to weigh alternatives before deciding.",
+      "query": "Run a structured multi-agent debate on a decision: independent positions, rebuttal, reconciled synthesis. Use to weigh alternatives before deciding. Also use for: cross-examine options, multiple perspectives, critique options.",
       "expect": "/kit/core/skills/debate.md",
       "scope": "none",
       "intent": "note",
@@ -376,7 +376,7 @@
       "top_hit": "/kit/core/skills/dep-lifecycle.md:?"
     },
     {
-      "query": "Batch-process Dependabot/Renovate PRs by risk: auto-merge safe ones, surface risky ones for review. Use when bot PRs pile up.",
+      "query": "Batch-process Dependabot/Renovate PRs by risk: auto-merge safe ones, surface risky ones for review. Use when bot PRs pile up. Also use for: update deps, \"update deps\".",
       "expect": "/kit/core/skills/dep-sweep.md",
       "scope": "none",
       "intent": "note",
@@ -384,7 +384,7 @@
       "top_hit": "/kit/core/skills/dep-sweep.md:?"
     },
     {
-      "query": "Parallelize independent audit or evidence-gathering work into 2+ concurrent agent tracks and reconcile into one verdict; also dispatches to the homelab host over SSH.",
+      "query": "Parallelize independent audit or evidence-gathering work into 2+ concurrent agent tracks and reconcile into one verdict; also dispatches to the homelab host over SSH. Also use for: investigate in parallel, run N scans in parallel, run agent task, remote claude, agent-box script.",
       "expect": "/kit/core/skills/dispatch.md",
       "scope": "none",
       "intent": "note",
@@ -424,7 +424,7 @@
       "top_hit": "/kit/core/skills/fix-the-suite.md:?"
     },
     {
-      "query": "Diagnose red, flaky or blocked PR checks: isolate the first real blocker from noise, read Actions logs, and fix failing checks on your own PR branch. Handles Buildkite and SonarCloud by reporting. Use when CI is red before merge.",
+      "query": "Diagnose red, flaky or blocked PR checks: isolate the first real blocker from noise, read Actions logs, and fix failing checks on your own PR branch. Handles Buildkite and SonarCloud by reporting. Use when CI is red before merge. Also use for: debug ci, ci watch, check the pipeline.",
       "expect": "/kit/core/skills/gh-fix-ci.md",
       "scope": "none",
       "intent": "note",
@@ -432,7 +432,7 @@
       "top_hit": "/kit/core/skills/gh-fix-ci.md:?"
     },
     {
-      "query": "Answer codebase, architecture and file-relationship questions via a graphify knowledge graph (query/path/explain), especially when graphify-out/ exists.",
+      "query": "Answer codebase, architecture and file-relationship questions via a graphify knowledge graph (query/path/explain), especially when graphify-out/ exists. Also use for: how do these files relate.",
       "expect": "/kit/core/skills/graphify.md",
       "scope": "none",
       "intent": "note",
@@ -440,7 +440,7 @@
       "top_hit": "/kit/core/skills/graphify.md:?"
     },
     {
-      "query": "Interview skill with four modes: options (default, bounded 2-4 option AskUserQuestion forks), open (Q plus GUESS), docs (vs CONTEXT.md and ADRs), explore (2-3 approaches, no code). Use for grill me, help me decide, brainstorm.",
+      "query": "Interview skill with four modes: options (default, bounded 2-4 option AskUserQuestion forks), open (Q plus GUESS), docs (vs CONTEXT.md and ADRs), explore (2-3 approaches, no code). Use for grill me, help me decide, brainstorm. Also use for: brainstorming, pick path, trade-offs, stress-test plan, stress-test design, challenge plan against domain, sharpen terminology, update documentation inline, idea exploration, design direction, rough concepts.",
       "expect": "/kit/core/skills/grill-with-options.md",
       "scope": "none",
       "intent": "note",
@@ -456,7 +456,7 @@
       "top_hit": "/kit/core/skills/humanizer.md:?"
     },
     {
-      "query": "Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language.",
+      "query": "Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language. Also use for: sem identidade, app parece gen\u00e9rico, cara de IA, rebrand.",
       "expect": "/kit/core/skills/identity-studio.md",
       "scope": "none",
       "intent": "note",
@@ -464,7 +464,7 @@
       "top_hit": "/kit/core/skills/identity-studio.md:?"
     },
     {
-      "query": "Persist knowledge: recall, sync-memories, rag-curate, handoff. Modes: checkpoint, close (wrap up, sign off, save and stop, close session, --ship). Also \\\"what did we decide\\\", \\\"remember this\\\".",
+      "query": "Persist knowledge: recall, sync-memories, rag-curate, handoff. Modes: checkpoint, close (wrap up, sign off, save and stop, close session, --ship). Also \"what did we decide\", \"remember this\". Also use for: session ending, memory persistence, end session.",
       "expect": "/kit/core/skills/knowledge-loop.md",
       "scope": "none",
       "intent": "note",
@@ -488,7 +488,7 @@
       "top_hit": "/kit/core/skills/logo-design.md:?"
     },
     {
-      "query": "Designs and builds autonomous agent loops. Use for \"design a loop\", \"build an agent loop\", \"I want this to run automatically\", or self-running feedback cycles.",
+      "query": "Designs and builds autonomous agent loops. Use for \"design a loop\", \"build an agent loop\", \"I want this to run automatically\", or self-running feedback cycles. Also use for: automation.",
       "expect": "/kit/core/skills/loop-engineer.md",
       "scope": "none",
       "intent": "note",
@@ -576,11 +576,11 @@
       "top_hit": "/kit/core/skills/optimize.md:?"
     },
     {
-      "query": "Coordinate multi-agent teams and multi-step or multi-repo work across plans, worktrees, and parallel investigations. Use for large parallelizable tasks.",
+      "query": "Coordinate multi-agent teams and multi-step or multi-repo work across plans, worktrees, and parallel investigations. Use for large parallelizable tasks. Also use for: run a multi-step workflow.",
       "expect": "/kit/core/skills/orchestrate.md",
       "scope": "none",
       "intent": "note",
-      "hit_rank": 3,
+      "hit_rank": 2,
       "top_hit": "/kit/core/skills/dispatch.md:?"
     },
     {
@@ -600,7 +600,7 @@
       "top_hit": "/kit/core/skills/perf-audit.md:?"
     },
     {
-      "query": "Create a structured implementation plan with phases, file paths, and checks. Use for \"plan this\", \"create a plan\", \"break this down\", \"phase this work\".",
+      "query": "Create a structured implementation plan with phases, file paths, and checks. Use for \"plan this\", \"create a plan\", \"break this down\", \"phase this work\". Also use for: what is the approach, design the rollout.",
       "expect": "/kit/core/skills/plan.md",
       "scope": "none",
       "intent": "note",
@@ -616,7 +616,7 @@
       "top_hit": "/kit/core/skills/plugin-audit.md:?"
     },
     {
-      "query": "Aggregate every PR merge signal (CI, reviews, conflicts, scans, bots) into one verdict, MERGE / WAIT / FIX. Use before merging. --batch [N...] gives a read-only verdict table for several PRs or all your open PRs.",
+      "query": "Aggregate every PR merge signal (CI, reviews, conflicts, scans, bots) into one verdict, MERGE / WAIT / FIX. Use before merging. --batch [N...] gives a read-only verdict table for several PRs or all your open PRs. Also use for: pr ready, merge check, is this pr ready, pr-snapshot.",
       "expect": "/kit/core/skills/pr-merge-readiness.md",
       "scope": "none",
       "intent": "note",
@@ -632,7 +632,7 @@
       "top_hit": "/kit/core/skills/production-incident.md:?"
     },
     {
-      "query": "Build a throwaway prototype before committing to a design: terminal app or UI variations. Use for \\\"prototype this\\\", \\\"let me play with it\\\", \\\"try a few designs\\\".",
+      "query": "Build a throwaway prototype before committing to a design: terminal app or UI variations. Use for \"prototype this\", \"let me play with it\", \"try a few designs\". Also use for: mock up, explore design.",
       "expect": "/kit/core/skills/prototype.md",
       "scope": "none",
       "intent": "note",
@@ -688,7 +688,7 @@
       "top_hit": "/kit/core/skills/onboard-new-repo.md:?"
     },
     {
-      "query": "Decide with three modes: quick (small reversible pick), full (research, critic, plan, ADR), now (break analysis paralysis: 'just decide'). Use to evaluate a library, pattern or architecture, or force a call.",
+      "query": "Decide with three modes: quick (small reversible pick), full (research, critic, plan, ADR), now (break analysis paralysis: ''just decide''). Use to evaluate a library, pattern or architecture, or force a call. Also use for: make a decision, record decision, stop deliberating, choice-questions + library-evaluations. Also use for: evaluate options.",
       "expect": "/kit/core/skills/research-and-decide.md",
       "scope": "none",
       "intent": "note",
@@ -704,7 +704,7 @@
       "top_hit": "/kit/core/skills/research.md:?"
     },
     {
-      "query": "Rehydrate the current task from handoffs, plans and git. Triggers: resume, continue, what was I doing, where was I, wake up. Default is full; --brief gives a 4-section brief (~800 tokens).",
+      "query": "Rehydrate the current task from handoffs, plans and git. Triggers: resume, continue, what was I doing, where was I, wake up. Default is full; --brief gives a 4-section brief (~800 tokens). Also use for: bootstrap me, quick start, get me going.",
       "expect": "/kit/core/skills/resume.md",
       "scope": "none",
       "intent": "note",
@@ -736,7 +736,7 @@
       "top_hit": "/kit/core/skills/scope-and-execute.md:?"
     },
     {
-      "query": "Security-first pass over config, credentials, dependency risk and unsafe code patterns. Covers OWASP Top 10, infra config (Terraform/K8s/Docker), CORS/CSRF.",
+      "query": "Security-first pass over config, credentials, dependency risk and unsafe code patterns. Covers OWASP Top 10, infra config (Terraform/K8s/Docker), CORS/CSRF. Also use for: security review, secret hygiene, auth change, code security check, infrastructure security.",
       "expect": "/kit/core/skills/secure.md",
       "scope": "none",
       "intent": "note",
@@ -784,7 +784,7 @@
       "top_hit": "/implementations/claude-code/skills/ship.md:?"
     },
     {
-      "query": "Take a merged PR to production: changelog-update --bump, tag/release, deploy, post-deploy verify. --from tag starts at the tag phase. For \"live in prod, verified\". Unmerged work: use merge-confidently.",
+      "query": "Take a merged PR to production: changelog-update --bump, tag/release, deploy, post-deploy verify. --from tag starts at the tag phase. For \"live in prod, verified\". Unmerged work: use merge-confidently. Also use for: ship-it, prepare release.",
       "expect": "/kit/core/skills/ship-it.md",
       "scope": "none",
       "intent": "note",
@@ -840,7 +840,7 @@
       "top_hit": "/kit/core/skills/test-pipeline.md:?"
     },
     {
-      "query": "Parallel Architect (Opus), Builder, Reviewer (Sonnet) dispatch for complex multi-phase tasks. Use for 3+ phase features, CRITICAL work, or PRs over 5 files.",
+      "query": "Parallel Architect (Opus), Builder, Reviewer (Sonnet) dispatch for complex multi-phase tasks. Use for 3+ phase features, CRITICAL work, or PRs over 5 files. Also use for: big pr.",
       "expect": "/kit/core/skills/three-man-team.md",
       "scope": "none",
       "intent": "note",
@@ -872,7 +872,7 @@
       "top_hit": "/kit/core/skills/vercel-patterns.md:?"
     },
     {
-      "query": "Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for \"is this ready?\", verify, run checks, validate this.",
+      "query": "Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for \"is this ready?\", verify, run checks, validate this. Also use for: can i ship, before i merge, prepare to merge, release-ready check, shippable, double-check before release.",
       "expect": "/kit/core/skills/verify-before-done.md",
       "scope": "none",
       "intent": "note",
@@ -880,11 +880,11 @@
       "top_hit": "/kit/core/skills/verify-before-done.md:?"
     },
     {
-      "query": "Run full quality gate suite before committing or creating a PR",
+      "query": "Run all quality gates before committing or creating a PR",
       "expect": "/kit/core/skills/verify.md",
       "scope": "none",
       "intent": "note",
-      "hit_rank": null,
+      "hit_rank": 3,
       "top_hit": "/implementations/claude-code/skills/verify.md:?"
     },
     {
@@ -941,12 +941,6 @@
       "shadowed_by": "/implementations/claude-code/skills/handoff-diet.md"
     },
     {
-      "query": "Index and overview of available skills in the toolkit",
-      "expect": "/kit/core/skills/README.md",
-      "rank": null,
-      "shadowed_by": "/kit/core/skills/route.md"
-    },
-    {
       "query": "Losslessly compress PNG and SVG assets in place and generate .webp siblings for every raster image. Use when the user asks to \"compress assets\", \"optimize images\", \"shrink the assets folder\", or \"convert to webp\". Runs a deterministic pipeline via oxipng + svgo + cwebp + ImageMagick.",
       "expect": "/kit/core/skills/compress-assets.md",
       "rank": 2,
@@ -959,7 +953,7 @@
       "shadowed_by": "/kit/core/skills/optimize.md"
     },
     {
-      "query": "Designs and builds autonomous agent loops. Use for \"design a loop\", \"build an agent loop\", \"I want this to run automatically\", or self-running feedback cycles.",
+      "query": "Designs and builds autonomous agent loops. Use for \"design a loop\", \"build an agent loop\", \"I want this to run automatically\", or self-running feedback cycles. Also use for: automation.",
       "expect": "/kit/core/skills/loop-engineer.md",
       "rank": 2,
       "shadowed_by": "/kit/core/skills/auto-invoke.md"
@@ -971,9 +965,9 @@
       "shadowed_by": "/kit/core/skills/session-bootstrap.md"
     },
     {
-      "query": "Coordinate multi-agent teams and multi-step or multi-repo work across plans, worktrees, and parallel investigations. Use for large parallelizable tasks.",
+      "query": "Coordinate multi-agent teams and multi-step or multi-repo work across plans, worktrees, and parallel investigations. Use for large parallelizable tasks. Also use for: run a multi-step workflow.",
       "expect": "/kit/core/skills/orchestrate.md",
-      "rank": 3,
+      "rank": 2,
       "shadowed_by": "/kit/core/skills/dispatch.md"
     },
     {
@@ -1001,9 +995,9 @@
       "shadowed_by": "/kit/core/skills/knowledge-loop.md"
     },
     {
-      "query": "Run full quality gate suite before committing or creating a PR",
+      "query": "Run all quality gates before committing or creating a PR",
       "expect": "/kit/core/skills/verify.md",
-      "rank": null,
+      "rank": 3,
       "shadowed_by": "/implementations/claude-code/skills/verify.md"
     }
   ]

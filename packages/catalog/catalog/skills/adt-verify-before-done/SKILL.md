@@ -1,6 +1,6 @@
 ---
 name: verify-before-done
-description: 'Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for "is this ready?", verify, run checks, validate this.'
+description: 'Pre-ship gate: full matrix (lint, build, tests, coverage, sonar, CI, sentry) or quick mode (narrowest checks, PASS/FAIL/PARTIAL). Use for "is this ready?", verify, run checks, validate this. Also use for: can i ship, before i merge, prepare to merge, release-ready check, shippable, double-check before release.'
 user-invocable: true
 auto-invoke: pre-ship-verification + "is this ready" + "can I ship" + "before I merge" + "double-check before release" + "prepare to merge" + "release-ready check" + "verify" + "run checks" + "validate this"
 argument-hint: '[quick] [--strict] [--skip <gate1,gate2>]'

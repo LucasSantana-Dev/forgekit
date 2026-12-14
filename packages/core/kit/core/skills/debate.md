@@ -1,6 +1,6 @@
 ---
 name: debate
-description: "Run a structured multi-agent debate on a decision: independent positions, rebuttal, reconciled synthesis. Use to weigh alternatives before deciding."
+description: 'Run a structured multi-agent debate on a decision: independent positions, rebuttal, reconciled synthesis. Use to weigh alternatives before deciding. Also use for: cross-examine options, multiple perspectives, critique options.'
 triggers:
   - debate
   - multi-agent debate

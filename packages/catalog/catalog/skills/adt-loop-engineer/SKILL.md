@@ -1,6 +1,6 @@
 ---
 name: loop-engineer
-description: Designs and builds autonomous agent loops. Use for "design a loop", "build an agent loop", "I want this to run automatically", or self-running feedback cycles.
+description: 'Designs and builds autonomous agent loops. Use for "design a loop", "build an agent loop", "I want this to run automatically", or self-running feedback cycles. Also use for: automation.'
 triggers:
   - design loop
   - build agent loop

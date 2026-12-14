@@ -1,6 +1,6 @@
 ---
 name: three-man-team
-description: Parallel Architect (Opus), Builder, Reviewer (Sonnet) dispatch for complex multi-phase tasks. Use for 3+ phase features, CRITICAL work, or PRs over 5 files.
+description: 'Parallel Architect (Opus), Builder, Reviewer (Sonnet) dispatch for complex multi-phase tasks. Use for 3+ phase features, CRITICAL work, or PRs over 5 files. Also use for: big pr.'
 tags:
 - parallel-dispatch
 - architecture

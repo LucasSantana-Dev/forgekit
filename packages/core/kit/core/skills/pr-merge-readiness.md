@@ -1,6 +1,6 @@
 ---
 name: pr-merge-readiness
-description: Aggregate every PR merge signal (CI, reviews, conflicts, scans, bots) into one verdict, MERGE / WAIT / FIX. Use before merging. --batch [N...] gives a read-only verdict table for several PRs or all your open PRs.
+description: 'Aggregate every PR merge signal (CI, reviews, conflicts, scans, bots) into one verdict, MERGE / WAIT / FIX. Use before merging. --batch [N...] gives a read-only verdict table for several PRs or all your open PRs. Also use for: pr ready, merge check, is this pr ready, pr-snapshot.'
 user-invocable: true
 argument-hint: "[<PR number or URL>] [--strict] [--batch [N...] [--quick] [--repo owner/name]]"
 metadata:

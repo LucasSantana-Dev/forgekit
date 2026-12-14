@@ -1,6 +1,6 @@
 ---
 name: identity-studio
-description: "Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language."
+description: 'Take a product with a weak or partial visual identity from diagnosis to shipped UI: owner diagnosis, recognition board, a mark if missing, two directions on a design canvas, a language guide, surface-by-surface review, an ADR, then code through repaint. Use when an app has no identity or only a logo, looks generic or AI-made, or starts or rebrands its visual language. Also use for: sem identidade, app parece genérico, cara de IA, rebrand.'
 user-invocable: true
 auto-invoke: "sem identidade, não tem identidade visual, só tem o logo, app parece genérico, cara de IA, criar identidade visual, linguagem visual, rebrand, no visual identity, looks generic, looks AI-made, only has a logo, create a design language"
 metadata:

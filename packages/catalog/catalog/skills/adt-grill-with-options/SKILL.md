@@ -1,6 +1,6 @@
 ---
 name: grill-with-options
-description: "Interview skill with four modes: options (default, bounded 2-4 option AskUserQuestion forks), open (Q plus GUESS), docs (vs CONTEXT.md and ADRs), explore (2-3 approaches, no code). Use for grill me, help me decide, brainstorm."
+description: 'Interview skill with four modes: options (default, bounded 2-4 option AskUserQuestion forks), open (Q plus GUESS), docs (vs CONTEXT.md and ADRs), explore (2-3 approaches, no code). Use for grill me, help me decide, brainstorm. Also use for: brainstorming, pick path, trade-offs, stress-test plan, stress-test design, challenge plan against domain, sharpen terminology, update documentation inline, idea exploration, design direction, rough concepts.'
 triggers:
   - grill-with-options
   - grill-me

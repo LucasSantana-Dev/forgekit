@@ -1,6 +1,6 @@
 ---
 name: gh-fix-ci
-description: "Diagnose red, flaky or blocked PR checks: isolate the first real blocker from noise, read Actions logs, and fix failing checks on your own PR branch. Handles Buildkite and SonarCloud by reporting. Use when CI is red before merge."
+description: 'Diagnose red, flaky or blocked PR checks: isolate the first real blocker from noise, read Actions logs, and fix failing checks on your own PR branch. Handles Buildkite and SonarCloud by reporting. Use when CI is red before merge. Also use for: debug ci, ci watch, check the pipeline.'
 triggers:
   - fix ci
   - github actions

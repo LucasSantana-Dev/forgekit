@@ -208,6 +208,30 @@ describe("validateKit", () => {
     }
   });
 
+  test("deprecated haiku tier is a warning, not an error, and nothing in-repo uses it", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "test-kit-"));
+    fs.cpSync(
+      path.join(rootDir, "packages/core/kit"),
+      path.join(tmpRoot, "packages/core/kit"),
+      { recursive: true },
+    );
+    const agentsPath = path.join(tmpRoot, "packages/core/kit/core/agents.json");
+    const agents = JSON.parse(fs.readFileSync(agentsPath, "utf8"));
+    const [firstName] = Object.keys(agents.agents);
+    agents.agents[firstName].tier = "haiku";
+    fs.writeFileSync(agentsPath, JSON.stringify(agents));
+
+    const warnings = [];
+    const errors = validateKit(tmpRoot, warnings);
+    expect(errors.filter((e) => e.includes("tier"))).toEqual([]);
+    expect(warnings.some((w) => w.includes(firstName) && w.includes("haiku"))).toBe(true);
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+
+    const live = [];
+    expect(validateKit(rootDir, live)).toEqual([]);
+    expect(live).toEqual([]);
+  });
+
   test("every agent tool resolves through the canonical tool registry", () => {
     const agents = JSON.parse(
       fs.readFileSync(path.join(rootDir, "packages/core/kit/core/agents.json"), "utf8"),

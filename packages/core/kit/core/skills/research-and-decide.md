@@ -1,6 +1,6 @@
 ---
 name: research-and-decide
-description: "Decide with three modes: quick (small reversible pick), full (research, critic, plan, ADR), now (break analysis paralysis: 'just decide'). Use to evaluate a library, pattern or architecture, or force a call."
+description: 'Decide with three modes: quick (small reversible pick), full (research, critic, plan, ADR), now (break analysis paralysis: ''just decide''). Use to evaluate a library, pattern or architecture, or force a call. Also use for: make a decision, record decision, stop deliberating, choice-questions + library-evaluations. Also use for: evaluate options.'
 user-invocable: true
 auto-invoke: choice-questions + library-evaluations
 metadata:

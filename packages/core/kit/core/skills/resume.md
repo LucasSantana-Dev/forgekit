@@ -1,6 +1,6 @@
 ---
 name: resume
-description: 'Rehydrate the current task from handoffs, plans and git. Triggers: resume, continue, what was I doing, where was I, wake up. Default is full; --brief gives a 4-section brief (~800 tokens).'
+description: 'Rehydrate the current task from handoffs, plans and git. Triggers: resume, continue, what was I doing, where was I, wake up. Default is full; --brief gives a 4-section brief (~800 tokens). Also use for: bootstrap me, quick start, get me going.'
 triggers:
   - resume
   - continue

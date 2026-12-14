@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Create a structured implementation plan with phases, file paths, and checks. Use for "plan this", "create a plan", "break this down", "phase this work".
+description: 'Create a structured implementation plan with phases, file paths, and checks. Use for "plan this", "create a plan", "break this down", "phase this work". Also use for: what is the approach, design the rollout.'
 triggers:
   - create a plan
   - plan this

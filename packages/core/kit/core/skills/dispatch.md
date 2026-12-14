@@ -1,6 +1,6 @@
 ---
 name: dispatch
-description: Parallelize independent audit or evidence-gathering work into 2+ concurrent agent tracks and reconcile into one verdict; also dispatches to the homelab host over SSH.
+description: 'Parallelize independent audit or evidence-gathering work into 2+ concurrent agent tracks and reconcile into one verdict; also dispatches to the homelab host over SSH. Also use for: investigate in parallel, run N scans in parallel, run agent task, remote claude, agent-box script.'
 triggers:
   - dispatch
   - parallelize this

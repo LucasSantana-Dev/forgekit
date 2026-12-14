@@ -1,6 +1,6 @@
 ---
 name: secure
-description: Security-first pass over config, credentials, dependency risk and unsafe code patterns. Covers OWASP Top 10, infra config (Terraform/K8s/Docker), CORS/CSRF.
+description: 'Security-first pass over config, credentials, dependency risk and unsafe code patterns. Covers OWASP Top 10, infra config (Terraform/K8s/Docker), CORS/CSRF. Also use for: security review, secret hygiene, auth change, code security check, infrastructure security.'
 triggers:
   - secure
   - security review

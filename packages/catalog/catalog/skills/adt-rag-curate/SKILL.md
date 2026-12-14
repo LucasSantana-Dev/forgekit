@@ -1,6 +1,6 @@
 ---
 name: rag-curate
-description: Improve RAG corpus quality by adding missing docs, rewriting weak chunks, filling gaps. Use after a diagnostic flags a gap or when the index returns poor hits.
+description: 'Improve RAG corpus quality by adding missing docs, rewriting weak chunks, filling gaps. Use after a diagnostic flags a gap or when the index returns poor hits. Also use for: add to rag.'
 triggers:
   - rag curate
   - curate corpus

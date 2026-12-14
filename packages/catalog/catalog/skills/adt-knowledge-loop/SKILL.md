@@ -1,6 +1,6 @@
 ---
 name: knowledge-loop
-description: "Persist knowledge: recall, sync-memories, rag-curate, handoff. Modes: checkpoint, close (wrap up, sign off, save and stop, close session, --ship). Also \"what did we decide\", \"remember this\"."
+description: 'Persist knowledge: recall, sync-memories, rag-curate, handoff. Modes: checkpoint, close (wrap up, sign off, save and stop, close session, --ship). Also "what did we decide", "remember this". Also use for: session ending, memory persistence, end session.'
 user-invocable: true
 auto-invoke: end-of-task + recall-questions + checkpoint-requests + session-end + context-budget-warning
 metadata:

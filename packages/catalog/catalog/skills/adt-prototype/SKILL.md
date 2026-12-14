@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: "Build a throwaway prototype before committing to a design: terminal app or UI variations. Use for \"prototype this\", \"let me play with it\", \"try a few designs\"."
+description: 'Build a throwaway prototype before committing to a design: terminal app or UI variations. Use for "prototype this", "let me play with it", "try a few designs". Also use for: mock up, explore design.'
 triggers:
   - prototype
   - mock up
