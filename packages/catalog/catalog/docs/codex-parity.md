@@ -92,7 +92,7 @@ The full trigger map lives in `~/.agents/skills/standards/skill-auto-invoke.md`.
 - "merge this PR" → `/merge-confidently` (NOT `/ship`, `/pr-merge-readiness`, `/ci-watch` separately)
 - "test suite is bad" → `/fix-the-suite`
 - "deploy to prod" → `/ship-it`
-- "build this page" → `/design-build`
+- "build this page" → `/repaint`
 - "should we use X or Y" → `/research-and-decide`
 - "prod is down" → `/production-incident`
 - "audit my site" → `/seo-a11y-audit`

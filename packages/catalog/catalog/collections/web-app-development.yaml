@@ -14,10 +14,6 @@ items:
   id: webapp-testing
 - kind: skill
   id: code-review
-- kind: skill
-  id: adt-design-build
-- kind: skill
-  id: adt-ui-audit
 - kind: agent
   id: code-reviewer
 - kind: agent
