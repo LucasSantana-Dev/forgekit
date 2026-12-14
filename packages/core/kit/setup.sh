@@ -171,7 +171,7 @@ local_provider = routing["providers"].get("ollama", {})
 
 def build_model_map(primary, fb, local, use_local):
     result = {}
-    for tier in ["haiku", "sonnet", "opus"]:
+    for tier in ["sonnet", "opus", "fable"]:
         chain = [primary.get(tier)]
         if fb:
             chain.append(fb.get(tier))

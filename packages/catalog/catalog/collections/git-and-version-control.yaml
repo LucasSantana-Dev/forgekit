@@ -28,6 +28,8 @@ items:
   id: adt-pr-merge-readiness
 - kind: skill
   id: adt-unstick-pr
+- kind: skill
+  id: adt-dep-sweep
 translations:
   pt-BR:
     name: Git e Controle de Versão

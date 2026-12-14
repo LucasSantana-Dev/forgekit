@@ -22,9 +22,10 @@ if not tp or not os.path.exists(tp):
 # price per 1M tokens (USD): [input, output, cache_write, cache_read]. Update as pricing changes.
 # https://platform.claude.com/docs/en/about-claude/pricing (checked 2026-08-12)
 PRICES = {
+    "fable":      [15.0, 75.0, 18.75, 1.50],  # apex tier; opus-level estimate, update when pricing is confirmed
     "opus":       [15.0, 75.0, 18.75, 1.50],
     "sonnet":     [ 3.0, 15.0,  3.75, 0.30],
-    "haiku-4-5":  [ 1.0,  5.0,  1.25, 0.10],
+    "haiku-4-5":  [ 1.0,  5.0,  1.25, 0.10],  # retired 2026-09-17, kept for historical transcripts
     "haiku-3-5":  [ 0.80, 4.0,  1.0,  0.08],  # retired, kept for historical transcripts
 }
 def tier(model):
@@ -37,8 +38,8 @@ def tier(model):
     if "haiku" in m and ("3-5" in m or "3.5" in m):
         return "haiku-3-5"
     if "haiku" in m:
-        return "haiku-4-5"  # unrecognized Haiku id: assume current-gen pricing
-    for k in ("opus", "sonnet"):
+        return "haiku-4-5"  # unrecognized (retired) Haiku id: assume last-gen pricing
+    for k in ("fable", "opus", "sonnet"):
         if k in m:
             return k
     return None

@@ -99,7 +99,7 @@ git push -u origin feature/my-feature
 <!-- section: agent-routing -->
 ## Roteamento de Agentes
 Use agentes especializados para trabalho em paralelo. Delegue pela complexidade:
-- **Consultas rápidas / grep / leitura de arquivos**: modelo mais barato/rápido (tier Haiku)
+- **Consultas rápidas / grep / leitura de arquivos**: modelo vivo mais barato/rápido (Sonnet; Haiku aposentado em 2026-09-17)
 - **Implementação padrão**: modelo intermediário (tier Sonnet)
 - **Decisões de arquitetura / debugging complexo**: modelo topo de linha (tier Opus)
 

@@ -38,6 +38,8 @@ items:
   id: adt-dep-lifecycle
 - kind: skill
   id: adt-ship-it
+- kind: skill
+  id: adt-changelog-update
 translations:
   pt-BR:
     name: Release & Deploy

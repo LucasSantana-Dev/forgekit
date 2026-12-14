@@ -144,7 +144,10 @@ const REQUIRED_KIT_CONFIGS = [
   "packages/core/kit/core/mcp.json",
 ];
 
-const VALID_TIERS = ["haiku", "sonnet", "opus"];
+const VALID_TIERS = ["sonnet", "opus", "fable"];
+// Haiku was retired on 2026-09-17. Still accepted so older configs load, but
+// reported as a warning and treated as sonnet.
+const DEPRECATED_TIERS = { haiku: "sonnet" };
 
 function validateJsonSchema(rootDir, configPath) {
   const full = path.join(rootDir, configPath);
@@ -170,7 +173,7 @@ function validateJsonSchema(rootDir, configPath) {
   });
 }
 
-export function validateKit(rootDir = ".") {
+export function validateKit(rootDir = ".", warnings = []) {
   const errors = [];
 
   for (const configPath of REQUIRED_KIT_CONFIGS) {
@@ -199,7 +202,11 @@ export function validateKit(rootDir = ".") {
     }
 
     for (const [name, agent] of Object.entries(agents.agents || {})) {
-      if (!VALID_TIERS.includes(agent.tier)) {
+      if (DEPRECATED_TIERS[agent.tier]) {
+        warnings.push(
+          `Agent ${name} uses deprecated tier ${agent.tier}, treated as ${DEPRECATED_TIERS[agent.tier]}`,
+        );
+      } else if (!VALID_TIERS.includes(agent.tier)) {
         errors.push(`Agent ${name} has invalid tier: ${agent.tier}`);
       }
       if (!agent.role) errors.push(`Agent ${name} missing role`);
@@ -261,7 +268,11 @@ export function validateKit(rootDir = ".") {
   if (fs.existsSync(routingPath)) {
     const routing = JSON.parse(fs.readFileSync(routingPath, "utf8"));
     for (const [cat, def] of Object.entries(routing.categories || {})) {
-      if (!VALID_TIERS.includes(def.tier)) {
+      if (DEPRECATED_TIERS[def.tier]) {
+        warnings.push(
+          `Routing category ${cat} uses deprecated tier ${def.tier}, treated as ${DEPRECATED_TIERS[def.tier]}`,
+        );
+      } else if (!VALID_TIERS.includes(def.tier)) {
         errors.push(`Routing category ${cat} has invalid tier: ${def.tier}`);
       }
     }
@@ -290,7 +301,11 @@ export function validateKit(rootDir = ".") {
 if (process.argv[1] === __filename) {
   validateAll(path.join(path.dirname(__filename), "..", "packages", "core", "companies"));
 
-  const kitErrors = validateKit(path.join(path.dirname(__filename), ".."));
+  const kitWarnings = [];
+  const kitErrors = validateKit(path.join(path.dirname(__filename), ".."), kitWarnings);
+  for (const w of kitWarnings) {
+    console.warn(`WARN [kit]: ${w}`);
+  }
   for (const e of kitErrors) {
     console.error(`ERROR [kit]: ${e}`);
   }

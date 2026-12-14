@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Run full quality gate suite before committing or creating a PR
+description: Run all quality gates before committing or creating a PR
 triggers:
   - verify
   - quality check

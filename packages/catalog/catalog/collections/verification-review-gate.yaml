@@ -56,6 +56,10 @@ items:
   id: review
 - kind: doc
   id: braintrust-evals
+- kind: skill
+  id: adt-gh-fix-ci
+- kind: skill
+  id: adt-verify-before-done
 translations:
   pt-BR:
     name: Gate de Verificação e Revisão

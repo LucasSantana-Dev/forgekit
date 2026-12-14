@@ -1,0 +1,24 @@
+{
+  "id": "adt-changelog-update",
+  "name": "Changelog Update",
+  "description": "Update CHANGELOG.md (Keep a Changelog): promote [Unreleased] to a versioned section. --bump also infers semver, syncs monorepo versions, refreshes lockfiles and opens the release-prep PR. For repos without release-please.",
+  "version": "0.1.0",
+  "tags": ["skill-md", "forgekit", "release", "changelog", "git"],
+  "provider": "claude",
+  "editors": ["claude-code"],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/changelog-update.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-changelog-update",
+  "translations": {
+    "pt-BR": {
+      "name": "Atualizar Changelog",
+      "description": "Atualize o CHANGELOG.md (Keep a Changelog): promova [Unreleased] para uma seção versionada. Com --bump infere semver, sincroniza versões do monorepo e abre o PR de preparação de release."
+    }
+  }
+}

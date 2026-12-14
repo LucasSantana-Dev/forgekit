@@ -129,14 +129,14 @@ changed = []
 
 # Default model
 if "model" not in data:
-    data["model"] = "claude-sonnet-4-6"
-    changed.append("model = claude-sonnet-4-6")
+    data["model"] = "claude-sonnet-5-5"
+    changed.append("model = claude-sonnet-5-5")
 
-# Subagent model (haiku: fast + cheap for background tasks)
+# Subagent model (sonnet: default tier for background tasks; Haiku retired 2026-09-17)
 env = data.setdefault("env", {})
 if "CLAUDE_CODE_SUBAGENT_MODEL" not in env:
-    env["CLAUDE_CODE_SUBAGENT_MODEL"] = "claude-haiku-4-5-20251001"
-    changed.append("env.CLAUDE_CODE_SUBAGENT_MODEL = claude-haiku-4-5-20251001")
+    env["CLAUDE_CODE_SUBAGENT_MODEL"] = "claude-sonnet-5-5"
+    changed.append("env.CLAUDE_CODE_SUBAGENT_MODEL = claude-sonnet-5-5")
 
 # Remove CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS — triples all MCP tool entries
 if "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS" in env:

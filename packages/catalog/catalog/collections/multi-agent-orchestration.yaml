@@ -44,6 +44,14 @@ items:
   id: claude-code-workflows
 - kind: doc
   id: claude-managed-agents
+- kind: skill
+  id: adt-loop-engineer
+- kind: skill
+  id: adt-dispatch
+- kind: skill
+  id: adt-three-man-team
+- kind: skill
+  id: adt-debate
 translations:
   pt-BR:
     name: Orquestração de Múltiplos Agentes

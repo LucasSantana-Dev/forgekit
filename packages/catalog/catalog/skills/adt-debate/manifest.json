@@ -1,0 +1,24 @@
+{
+  "id": "adt-debate",
+  "name": "Debate",
+  "description": "Run a structured multi-agent debate on a decision: independent positions, rebuttal, reconciled synthesis. Use to weigh alternatives before deciding.",
+  "version": "0.1.0",
+  "tags": ["skill-md", "forgekit", "decision", "orchestration", "agents"],
+  "provider": "claude",
+  "editors": ["claude-code"],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/debate.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-debate",
+  "translations": {
+    "pt-BR": {
+      "name": "Debate",
+      "description": "Execute um debate estruturado entre múltiplos agentes sobre uma decisão: posições independentes, réplica e síntese reconciliada. Use para pesar alternativas antes de decidir."
+    }
+  }
+}

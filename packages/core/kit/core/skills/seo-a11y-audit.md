@@ -1,6 +1,6 @@
 ---
 name: seo-a11y-audit
-description: Composite skill — full SEO + Accessibility audit of a website or webapp in one workflow. Chains audit-website (squirrelscan SEO + tech + perf scan) + seo-audit (SEO framing) + playwright-best-practices (axe-core a11y) + ui-audit (design-system accessibility patterns) → reconciled severity-ranked report split by SEO vs A11y vs Both. Use for periodic site health checks, pre-launch audits, or when search rankings drop.
+description: Composite skill — full SEO + Accessibility audit of a website or webapp in one workflow. Chains audit-website (squirrelscan SEO + tech + perf scan) + seo-audit (SEO framing) + playwright-best-practices (axe-core a11y) + repaint (design-system accessibility patterns) → reconciled severity-ranked report split by SEO vs A11y vs Both. Use for periodic site health checks, pre-launch audits, or when search rankings drop.
 triggers:
   - seo-a11y-audit
   - seo audit
@@ -55,7 +55,7 @@ recommend running locally with the site up.
 
 ### Phase 3 — Design-system pattern review (always)
 
-**`ui-audit` accessibility-focused mode:**
+**`repaint` accessibility-focused mode:**
 - Color palette: contrast ratios across actual UI states
 - Typography: font sizes, line heights, readability scores
 - Layout patterns: focus order, keyboard navigation, skip links
@@ -110,7 +110,7 @@ If pre-launch and any CRITICAL/HIGH found: surface as a launch blocker.
 ```
 SEO + ACCESSIBILITY AUDIT — <domain> — <date>
 
-Tools run:  audit-website ✓, seo-audit ✓, axe-core ✓ (N routes), ui-audit ✓
+Tools run:  audit-website ✓, seo-audit ✓, axe-core ✓ (N routes), repaint ✓
 Pages scanned: N
 
 CRITICAL — Bucket C (both audiences):
@@ -144,7 +144,7 @@ Launch blocker: YES / NO
 ## Failure / Stop Conditions
 
 - Site not reachable → audit-website + seo-audit fail; partial report from
-  ui-audit only with note
+  repaint only with note
 - Playwright cannot run (CI/headless env without browser): skip Phase 2,
   mark as PARTIAL, recommend manual axe DevTools scan
 - audit-website CLI not installed: stop with install instruction; this skill

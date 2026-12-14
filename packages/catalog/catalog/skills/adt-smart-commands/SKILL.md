@@ -39,14 +39,14 @@ When to invoke Claude Code slash commands — and when not to.
 
 | Switch to | When |
 |-----------|------|
-| `/model claude-opus-4-7` | Sustained security/architecture work (>5 turns), incident response, risky migrations |
-| `/model claude-sonnet-4-6` | Normal coding work (default) |
-| `/model claude-haiku-4-5` | Repetitive formatting, bulk triage, quick lookups across many files |
+| `/model claude-opus-5-5` | Sustained security/architecture work (>5 turns), incident response, risky migrations |
+| `/model claude-sonnet-5-5` | Normal coding work (default) |
+| `/model claude-fable-5-2` | Apex reasoning only (Opus is the fallback) |
 
 **Rules:**
 - Switch back to Sonnet after finishing a critical section — Opus is expensive
 - For Agent tool calls, always set `model:` explicitly; the session model is independent
-- `CLAUDE_CODE_SUBAGENT_MODEL=claude-haiku-4-5-20251001` is the default for subagents
+- `CLAUDE_CODE_SUBAGENT_MODEL=claude-sonnet-5-5` is the default for subagents
 
 ---
 

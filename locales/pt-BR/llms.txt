@@ -1,4 +1,4 @@
-# AI Dev Toolkit
+# Forge Kit
 
 > Reusable patterns, drop-in rules, portable skills, and cross-tool setup automation for AI-assisted development. Works with Claude Code, Cursor, Codex, OpenCode, Windsurf, and Antigravity.
 

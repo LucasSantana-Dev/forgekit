@@ -2,7 +2,7 @@
   "id": "adt-next-priority",
   "name": "Next Priority",
   "description": "Decide the highest-value safe thing to do right now in the active repo or workspace.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "skill-md",
     "forgekit",

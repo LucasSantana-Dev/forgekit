@@ -204,8 +204,32 @@ describe("validateKit", () => {
       fs.readFileSync(path.join(rootDir, "packages/core/kit/core/agents.json"), "utf8"),
     );
     for (const [, agent] of Object.entries(agents.agents)) {
-      expect(["haiku", "sonnet", "opus"]).toContain(agent.tier);
+      expect(["sonnet", "opus", "fable"]).toContain(agent.tier);
     }
+  });
+
+  test("deprecated haiku tier is a warning, not an error, and nothing in-repo uses it", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "test-kit-"));
+    fs.cpSync(
+      path.join(rootDir, "packages/core/kit"),
+      path.join(tmpRoot, "packages/core/kit"),
+      { recursive: true },
+    );
+    const agentsPath = path.join(tmpRoot, "packages/core/kit/core/agents.json");
+    const agents = JSON.parse(fs.readFileSync(agentsPath, "utf8"));
+    const [firstName] = Object.keys(agents.agents);
+    agents.agents[firstName].tier = "haiku";
+    fs.writeFileSync(agentsPath, JSON.stringify(agents));
+
+    const warnings = [];
+    const errors = validateKit(tmpRoot, warnings);
+    expect(errors.filter((e) => e.includes("tier"))).toEqual([]);
+    expect(warnings.some((w) => w.includes(firstName) && w.includes("haiku"))).toBe(true);
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+
+    const live = [];
+    expect(validateKit(rootDir, live)).toEqual([]);
+    expect(live).toEqual([]);
   });
 
   test("every agent tool resolves through the canonical tool registry", () => {
@@ -228,22 +252,12 @@ describe("validateKit", () => {
       fs.readFileSync(path.join(rootDir, "packages/core/kit/core/agents.json"), "utf8"),
     );
     const registry = agents.toolRegistry;
-    const writeTools = Object.entries(registry)
-      .filter(([, m]) => m.access === "write")
-      .map(([t]) => t);
     const delegateTools = Object.entries(registry)
       .filter(([, m]) => m.access === "delegate")
       .map(([t]) => t);
 
     for (const [name, agent] of Object.entries(agents.agents)) {
-      if (agent.tier === "haiku") {
-        const writesHeld = agent.tools.filter((t) => writeTools.includes(t));
-        expect({ agent: name, writesHeld }).toEqual({
-          agent: name,
-          writesHeld: [],
-        });
-      }
-      if (agent.tier !== "opus") {
+      if (!["opus", "fable"].includes(agent.tier)) {
         const delegatesHeld = agent.tools.filter((t) =>
           delegateTools.includes(t),
         );

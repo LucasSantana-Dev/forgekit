@@ -145,7 +145,7 @@ entirely = section doesn't render.
 
 ### `agent`
 
-- **`model`** — model ID (e.g. `claude-opus-4-7`, `claude-sonnet-4-6`).
+- **`model`** — model ID (e.g. `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-fable-5-2`).
 - **`level`** — 1–5, autonomy/permission tier if the upstream source uses one.
 - **`disallowed_tools`** — array of tool names the sub-agent must not call
   (defence-in-depth; the host is expected to enforce).
@@ -217,7 +217,7 @@ Common failure modes:
 
 ## See also
 
-- **[Authoring a skill](./authoring-a-skill.md)** — end-to-end for adding a new skill.
-- **[Authoring a hook](./authoring-a-hook.md)** — event semantics + matcher examples.
+- **[Authoring a skill](../../packages/catalog/docs/ADD_A_SKILL.md)** — end-to-end for adding a new skill.
+- **[Authoring a hook](./hooks.md)** — event semantics + matcher examples.
 - **[MCP servers](./mcp-servers.md)** — transport choice, gateway model, secrets.
 - **[Primitives](./primitives.md)** — Rules / Skills / Agents / Hooks decision tree.

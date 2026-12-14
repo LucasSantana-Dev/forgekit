@@ -23,7 +23,7 @@ echo ""
 echo "=== Installing apt packages ==="
 
 for pkg in "${APT_PACKAGES[@]}"; do
-  if dpkg -l | grep -q "^ii  $pkg "; then
+  if grep -q "^ii  $pkg " <<<"$(dpkg -l)"; then
     echo "✓ $pkg already installed"
     SKIPPED+=("$pkg")
   else
@@ -42,7 +42,7 @@ fi
 
 # fd-find (Ubuntu package name) -> fd symlink
 if ! command -v fd &>/dev/null; then
-  if dpkg -l | grep -q "^ii  fd-find "; then
+  if grep -q "^ii  fd-find " <<<"$(dpkg -l)"; then
     echo "✓ fd-find already installed"
     SKIPPED+=("fd-find")
   else

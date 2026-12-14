@@ -26,6 +26,8 @@ items:
   id: adt-research-and-decide
 - kind: server
   id: brave-search
+- kind: skill
+  id: adt-humanizer
 translations:
   pt-BR:
     name: Pesquisa & Escrita

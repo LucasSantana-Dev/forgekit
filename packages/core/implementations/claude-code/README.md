@@ -9,7 +9,7 @@ Claude Code is Anthropic's official CLI and VSCode extension for Claude. It exce
 - Deep codebase exploration with built-in search tools
 - Persistent memory across sessions
 - Extensibility via MCP servers, skills, and hooks
-- Multi-model routing (Sonnet, Opus, Haiku)
+- Multi-model routing (Fable, Opus, Sonnet)
 - Tool-calling workflow with confirmation gates
 
 This implementation shows how to apply the toolkit patterns to Claude Code's architecture.
@@ -658,13 +658,15 @@ key in `settings.json`.
 
 ## Multi-Model Routing
 
-Claude Code supports three model tiers:
+Claude Code routes across three live model tiers (Haiku was retired on 2026-09-17):
 
-| Model                     | ID         | Use For                              | Cost (in/out) | Context |
-| ------------------------- | ---------- | ------------------------------------ | ------------- | ------- |
-| claude-sonnet-4-6         | Sonnet 4.6 | Default work, most tasks             | $3/$15        | 200K    |
-| claude-opus-4-6           | Opus 4.6   | Complex architecture, deep analysis  | $15/$75       | 1M      |
-| claude-haiku-4-5-20251001 | Haiku 4.5  | Sub-agents, quick checks, formatting | $1/$5         | 200K    |
+| Model            | ID               | Use For                                     | Cost (in/out)  | Context |
+| ---------------- | ---------------- | ------------------------------------------- | -------------- | ------- |
+| claude-sonnet-5-5 | Sonnet 5.5      | Default work, sub-agents, quick checks      | $3/$15         | 200K    |
+| claude-opus-5-5  | Opus 5.5         | Complex architecture, deep analysis         | see price page | 1M      |
+| claude-fable-5-2 | Fable 5.2        | Apex reasoning (Opus is the fallback)       | see price page | 1M      |
+
+Haiku 4.5 ($1/$5) was retired on 2026-09-17. Route what used to go to Haiku to Sonnet.
 
 **Routing strategy:**
 
@@ -677,7 +679,9 @@ Claude Code supports three model tiers:
   - Complex debugging requiring deep trace analysis
   - Refactoring with cross-cutting concerns
   - Security-critical code review
-- **Use Haiku for:**
+- **Use Fable for:**
+  - Apex reasoning calls where Opus is not enough (fall back to Opus if unavailable)
+- **Keep Sonnet for:**
   - Formatting/linting fixes
   - Simple test generation
   - Documentation updates
@@ -687,19 +691,19 @@ Claude Code supports three model tiers:
 
 1. Start with Sonnet for general work
 2. Switch to Opus if Claude struggles after 2-3 turns
-3. Use Haiku for batch operations (via programmatic API, not CLI)
+3. Reserve Fable for the hardest reasoning calls, with Opus as the fallback
 
 ### Sub-Agent Model Routing
 
 Claude Code spawns sub-agents for background work (compaction, parallel tasks). By default they
-use the same model as your main session. Route them to Haiku automatically:
+use the same model as your main session. Route them to Sonnet automatically:
 
 In `~/.claude/settings.json` (or run `bash tools/setup-claude-code.sh` — it does this for you):
 
 ```json
 {
   "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-haiku-4-5-20251001"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-sonnet-5-5"
   }
 }
 ```
@@ -729,18 +733,18 @@ npm install -g @musistudio/claude-code-router
       "api_base_url": "https://api.anthropic.com/v1/messages",
       "api_key": "$ANTHROPIC_API_KEY",
       "models": [
-        "claude-sonnet-4-6",
-        "claude-opus-4-6",
-        "claude-haiku-4-5-20251001"
+        "claude-sonnet-5-5",
+        "claude-opus-5-5",
+        "claude-fable-5-2"
       ],
       "transformer": { "use": ["Anthropic"] }
     }
   ],
   "Router": {
-    "default": "anthropic,claude-sonnet-4-6",
-    "background": "anthropic,claude-haiku-4-5-20251001",
-    "think": "anthropic,claude-opus-4-6",
-    "longContext": "anthropic,claude-opus-4-6",
+    "default": "anthropic,claude-sonnet-5-5",
+    "background": "anthropic,claude-sonnet-5-5",
+    "think": "anthropic,claude-opus-5-5",
+    "longContext": "anthropic,claude-opus-5-5",
     "longContextThreshold": 120000
   }
 }

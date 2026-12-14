@@ -1,31 +1,40 @@
 ---
 name: session-bootstrap
-description: Composite skill — start-of-day routine. Chains wake-up (compact brief) → next-priority (decide) → pr-snapshot (PR queue) → context-pack (load relevant context if work-intent). Replaces "what was I doing", "what's next", "load context" with one invocation. Auto-fires on the first non-trivial prompt of a fresh session. Also runs post-resume and after a handoff load.
+description: 'Start-of-day routine: resume --brief, next-priority, PR queue, context-pack. Use for "what was I doing", "what''s next", "load context".'
+user-invocable: true
+auto-invoke: first-prompt-of-session + post-resume + post-handoff-load
+metadata:
+  owner: global-agents
+  tier: contextual
+  canonical_source: ~/.claude/skills/session-bootstrap
 triggers:
-  - session-bootstrap
-  - first-prompt-of-session
-  - post-resume
-  - post-handoff-load
-  - composite skill
+  - session start
+  - what's next
+  - load context
+  - start of day
 ---
 
 # Session Bootstrap
 
 The single command for "I just sat down, get me oriented and ready to work."
-Replaces the manual `/wake-up` → `/next-priority` → `/pr-snapshot` sequence.
+Replaces the manual `/resume --brief` → `/next-priority` → `/pr-merge-readiness --batch --quick` sequence.
+
+## Pair with standards
+
+- `standards/workflow.md` (Startup sequence): session-resume protocol that session-bootstrap orchestrates
 
 ## Auto-invocation triggers
 
 - First non-trivial prompt of a fresh session (no prior conversation context)
 - User says "where are we", "what's next", "catch me up", "good morning"
-- After `/resume` or session restart
+- After a user `/resume`, not one session-bootstrap issued itself, or a session restart
 - After loading a `/handoff` from another machine/session
 
 ## Workflow
 
 ### Phase 1 — Brief (always)
-Invoke `wake-up` for the compact 600-900 token bootstrap:
-- Latest handoff
+Invoke `resume --brief` for the compact 600-900 token bootstrap:
+- Open handoff via `handoffs list` (not only legacy latest.md): picks and states why in one line when several are open
 - Top 3 RAG hits scoped to current repo
 - Git status one-liner
 - Most recent memory note
@@ -38,10 +47,9 @@ Invoke `next-priority` to rank the highest-value safe action:
 - Drafted plans that haven't started
 
 ### Phase 3 — PR queue (always — quick, batched)
-Invoke `pr-snapshot` for one-line status across all open PRs:
-- Color-coded ready / waiting / blocked
-- Ages per PR
-- Third-party reviewer status
+Invoke `pr-merge-readiness --batch --quick` for a table across all my open PRs:
+- Provisional MERGE / WAIT / FIX verdict per PR (base signals only)
+- State, CI and age (days since update) per PR
 
 ### Phase 4 — Context pack (conditional)
 If `next-priority` returned a work item AND prompt mentions implement/refactor/fix:
@@ -63,22 +71,24 @@ Single one-page brief:
 ```
 SESSION BOOTSTRAP — <date>
 
-Where you left off (wake-up):
-  Last handoff: <path, age>
-  Recent commits: <3 bullets>
-  Recent decisions: <1-2 from memory>
+Where you left off (resume --brief):
+  Last handoff: <path, age> ✅ DONE
+  Recent commits: <3 bullets> ✅ DONE
+  Recent decisions: <1-2 from memory> ✅ DONE
 
 Top priority (next-priority):
-  <ranked action with reason>
+  <ranked action with reason> ✅ DONE
 
-PR queue (pr-snapshot):
-  ✓ #234 MERGE-ready    PR title
-  ⏳ #235 awaiting review
-  ⚠️ #236 CI failing
+PR queue (pr-merge-readiness --batch --quick):
+  ✓ #234 MERGE-ready    PR title ✅ DONE
+  ⏳ #235 awaiting review ✅ DONE
+  ⚠️ #236 CI failing ✅ DONE
 
 Recommended first action:
-  <specific concrete action>
+  <specific concrete action> ✅ DONE
   Suggested skill: </skill-name>
+  Snapshot:              (none — bootstrap is orientation only)
+  Open watch:            (none)
 ```
 
 ## Outputs / Evidence
@@ -93,3 +103,6 @@ Recommended first action:
 - All sub-skills error → fall back to bare git status + git log -5
 - Never invoke any work-doing skill from inside session-bootstrap — it's
   recommendation-only; user (or auto-chain follow-up) drives execution
+
+Snapshot:
+Open watch:            (none)

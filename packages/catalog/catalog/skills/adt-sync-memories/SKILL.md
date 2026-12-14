@@ -1,12 +1,16 @@
 ---
 name: sync-memories
-description: Sync durable project or session knowledge into the available memory systems
-  so future sessions have accurate context. Use when meaningful work is complete and
-  the user wants the result remembered.
+description: 'Sync durable project or session knowledge into the available memory systems so future sessions have accurate context. Use when meaningful work is complete and the user wants the result remembered. Also use for: remember.'
 metadata:
   owner: global-agents
   tier: stateful
   canonical_source: ~/.agents/skills/sync-memories
+invocation_type: internal
+triggers:
+  - sync memories
+  - save knowledge
+  - remember
+  - persist knowledge
 ---
 
 # Sync Memories — Session Knowledge Capture
@@ -40,7 +44,6 @@ npm test 2>&1 | grep -E "Tests:|Test Suites:" | tail -2
 |---|---|---|
 | Claude Code project memory | `~/.claude/projects/<slug>/memory/*.md` | direct file edit + MEMORY.md pointer line |
 | Serena MCP (`.serena/`) | per-project memories | `serena.write_memory(name, content)` |
-| claude-mem MCP | FTS5 DB | `save_memory({project, title, text})` |
 | `.agents/memory/<project>.md` | tracked in repo | append a `## Session YYYY-MM-DD` block |
 
 Use all that apply. They don't conflict; recall queries each separately.
@@ -48,6 +51,14 @@ Use all that apply. They don't conflict; recall queries each separately.
 ### 3. Update — one fact per file
 
 Each memory file holds one fact. Frontmatter required (see global CLAUDE.md). For project memories: `type: project`, link related notes with `[[name]]`, and add a one-line pointer to `MEMORY.md` so the index loads it next session.
+
+**Provenance and trust (memory security gate, 2026-07-28):** every note carries two frontmatter fields:
+- `provenance:` — where the knowledge came from: `user`, `agent` (first-party work on own repos), `hook-auto` (sessionend/precompact writers), or `external-derived` (content substantially from untrusted sources: web fetches, third-party repos/docs, PRs/issues by others, fetched articles).
+- `trust:` — `trusted` (default; indexed and auto-injected) or `quarantine`.
+
+Rule: if the note is `external-derived`, write it to `memory/quarantine/` with `trust: quarantine` — it stays out of the RAG index (no auto-injection into future sessions) until a human reviews and promotes it with `rag-index/memory-trust.sh <file> trusted`. Never paste credentials into notes; the PreToolUse memory-write-guard redacts common secret shapes automatically, but redaction is a backstop, not permission.
+
+**Bitemporal validity:** notes carry `valid_from:` (auto-stamped on write). When a newer note supersedes an older fact, do NOT delete the old note — the sleep-time consolidation pass sets `valid_to:` on it (supersede-not-overwrite), which removes it from the index while preserving history. To supersede manually: add `valid_to: <date>` and `superseded_by: "[[new-note-name]]"` to the old note's frontmatter.
 
 For Serena memories, standard categories:
 - `project_overview` — version, test count, recent PRs, open work
@@ -80,6 +91,10 @@ Check: version matches `package.json`, test count matches latest run, recent PRs
 - List of memories updated (paths)
 - Before/after snapshot of any field that changed (version, count, status)
 - Confirmation that index files (MEMORY.md, etc.) got the corresponding pointer
+
+## Pair with standards
+
+- `standards/sync-memories-forgekit.md` — forgekit monorepo memory-sync workflow and triggers
 
 ## Stop conditions
 

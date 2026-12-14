@@ -1,0 +1,24 @@
+{
+  "id": "adt-humanizer",
+  "name": "Humanizer",
+  "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says. Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line closers, staged openers, forced triads, dashes everywhere, inflated claims, sales language, stock AI words, bold labels, or filler. Based on Wikipedia's \"Signs of AI writing.\"",
+  "version": "0.1.0",
+  "tags": ["skill-md", "forgekit", "writing", "editing"],
+  "provider": "claude",
+  "editors": ["claude-code"],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/humanizer.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-humanizer",
+  "translations": {
+    "pt-BR": {
+      "name": "Humanizer",
+      "description": "Reescreva texto com cara de IA para que soe como o autor, sem mudar o que ele diz. Use ao editar ou revisar prosa com marcas de IA: contrastes não-X-mas-Y, fechamentos de uma linha, tríades forçadas, travessões em excesso."
+    }
+  }
+}

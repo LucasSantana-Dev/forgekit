@@ -87,7 +87,7 @@ for tool in "${AI_NPM_TOOLS[@]}"; do
 done
 
 # Atuin service (check if already running)
-if brew services list | grep -q "atuin.*started"; then
+if grep -q "atuin.*started" <<<"$(brew services list)"; then
 	echo "✓ Atuin service already running"
 else
 	echo "Starting Atuin service..."

@@ -2,7 +2,7 @@
   "id": "adt-resume",
   "name": "Resume",
   "description": "Recover session state from git, plans, and open PRs, then continue from the last completed phase without repeating work",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "skill-md",
     "forgekit",

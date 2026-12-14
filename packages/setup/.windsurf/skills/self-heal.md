@@ -80,7 +80,7 @@ When context is exhausted mid-task:
 | ------- | -------------------------------------------------- |
 | 1       | Retry same tier                                    |
 | 2       | Switch model within tier                           |
-| 3       | Escalate to next tier (haiku → sonnet → opus)      |
+| 3       | Escalate to next tier (sonnet → opus → fable)      |
 | 4       | Pause — surface blocker to human with full context |
 
 ## What NOT to Auto-Heal

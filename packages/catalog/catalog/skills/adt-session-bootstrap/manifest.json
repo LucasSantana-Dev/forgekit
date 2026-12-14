@@ -2,7 +2,7 @@
   "id": "adt-session-bootstrap",
   "name": "Session Bootstrap",
   "description": "Composite skill — start-of-day routine. Chains wake-up (compact brief) → next-priority (decide) → pr-snapshot (PR queue) → context-pack (load relevant context if work-intent). Replaces \"what was I doing\", \"what's next\", \"load context\" with one invocation. Auto-fires on the first non-trivial prompt of a fresh session.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "skill-md",
     "forgekit",

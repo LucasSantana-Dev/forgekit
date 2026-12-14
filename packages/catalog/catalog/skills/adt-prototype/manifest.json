@@ -1,0 +1,24 @@
+{
+  "id": "adt-prototype",
+  "name": "Prototype",
+  "description": "Build a throwaway prototype before committing to a design: terminal app or UI variations. Use for \"prototype this\", \"let me play with it\", \"try a few designs\".",
+  "version": "0.1.0",
+  "tags": ["skill-md", "forgekit", "planning", "prototyping", "frontend"],
+  "provider": "claude",
+  "editors": ["claude-code"],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/prototype.md"
+  },
+  "license": "MIT",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-prototype",
+  "translations": {
+    "pt-BR": {
+      "name": "Protótipo",
+      "description": "Construa um protótipo descartável antes de se comprometer com um design: app de terminal ou variações de UI. Use para \"prototipar isso\", \"quero brincar com isso\", \"testar alguns designs\"."
+    }
+  }
+}

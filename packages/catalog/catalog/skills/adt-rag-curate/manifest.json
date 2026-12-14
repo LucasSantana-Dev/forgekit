@@ -2,7 +2,7 @@
   "id": "adt-rag-curate",
   "name": "RAG Curate",
   "description": "Manually improve corpus quality by adding missing docs and filling retrieval gaps",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "tags": [
     "skill-md",
     "forgekit",

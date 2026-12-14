@@ -44,14 +44,14 @@ Flags (`--tools`, `--dry-run`, `--status`, `--uninstall`), perfis e o wizard int
 
 | Componente | Qtde | Navegar |
 | --- | --- | --- |
-| Skills | 111 | [catálogo](https://forgekit.lucassantana.tech/skills/) · [`packages/catalog/catalog/skills/`](packages/catalog/catalog/skills/) |
-| Hooks | 27 | [catálogo](https://forgekit.lucassantana.tech/hooks/) |
+| Skills | 125 | [catálogo](https://forgekit.lucassantana.tech/skills/) · [`packages/catalog/catalog/skills/`](packages/catalog/catalog/skills/) |
+| Hooks | 28 | [catálogo](https://forgekit.lucassantana.tech/hooks/) |
 | Agentes | 22 | [catálogo](https://forgekit.lucassantana.tech/agents/) |
 | Servidores MCP | 22 | [catálogo](https://forgekit.lucassantana.tech/servers/) |
 | Coleções | 21 | [catálogo](https://forgekit.lucassantana.tech/collections/) |
-| Padrões de playbook | 21 | [`packages/core/patterns/`](packages/core/patterns/) |
+| Padrões de playbook | 33 | [`packages/core/patterns/`](packages/core/patterns/) |
 | Ferramentas | 14 | [catálogo](https://forgekit.lucassantana.tech/tools/) |
-| Arquivos de regras drop-in | 5 | [`packages/core/rules/`](packages/core/rules/) |
+| Arquivos de regras drop-in | 9 | [`packages/core/rules/`](packages/core/rules/) |
 
 Tudo com tradução pt-BR ([`locales/pt-BR/`](locales/pt-BR/)).
 
@@ -69,7 +69,7 @@ forgekit/
 └── locales/pt-BR         # Espelho em português
 ```
 
-Agentes executam em fases com gates (`PLAN → IMPLEMENT → VERIFY → REVIEW → SECURE → COMMIT`), corrigindo lint/tipos/testes sozinhos e sempre pausando para ações destrutivas (deploys, migrations, force push). Agentes especialistas roteiam por domínio e referenciam *tiers* de modelo (`haiku`/`sonnet`/`opus`), permitindo trocar de provider sem tocar nas definições. Detalhes: [primitives](docs/guides/primitives.md) · [agents vs skills](docs/guides/agents-vs-skills.md) · [tool matrix](docs/guides/tool-matrix.md).
+Agentes executam em fases com gates (`PLAN → IMPLEMENT → VERIFY → REVIEW → SECURE → COMMIT`), corrigindo lint/tipos/testes sozinhos e sempre pausando para ações destrutivas (deploys, migrations, force push). Agentes especialistas roteiam por domínio e referenciam *tiers* de modelo (`sonnet`/`opus`/`fable`), permitindo trocar de provider sem tocar nas definições. Detalhes: [primitives](docs/guides/primitives.md) · [agents vs skills](docs/guides/agents-vs-skills.md) · [tool matrix](docs/guides/tool-matrix.md).
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: skills-index
-description: Index and overview of available skills in the toolkit
+description: Index and overview of the reusable, domain-specific skills available in the toolkit
 triggers:
   - which skills
   - skill list

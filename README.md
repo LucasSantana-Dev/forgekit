@@ -44,14 +44,14 @@ Flags (`--tools`, `--dry-run`, `--status`, `--uninstall`), profiles, and the int
 
 | Component | Count | Browse |
 | --- | --- | --- |
-| Skills | 111 | [catalog](https://forgekit.lucassantana.tech/skills/) · [`packages/catalog/catalog/skills/`](packages/catalog/catalog/skills/) |
-| Hooks | 27 | [catalog](https://forgekit.lucassantana.tech/hooks/) |
+| Skills | 125 | [catalog](https://forgekit.lucassantana.tech/skills/) · [`packages/catalog/catalog/skills/`](packages/catalog/catalog/skills/) |
+| Hooks | 28 | [catalog](https://forgekit.lucassantana.tech/hooks/) |
 | Agents | 22 | [catalog](https://forgekit.lucassantana.tech/agents/) |
 | MCP servers | 22 | [catalog](https://forgekit.lucassantana.tech/servers/) |
 | Collections | 21 | [catalog](https://forgekit.lucassantana.tech/collections/) |
-| Playbook patterns | 21 | [`packages/core/patterns/`](packages/core/patterns/) |
+| Playbook patterns | 33 | [`packages/core/patterns/`](packages/core/patterns/) |
 | Tools | 14 | [catalog](https://forgekit.lucassantana.tech/tools/) |
-| Drop-in rule files | 5 | [`packages/core/rules/`](packages/core/rules/) |
+| Drop-in rule files | 9 | [`packages/core/rules/`](packages/core/rules/) |
 
 Everything ships with pt-BR translations ([`locales/pt-BR/`](locales/pt-BR/)).
 
@@ -69,7 +69,7 @@ forgekit/
 └── locales/pt-BR         # Portuguese mirror
 ```
 
-Agents execute in gated phases (`PLAN → IMPLEMENT → VERIFY → REVIEW → SECURE → COMMIT`), auto-fixing lint/type/test failures, and always pausing for destructive actions (deploys, migrations, force pushes). Specialist agents route by domain and reference model *tiers* (`haiku`/`sonnet`/`opus`), so you can swap providers without touching definitions. Details: [primitives](docs/guides/primitives.md) · [agents vs skills](docs/guides/agents-vs-skills.md) · [tool matrix](docs/guides/tool-matrix.md).
+Agents execute in gated phases (`PLAN → IMPLEMENT → VERIFY → REVIEW → SECURE → COMMIT`), auto-fixing lint/type/test failures, and always pausing for destructive actions (deploys, migrations, force pushes). Specialist agents route by domain and reference model *tiers* (`sonnet`/`opus`/`fable`), so you can swap providers without touching definitions. Details: [primitives](docs/guides/primitives.md) · [agents vs skills](docs/guides/agents-vs-skills.md) · [tool matrix](docs/guides/tool-matrix.md).
 
 ---
 

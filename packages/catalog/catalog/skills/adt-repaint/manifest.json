@@ -1,0 +1,31 @@
+{
+  "id": "adt-repaint",
+  "name": "Repaint",
+  "description": "Build production-grade frontend UI that does not look AI-made or borrowed: identity from the client's world, references, tokens, interaction, a11y/SEO, slop audit. Use when building any page, component or dashboard; when the owner says the result looks generic; or when a product needs a visual language of its own.",
+  "version": "0.1.0",
+  "tags": [
+    "skill-md",
+    "forgekit",
+    "frontend",
+    "design",
+    "accessibility",
+    "seo"
+  ],
+  "provider": "claude",
+  "editors": ["claude-code"],
+  "source": {
+    "type": "git",
+    "repo": "https://github.com/LucasSantana-Dev/forgekit",
+    "ref": "main",
+    "path": "packages/core/kit/core/skills/repaint.md"
+  },
+  "license": "Apache-2.0",
+  "author": "Lucas Santana",
+  "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/catalog/catalog/skills/adt-repaint",
+  "translations": {
+    "pt-BR": {
+      "name": "Repaint",
+      "description": "Construa UI frontend de nível de produção que não parece feita por IA nem copiada: identidade a partir do mundo do cliente, referências, tokens, interação, a11y/SEO e auditoria de slop."
+    }
+  }
+}
