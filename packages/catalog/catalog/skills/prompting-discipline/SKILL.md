@@ -76,7 +76,7 @@ Long autonomous runs without check-ins produce off-target output at industrial s
 
 ## Related
 
-- [`code-review.md`](./code-review.md), what to catch when reading an AI-generated diff
-- [`task-orchestration.md`](./task-orchestration.md), splitting bigger jobs into ranges where four-block prompts still fit
-- [`packages/core/kit/core/skills/plan.md`](../packages/core/kit/core/skills/plan.md), planning skill that enforces explicit phases + verification steps
-- [`packages/core/best-practices/ai-skill-stewardship.md`](../packages/core/best-practices/ai-skill-stewardship.md), keeping the human half of the pair sharp
+- `code-review.md`, what to catch when reading an AI-generated diff
+- `task-orchestration.md`, splitting bigger jobs into ranges where four-block prompts still fit
+- `packages/core/kit/core/skills/plan.md`, planning skill that enforces explicit phases + verification steps
+- `packages/core/best-practices/ai-skill-stewardship.md`, keeping the human half of the pair sharp

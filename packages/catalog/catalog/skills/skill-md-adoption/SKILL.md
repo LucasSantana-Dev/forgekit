@@ -300,8 +300,8 @@ If you rename a skill or realize it's a mistake, mark it deprecated and point to
 ## Links
 
 - [OWASP LLM Top 10: Prompt Injection](https://owasp.org/www-project-top-10-for-large-language-model-applications/), Understanding injection risks in skill triggers and bodies.
-- [packages/core/patterns/prompt-injection-defense.md](prompt-injection-defense.md), Layered strategies for securing skill execution.
-- [packages/core/best-practices/ai-skill-stewardship.md](../packages/core/best-practices/ai-skill-stewardship.md), Governance, versioning, and team workflows for shared skill repos.
+- packages/core/patterns/prompt-injection-defense.md, Layered strategies for securing skill execution.
+- packages/core/best-practices/ai-skill-stewardship.md, Governance, versioning, and team workflows for shared skill repos.
 
 ---
 

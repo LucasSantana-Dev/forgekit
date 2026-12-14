@@ -202,7 +202,7 @@ def call_tool(tool_name: str, args: dict, user_role: str, turn_count: int) -> di
 
 **Goal**: Isolate untrusted inputs so they can't access secrets or critical systems.
 
-**Technique**: Run tool calls and context retrieval in a sandbox with reduced permissions. Link to [`packages/core/patterns/agent-sandboxing.md`](./agent-sandboxing.md).
+**Technique**: Run tool calls and context retrieval in a sandbox with reduced permissions. Link to `packages/core/patterns/agent-sandboxing.md`.
 
 - **Separate context window**: If a retrieved document is hostile, it shouldn't have access to your conversation history or previous queries.
 - **Read-only filesystem**: Tools inside the sandbox can only read, not write to critical paths.
@@ -358,8 +358,8 @@ def retrieve_and_frame(query: str) -> str:
 
 ## Related
 
-- [`packages/core/patterns/agent-sandboxing.md`](./agent-sandboxing.md), Technical sandboxing implementation
-- [`packages/core/patterns/permission-boundaries.md`](./permission-boundaries.md), Permission model for agents
+- `packages/core/patterns/agent-sandboxing.md`, Technical sandboxing implementation
+- `packages/core/patterns/permission-boundaries.md`, Permission model for agents
 - [NIST AI RMF: Threats and Defenses](https://csrc.nist.gov/pubs/ai/100/2/e2025/final), Government threat modeling
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/), Industry attack catalog
 - [CaMeL Benchmark](https://arxiv.org/abs/2312.03193), Academic evaluation of injection defenses

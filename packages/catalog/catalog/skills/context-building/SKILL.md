@@ -92,7 +92,7 @@ Context files are the **static** layer. For **dynamic** context (what was done, 
 2. **Session persistence**, tools that save/restore session state
 3. **Git history**, commit messages as context (write good ones)
 
-See: [Memory Systems](memory-systems.md)
+See: Memory Systems
 
 ## Anti-Patterns
 

@@ -169,7 +169,7 @@ cd ~/.claude/worktrees/session-b
 # Work here, can't interfere with Session A
 ```
 
-See [git-worktrees.md](git-worktrees.md) for full pattern.
+See git-worktrees.md for full pattern.
 
 **Worktree isolation prevents:**
 - Branch switching mid-task
