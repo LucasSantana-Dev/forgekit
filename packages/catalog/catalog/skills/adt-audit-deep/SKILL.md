@@ -37,7 +37,7 @@ PARTIAL semantics per phase): 0 Pre-flight, 1 Discover, 2 Rank, 2.5 Critic, 3 Re
 4 Remediation, 5 Snapshot.
 
 ### Phase 0: Pre-flight
-Confirm a git repo (else abort: `Pre-flight: (failed: not a git repo)`), check External HD / RAG
+Confirm a git repo (else abort: `Pre-flight: (failed: not a git repo)`), check external drive / RAG
 availability, and apply the skip-if-fresh gate (`audit_freshness_days`, see
 `references/config-schema.md`). Abort and skip rules: `references/stop-conditions.md`.
 

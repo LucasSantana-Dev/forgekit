@@ -21,7 +21,7 @@ See standards/skill-authoring.md §rag-first (`../standards/skill-authoring.md`)
 §mount-guard (`../standards/skill-authoring.md`).
 
 ```bash
-mount | grep -q "${DEV_ROOT}" || { echo "BLOCKED: External HD unmounted — RAG unreachable"; exit 1; }
+mount | grep -q "${DEV_ROOT}" || { echo "BLOCKED: External drive unmounted — RAG unreachable"; exit 1; }
 python3 ~/.claude/rag-index/query.py "loop design <task-domain> precedent" --top 5
 ```
 

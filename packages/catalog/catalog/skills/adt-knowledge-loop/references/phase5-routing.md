@@ -2,7 +2,7 @@
 
 **When to run Phase 5:**
 - Memory or graph changed this session (not pure recall).
-- The brain clone is reachable (mount guard §1 in mount-guard.sh): External HD mounted locally, or the knowledge-brain repo attached in a cloud session.
+- The brain clone is reachable (mount guard §1 in mount-guard.sh): the external drive mounted locally, or the knowledge-brain repo attached in a cloud session.
 
 **When to skip Phase 5:**
 - Recall-only session with no writes.
