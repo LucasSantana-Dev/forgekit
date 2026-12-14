@@ -22,9 +22,9 @@ Default mode when the same diagnostic question applies to ≥3 independent targe
 
 ## When NOT to use
 
-- Targets share state (e.g. monorepo packages with cross-deps) — sequential investigation finds cascades
-- N < 3 — overhead of agent spawning exceeds the wall-clock saving
-- The investigation needs human-in-the-loop decision between steps — sequential
+- Targets share state (e.g. monorepo packages with cross-deps), sequential investigation finds cascades
+- N < 3, overhead of agent spawning exceeds the wall-clock saving
+- The investigation needs human-in-the-loop decision between steps, sequential
 
 ## Recipe
 
@@ -56,4 +56,4 @@ Single table or bulleted list per target. Then one summary line: "N/M green, K n
 
 ## Anti-pattern
 
-Sequential `gh pr view PR1 && gh pr view PR2 && gh pr view PR3 ...` — this is the workflow this skill replaces.
+Sequential `gh pr view PR1 && gh pr view PR2 && gh pr view PR3 ...`, this is the workflow this skill replaces.

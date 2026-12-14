@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Drift RAG",
-      "description": "Detecta e corrige chunks obsoletos — arquivos deletados ou modificados desde a última indexação"
+      "description": "Detecta e corrige chunks obsoletos, arquivos deletados ou modificados desde a última indexação"
     }
   }
 }

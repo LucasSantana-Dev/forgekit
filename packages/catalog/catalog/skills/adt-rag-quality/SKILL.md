@@ -35,14 +35,14 @@ venv/bin/python report.py
 
 ## Score interpretation
 
-Cosine similarity (0.0–1.0) measures how close a result is to the query. Use this scale:
+Cosine similarity (0.0-1.0) measures how close a result is to the query. Use this scale:
 
 | Cosine | Meaning | Action |
 |--------|---------|--------|
-| <0.25 | No meaningful match — corpus has a gap | Add docs, then curate |
-| 0.25–0.40 | Weak hit — system retrieved *something*, but poorly | Curate corpus or rephrase query |
-| 0.40–0.55 | Borderline hit — may or may not be useful | Monitor; curate if repeated |
-| >0.55 | Good hit — relevant and confident | Working as intended |
+| <0.25 | No meaningful match, corpus has a gap | Add docs, then curate |
+| 0.25-0.40 | Weak hit, system retrieved *something*, but poorly | Curate corpus or rephrase query |
+| 0.40-0.55 | Borderline hit, may or may not be useful | Monitor; curate if repeated |
+| >0.55 | Good hit, relevant and confident | Working as intended |
 
 **Zero-hit threshold:** If cosine is below 0.25 for all results, the corpus does not contain knowledge for that query.
 
@@ -69,7 +69,7 @@ Results:
 
 **Score meanings:**
 - `rrf` = reciprocal rank fusion (combined BM25 + cosine; higher is better)
-- `cos` = cosine similarity (0–1; the primary quality metric)
+- `cos` = cosine similarity (0-1; the primary quality metric)
 - `bm25` = keyword match strength (context-dependent)
 
 ## Test with scope filters
@@ -117,12 +117,12 @@ Use this checklist weekly:
 
 | Metric | Target | Current | Status |
 |--------|--------|---------|--------|
-| Zero-hit queries (recurring) | <5 per week | — | — |
-| Avg cosine (all queries) | >0.50 | — | — |
-| Stale chunks | <20 | — | — |
+| Zero-hit queries (recurring) | <5 per week | - | - |
+| Avg cosine (all queries) | >0.50 | - | - |
+| Stale chunks | <20 | - | - |
 | Total chunks | ≥14,000 | 14,355 | ✓ |
-| Skills coverage | ≥500 chunks | — | — |
-| Handoffs coverage | ≥200 chunks | — | — |
+| Skills coverage | ≥500 chunks | - | - |
+| Handoffs coverage | ≥200 chunks | - | - |
 
 Fill in "Current" by running `report.py` and checking `weekly.md`.
 
@@ -149,11 +149,11 @@ After curating the corpus or reindexing, re-run the failing query:
 venv/bin/python query.py "previously zero-hit question" --top 5
 ```
 
-Expect cosine >0.40 after curation. If still <0.25, the added doc may not be specific enough — revise it or add more keywords.
+Expect cosine >0.40 after curation. If still <0.25, the added doc may not be specific enough, revise it or add more keywords.
 
 ## See also
 
-- `adt-rag-index-rebuild` — reindex after adding/updating corpus docs
-- `adt-rag-curate` — fix zero-hit gaps by adding missing documentation
-- `adt-rag-coverage` — audit corpus distribution (which source types are thin)
-- `adt-rag-inspect` — examine what's actually in the index
+- `adt-rag-index-rebuild`, reindex after adding/updating corpus docs
+- `adt-rag-curate`, fix zero-hit gaps by adding missing documentation
+- `adt-rag-coverage`, audit corpus distribution (which source types are thin)
+- `adt-rag-inspect`, examine what's actually in the index

@@ -1,7 +1,7 @@
 {
   "id": "adt-eval",
   "name": "Eval",
-  "description": "Evaluate LLM outputs systematically — benchmarks, automated metrics, human preference, and regression tracking",
+  "description": "Evaluate LLM outputs systematically, benchmarks, automated metrics, human preference, and regression tracking",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -27,7 +27,7 @@
   "translations": {
     "pt-BR": {
       "name": "Eval",
-      "description": "Avalie outputs de LLM sistematicamente — benchmarks, métricas automatizadas, preferências humanas, relatórios comparativos."
+      "description": "Avalie outputs de LLM sistematicamente, benchmarks, métricas automatizadas, preferências humanas, relatórios comparativos."
     }
   }
 }

@@ -1,4 +1,4 @@
-# Multi-Agent Orchestration — Reference
+# Multi-Agent Orchestration, Reference
 
 ## TypeScript Interfaces and Config Schemas
 
@@ -71,7 +71,7 @@ interface AgentCapability {
 
 **Disadvantages:**
 - Orchestrator becomes a bottleneck
-- Harder to scale beyond 5–10 workers
+- Harder to scale beyond 5-10 workers
 - Requires orchestrator to understand all worker capabilities
 
 **Example: Research Coordinator**

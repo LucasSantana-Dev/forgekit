@@ -25,10 +25,10 @@ padding. A suite with 70% coverage and 85% mutation score genuinely guards behav
 
 ## Do Not Use When
 
-- The suite is currently red — fix failures first; mutation testing requires a green baseline
-- The suite takes >10 min for a single run — mutation testing multiplies that by ~50;
+- The suite is currently red, fix failures first; mutation testing requires a green baseline
+- The suite takes >10 min for a single run, mutation testing multiplies that by ~50;
   run `/test-cleanup` first
-- You only need to find untested lines — use `/coverage-gap` instead (much faster)
+- You only need to find untested lines, use `/coverage-gap` instead (much faster)
 
 ## Inputs / Prereqs
 
@@ -65,7 +65,7 @@ npm test 2>&1 | tail -5     # or pytest, go test, cargo test
 ```
 
 Stop if any test fails. Mutation testing requires that all tests pass on the unmodified
-source — otherwise mutation kills are indistinguishable from real failures.
+source, otherwise mutation kills are indistinguishable from real failures.
 
 ### 3. Configure (Stryker example)
 
@@ -114,8 +114,8 @@ go-mutesting ./internal/auth/...
 cargo mutants --file src/auth.rs
 ```
 
-Mutation testing is slow (typically 30–60× the suite runtime). For a 30-second suite
-mutating one file with 100 mutants, expect ~5–15 minutes.
+Mutation testing is slow (typically 30-60× the suite runtime). For a 30-second suite
+mutating one file with 100 mutants, expect ~5-15 minutes.
 
 ### 5. Read the report
 
@@ -130,28 +130,28 @@ Timeout:               3
 ```
 
 **Score interpretation:**
-- **>80%** — suite is genuinely protective; ship it
-- **60–80%** — acceptable; investigate the top survivors
-- **<60%** — significant portions of the suite are not catching failures; act on it
+- **>80%**, suite is genuinely protective; ship it
+- **60-80%**, acceptable; investigate the top survivors
+- **<60%**, significant portions of the suite are not catching failures; act on it
 
 ### 6. Act on survivors
 
 Open the HTML report and group survivors:
 
-**Survivor type A — Equivalent mutants** (rare, ~5% of survivors)
+**Survivor type A, Equivalent mutants** (rare, ~5% of survivors)
 The mutated code is behaviorally identical to the original (e.g., `i <= n - 1` vs `i < n`).
 No test can kill these. Mark as ignored in config.
 
-**Survivor type B — Missing assertion**
+**Survivor type B, Missing assertion**
 A test executes the line but never asserts on the resulting behavior. Most common cause.
 Add a meaningful assertion to the existing test, or write a new one.
 
-**Survivor type C — Mocked-out behavior**
+**Survivor type C, Mocked-out behavior**
 The line ran inside a mock that returned a stubbed value, so the mutation didn't affect
 output. Replace the mock with a real call, or assert on the side effect that the real
 implementation would produce.
 
-**Survivor type D — Trivially weak test**
+**Survivor type D, Trivially weak test**
 The test exists but only checks `toBeDefined()` or similar. Hand off to `/test-cleanup`
 to delete it, then write a real replacement with `/generate-tests`.
 
@@ -205,10 +205,10 @@ PR time.
 
 ## Failure / Stop Conditions
 
-- Suite is red on the unmodified source — fix failures first
-- Suite runtime is so high that mutation would take >2 hours — stop and recommend
+- Suite is red on the unmodified source, fix failures first
+- Suite runtime is so high that mutation would take >2 hours, stop and recommend
   `/test-cleanup` first
-- Mutation framework cannot be installed (network, OS, etc.) — report blocker
+- Mutation framework cannot be installed (network, OS, etc.), report blocker
 - For per-file runs that complete with 100% score: report and move to next file or stop
   if all targeted files are clean
 
@@ -216,4 +216,4 @@ PR time.
 
 - Write memory with the per-module mutation score so future sessions can see trend
 - Read prior scores to surface regression in the report (e.g., "auth.ts dropped from
-  89% to 64% — investigate recent changes to its test file")
+  89% to 64%, investigate recent changes to its test file")

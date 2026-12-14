@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mac-optimize diagnose — one-shot resource triage
+# mac-optimize diagnose, one-shot resource triage
 set -u
 
 RED=$'\033[31m'; YEL=$'\033[33m'; GRN=$'\033[32m'; BLD=$'\033[1m'; RST=$'\033[0m'
@@ -26,7 +26,7 @@ used_mb=$(echo "$swap" | awk -F'used = ' '{print $2}' | awk '{print $1}' | tr -d
 total_mb=$(echo "$swap" | awk -F'total = ' '{print $2}' | awk '{print $1}' | tr -d 'M')
 if [[ -n "$total_mb" && "$total_mb" != "0.00" ]]; then
   pct=$(awk -v u="$used_mb" -v t="$total_mb" 'BEGIN{printf "%.0f", (u/t)*100}')
-  if (( pct >= 85 )); then crit "Swap ${pct}% (${used_mb}M / ${total_mb}M) — run: sudo purge"
+  if (( pct >= 85 )); then crit "Swap ${pct}% (${used_mb}M / ${total_mb}M), run: sudo purge"
   elif (( pct >= 70 )); then alert "Swap ${pct}% (${used_mb}M / ${total_mb}M)"
   else ok "Swap ${pct}% (${used_mb}M / ${total_mb}M)"
   fi
@@ -61,7 +61,7 @@ ps -axo pid,rss,comm | sort -k2 -rn | awk 'NR<=5 {printf "  %-8.1fMB %-6s %s\n",
 # NODE_OPTIONS
 printf "\n%sNode:%s %s  NODE_OPTIONS=%s\n" "$BLD" "$RST" "$(node -v 2>/dev/null || echo none)" "${NODE_OPTIONS:-<unset>}"
 if [[ -z "${NODE_OPTIONS:-}" ]]; then
-  alert "NODE_OPTIONS unset — consider --max-old-space-size=6144"
+  alert "NODE_OPTIONS unset, consider --max-old-space-size=6144"
 fi
 
 # Spotlight workers
@@ -70,13 +70,13 @@ if (( mdw > 6 )); then alert "$mdw mdworker/mds processes (heavy indexing)"; fi
 
 printf "\n"
 if (( warn == 0 )); then
-  printf "%s%sAll clear — safe for parallel agents / worktrees%s\n" "$GRN" "$BLD" "$RST"
+  printf "%s%sAll clear, safe for parallel agents / worktrees%s\n" "$GRN" "$BLD" "$RST"
   exit 0
 elif (( warn <= 2 )); then
-  printf "%s%sMinor pressure — consider fixes; OK for single-track work%s\n" "$YEL" "$BLD" "$RST"
+  printf "%s%sMinor pressure, consider fixes; OK for single-track work%s\n" "$YEL" "$BLD" "$RST"
   exit 0
 else
-  printf "%s%sHeavy pressure — run fixes before heavy CC work%s\n" "$RED" "$BLD" "$RST"
+  printf "%s%sHeavy pressure, run fixes before heavy CC work%s\n" "$RED" "$BLD" "$RST"
   printf "See: ~/.claude/skills/mac-optimize/SKILL.md\n"
   exit 1
 fi

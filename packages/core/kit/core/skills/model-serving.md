@@ -1,6 +1,6 @@
 ---
 name: model-serving
-description: Choose and configure inference servers (vLLM, TGI, Ollama) — quantization, batching, scaling, and serving patterns
+description: Choose and configure inference servers (vLLM, TGI, Ollama), quantization, batching, scaling, and serving patterns
 triggers:
   - model serving
   - vllm

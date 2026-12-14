@@ -17,10 +17,10 @@ You have 5 projects, each with a session. You open each one, paste "continue wit
 
 Separate **planning** from **execution**:
 
-1. **Plan once** — Analyze all projects, identify highest-value work, create a prioritized backlog
-2. **Dispatch automatically** — A background process picks the next task, creates a session, sends the prompt
-3. **Monitor completion** — When a session goes idle with all tasks done, mark complete and dispatch next
-4. **Chain work** — Sequential tasks promote automatically when predecessors complete
+1. **Plan once**, Analyze all projects, identify highest-value work, create a prioritized backlog
+2. **Dispatch automatically**, A background process picks the next task, creates a session, sends the prompt
+3. **Monitor completion**, When a session goes idle with all tasks done, mark complete and dispatch next
+4. **Chain work**, Sequential tasks promote automatically when predecessors complete
 
 ### Task Lifecycle
 
@@ -129,7 +129,7 @@ See: [`packages/core/implementations/opencode/plugin/orchestrator.ts`](../../../
 
 ## OMC-Inspired Orchestration Patterns
 
-Patterns derived from [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode) — a multi-agent orchestration framework built on Claude Code.
+Patterns derived from [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode), a multi-agent orchestration framework built on Claude Code.
 
 ### 3-Layer Composition
 
@@ -155,17 +155,17 @@ Route subagents to the cheapest model that can do the job:
 | Opus | Slow/expensive | Architecture decisions, cross-repo analysis, ambiguous requirements |
 
 **Routing heuristics:**
-- Lines changed < 20 → Sonnet (low effort); 20–200 → Sonnet; >200 or architectural → Opus
+- Lines changed < 20 → Sonnet (low effort); 20-200 → Sonnet; >200 or architectural → Opus
 - Single file → Sonnet (low effort); multi-file → Sonnet; cross-repo → Opus
 
-### Ralph — PRD-Driven Persistence
+### Ralph, PRD-Driven Persistence
 
 The `ralph` pattern prevents agents from hallucinating completion. Key properties:
 
-1. **Explicit acceptance criteria** — defined in `prd.json` before execution starts
-2. **Story-by-story iteration** — one story at a time, not all at once
-3. **Reviewer sign-off required** — a fresh subagent must return `APPROVED` before marking a story done
-4. **Persistent state** — `prd.json` story statuses survive context resets
+1. **Explicit acceptance criteria**, defined in `prd.json` before execution starts
+2. **Story-by-story iteration**, one story at a time, not all at once
+3. **Reviewer sign-off required**, a fresh subagent must return `APPROVED` before marking a story done
+4. **Persistent state**, `prd.json` story statuses survive context resets
 
 ```json
 {

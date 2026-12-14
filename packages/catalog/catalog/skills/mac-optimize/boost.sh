@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# mac-optimize boost — reversible actions to give Claude Code more CPU/RAM.
+# mac-optimize boost, reversible actions to give Claude Code more CPU/RAM.
 # Run: ~/.claude/skills/mac-optimize/boost.sh [--purge]
 # --purge: also run `sudo purge` (will prompt for password)
 set -u
@@ -82,7 +82,7 @@ printf "\n%s=== post-boost snapshot ===%s\n" "$BLD" "$RST"
 
 printf "\n%sManual actions still recommended:%s\n" "$YEL" "$RST"
 printf "  • Quit Bitwarden if not actively unlocking\n"
-printf "  • Suspend VirtualMachine (UTM/Parallels) if idle — frees ~3GB RAM\n"
+printf "  • Suspend VirtualMachine (UTM/Parallels) if idle, frees ~3GB RAM\n"
 printf "  • Quit Discord/Spotify/WhatsApp during heavy CC work\n"
 printf "  • Close unused Brave tabs (each ≈250MB)\n"
 printf "  • Restart shell to pick up NODE_OPTIONS: exec zsh\n"

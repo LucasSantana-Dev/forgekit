@@ -22,10 +22,10 @@ Execute implementation plans by dispatching a fresh subagent per task, with mand
 
 ## When NOT to Use
 
-- No plan exists yet — write the plan first
+- No plan exists yet, write the plan first
 - Tasks are tightly coupled or have complex interdependencies
-- Prefer parallel session execution — use `/executing-plans` instead
-- Fewer than 3 tasks — overhead may not justify fresh subagents
+- Prefer parallel session execution, use `/executing-plans` instead
+- Fewer than 3 tasks, overhead may not justify fresh subagents
 
 ## Core Workflow
 
@@ -44,14 +44,14 @@ Execute implementation plans by dispatching a fresh subagent per task, with mand
 
 ## Rules
 
-1. **Fresh subagent per task** — Never reuse subagent between tasks
-2. **Two-stage review mandatory** — Spec compliance FIRST, then code quality (not reversed)
-3. **Fix-before-advance** — Don't skip reviews or move to next task with open issues
-4. **Sequential reviews** — Spec compliance must pass before code quality review starts
-5. **Answer questions upfront** — If subagent asks before implementation, answer completely
-6. **Provide full task text** — Don't make subagent read plan files; provide text directly
-7. **Review loops** — Reviewer found issues = implementer fixes = reviewer checks again (loop until approved)
-8. **No parallel implementers** — Dispatch one implementer at a time (prevents conflicts)
+1. **Fresh subagent per task**, Never reuse subagent between tasks
+2. **Two-stage review mandatory**, Spec compliance FIRST, then code quality (not reversed)
+3. **Fix-before-advance**, Don't skip reviews or move to next task with open issues
+4. **Sequential reviews**, Spec compliance must pass before code quality review starts
+5. **Answer questions upfront**, If subagent asks before implementation, answer completely
+6. **Provide full task text**, Don't make subagent read plan files; provide text directly
+7. **Review loops**, Reviewer found issues = implementer fixes = reviewer checks again (loop until approved)
+8. **No parallel implementers**, Dispatch one implementer at a time (prevents conflicts)
 
 ## Red Flags
 
@@ -72,8 +72,8 @@ Never:
 - Subagents can ask clarifying questions
 
 **vs. Executing Plans (parallel session):**
-- Same session — no context switch
-- Continuous progress — no waiting between tasks
+- Same session, no context switch
+- Continuous progress, no waiting between tasks
 - Review checkpoints automatic
 
 **Quality gates:**
@@ -83,8 +83,8 @@ Never:
 
 ## Related Skills
 
-- **using-git-worktrees** — Set up isolated workspace before starting
-- **writing-plans** — Creates the plan this skill executes
-- **test-driven-development** — Subagents follow TDD for each task
-- **finishing-a-development-branch** — Complete development after all tasks
-- **executing-plans** — Use for parallel session instead of same-session execution
+- **using-git-worktrees**, Set up isolated workspace before starting
+- **writing-plans**, Creates the plan this skill executes
+- **test-driven-development**, Subagents follow TDD for each task
+- **finishing-a-development-branch**, Complete development after all tasks
+- **executing-plans**, Use for parallel session instead of same-session execution

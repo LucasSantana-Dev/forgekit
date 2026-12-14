@@ -1,7 +1,7 @@
 {
   "id": "adt-knowledge-loop",
   "name": "Knowledge Loop",
-  "description": "Composite skill — query, capture, improve, and persist knowledge in one workflow. Chains recall (RAG query) → sync-memories (write durable note) → rag-curate (improve weak retrievals) → handoff (durable snapshot if session-ending). Use when the work involves \"what did we decide\", \"remember this\", \"save where we are\", or any closing checkpoint.",
+  "description": "Composite skill, query, capture, improve, and persist knowledge in one workflow. Chains recall (RAG query) → sync-memories (write durable note) → rag-curate (improve weak retrievals) → handoff (durable snapshot if session-ending). Use when the work involves \"what did we decide\", \"remember this\", \"save where we are\", or any closing checkpoint.",
   "version": "0.2.0",
   "tags": [
     "skill-md",
@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Knowledge Loop",
-      "description": "Skill composta — consulta, captura, melhora e persiste conhecimento em um workflow. Encadeia recall (RAG) → sync-memories → rag-curate → handoff."
+      "description": "Skill composta, consulta, captura, melhora e persiste conhecimento em um workflow. Encadeia recall (RAG) → sync-memories → rag-curate → handoff."
     }
   }
 }

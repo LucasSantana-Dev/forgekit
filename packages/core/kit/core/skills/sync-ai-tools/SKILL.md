@@ -1,6 +1,6 @@
 ---
 name: sync-ai-tools
-description: Sync Claude Code AI tooling (skills, MCP servers, rules) across Warp, Cursor, and VSCode. Idempotent — safe to re-run. Use when onboarding a new editor, after adding MCP servers, or when standards files change.
+description: Sync Claude Code AI tooling (skills, MCP servers, rules) across Warp, Cursor, and VSCode. Idempotent, safe to re-run. Use when onboarding a new editor, after adding MCP servers, or when standards files change.
 ---
 
 # Sync AI Tools
@@ -28,13 +28,13 @@ Prints a diff-style report of what changed.
 - Claude Code installed with skills in `~/.claude/skills/`
 - Cursor installed (for `~/.cursor/`)
 - VSCode installed (for `~/Library/Application Support/Code/User/`)
-- Warp: enable **Settings → AI → MCP Servers → File-based MCP Servers** (one-time UI toggle — see `warp-ai-setup` skill)
+- Warp: enable **Settings → AI → MCP Servers → File-based MCP Servers** (one-time UI toggle, see `warp-ai-setup` skill)
 
 ## What it does NOT sync
 
-- Claude-mechanism-specific standards (`rtk.md`, `session-budget.md`, hooks) — those rely on Claude Code internals that don't exist in Cursor/VSCode
-- Claude hooks (settings.json PreToolUse/PostToolUse) — editor-specific, no 1:1 mapping
-- Warp Workflows — managed separately in `~/.warp/workflows/`
+- Claude-mechanism-specific standards (`rtk.md`, `session-budget.md`, hooks), those rely on Claude Code internals that don't exist in Cursor/VSCode
+- Claude hooks (settings.json PreToolUse/PostToolUse), editor-specific, no 1:1 mapping
+- Warp Workflows, managed separately in `~/.warp/workflows/`
 
 ## Re-running
 

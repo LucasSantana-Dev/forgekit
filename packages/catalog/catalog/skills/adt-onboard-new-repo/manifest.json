@@ -1,7 +1,7 @@
 {
   "id": "adt-onboard-new-repo",
   "name": "Onboard New Repo",
-  "description": "Composite skill — first-touch workflow for an unfamiliar repo. Chains adt-repo-intake (understand) → audit-deep (health check) → config-drift-detect (gate audit) → init (CLAUDE.md if missing) → fewer-permission-prompts (prune permission noise). Use when entering a new repo for the first time, taking over from another developer, or after a major repo restructure.",
+  "description": "Composite skill, first-touch workflow for an unfamiliar repo. Chains adt-repo-intake (understand) → audit-deep (health check) → config-drift-detect (gate audit) → init (CLAUDE.md if missing) → fewer-permission-prompts (prune permission noise). Use when entering a new repo for the first time, taking over from another developer, or after a major repo restructure.",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Onboard New Repo",
-      "description": "Skill composta — workflow de primeiro contato com um repo desconhecido. Encadeia adt-repo-intake → audit-deep → config-drift-detect → init (CLAUDE.md) → fewer-permission-prompts."
+      "description": "Skill composta, workflow de primeiro contato com um repo desconhecido. Encadeia adt-repo-intake → audit-deep → config-drift-detect → init (CLAUDE.md) → fewer-permission-prompts."
     }
   }
 }

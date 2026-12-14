@@ -1,7 +1,7 @@
 {
   "id": "adt-release-flow",
   "name": "Release Flow",
-  "description": "Ship validated changes with repeatable release evidence — version bump, changelog, tag, and optional GitHub release",
+  "description": "Ship validated changes with repeatable release evidence, version bump, changelog, tag, and optional GitHub release",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Release Flow",
-      "description": "Entregue mudanças validadas com evidência de release repetível — version bump, changelog, commit convencional."
+      "description": "Entregue mudanças validadas com evidência de release repetível, version bump, changelog, commit convencional."
     }
   }
 }

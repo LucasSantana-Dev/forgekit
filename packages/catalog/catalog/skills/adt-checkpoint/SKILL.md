@@ -46,6 +46,6 @@ Stashes all uncommitted changes (including untracked files), creates a timestamp
 ## Safety Notes
 
 - Tags are lightweight, no additional refs needed
-- Stash ID changes after git operations — use tags for stable recovery
+- Stash ID changes after git operations, use tags for stable recovery
 - Tags persist even after `git gc`
 - Useful alongside `context-save` for manual checkpoints between auto-saves

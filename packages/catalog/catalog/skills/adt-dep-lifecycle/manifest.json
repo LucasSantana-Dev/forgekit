@@ -1,7 +1,7 @@
 {
   "id": "adt-dep-lifecycle",
   "name": "Dep Lifecycle",
-  "description": "Full dependency lifecycle composite — audit known vulnerabilities, triage by severity and breaking-change risk, upgrade targeted packages, verify tests pass, ship PR. Never does a blanket upgrade; always triages first.",
+  "description": "Full dependency lifecycle composite, audit known vulnerabilities, triage by severity and breaking-change risk, upgrade targeted packages, verify tests pass, ship PR. Never does a blanket upgrade; always triages first.",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Ciclo de Vida de Dependências",
-      "description": "Composite completo do ciclo de vida de dependências — audita vulnerabilidades, triagem por severidade e risco de breaking change, atualiza pacotes específicos, verifica testes e abre PR. Nunca atualiza tudo de uma vez; sempre faz triagem primeiro."
+      "description": "Composite completo do ciclo de vida de dependências, audita vulnerabilidades, triagem por severidade e risco de breaking change, atualiza pacotes específicos, verifica testes e abre PR. Nunca atualiza tudo de uma vez; sempre faz triagem primeiro."
     }
   }
 }

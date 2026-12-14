@@ -39,14 +39,14 @@ add hook "name" --event "post-commit" --body "..."
 
 ## Workflow
 
-1. **Parse type** — Determine artifact kind from command.
-2. **Validate frontmatter** — Ensure `name`, `description` (+ `triggers` for skills).
-3. **Create EN canonical** — Write to primary repo location with full frontmatter.
-4. **Sync to PT** — Copy file to PT mirror, insert "Tradução pendente" blockquote **after** frontmatter (critical).
-5. **Write local** — Copy to `~/.claude/` location for immediate availability.
-6. **Write dotfiles** — Copy to dotfiles repo for chezmoi sync.
-7. **Stage & commit** — Commit across all 4 repos on feature branches.
-8. **Open PRs** — Create PRs on EN, PT, dotfiles (auto-merge on CI pass).
+1. **Parse type**, Determine artifact kind from command.
+2. **Validate frontmatter**, Ensure `name`, `description` (+ `triggers` for skills).
+3. **Create EN canonical**, Write to primary repo location with full frontmatter.
+4. **Sync to PT**, Copy file to PT mirror, insert "Tradução pendente" blockquote **after** frontmatter (critical).
+5. **Write local**, Copy to `~/.claude/` location for immediate availability.
+6. **Write dotfiles**, Copy to dotfiles repo for chezmoi sync.
+7. **Stage & commit**, Commit across all 4 repos on feature branches.
+8. **Open PRs**, Create PRs on EN, PT, dotfiles (auto-merge on CI pass).
 
 ## Frontmatter Schema
 

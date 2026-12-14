@@ -124,10 +124,10 @@ Example:
 
 ```
 Zero-hit queries (no chunks retrieved):
-  "authentication refresh token" — no auth docs indexed
-  "database migration strategy" — missing infra/db standards
-  "component prop validation" — missing React patterns in codex
-  "error handling middleware" — missing code examples in standards
+  "authentication refresh token", no auth docs indexed
+  "database migration strategy", missing infra/db standards
+  "component prop validation", missing React patterns in codex
+  "error handling middleware", missing code examples in standards
 ```
 
 For each zero-hit query:
@@ -151,18 +151,18 @@ ORDER BY source_type, COUNT(*) DESC;
 EOF
 ```
 
-If you see topics with 1–2 chunks, they may be truncated or incomplete. Check with `adt-rag-inspect`.
+If you see topics with 1-2 chunks, they may be truncated or incomplete. Check with `adt-rag-inspect`.
 
 ## Coverage decision tree
 
 | Situation | Detection | Action | Time |
 |-----------|-----------|--------|------|
-| Source type <50% of target | Weekly report | Write missing docs + curate | 30 min – 2 hrs |
+| Source type <50% of target | Weekly report | Write missing docs + curate | 30 min, 2 hrs |
 | Repo has <50 chunks | rag-coverage query | Add source globs to build.py + reindex | 20 min |
 | Zero-hit queries | Weekly report or user feedback | Identify missing topic, curate, reindex | 30 min |
 | Many tiny chunks (<100 chars) | adt-rag-inspect | Rebuild with new chunk-size config | 1 hr |
 | Stale/missing chunks | adt-rag-drift | Delete or reindex; see adt-rag-drift | 10 min |
-| Widespread gaps (>100 chunks missing) | Weekly report | Full rebuild | 2–5 min |
+| Widespread gaps (>100 chunks missing) | Weekly report | Full rebuild | 2-5 min |
 
 ## Post-coverage audit workflow
 
@@ -206,8 +206,8 @@ venv/bin/python query.py "previously zero-hit query" --top 5
 
 ## See also
 
-- `adt-rag-curate` — fill coverage gaps
-- `adt-rag-quality` — audit retrieval quality (separate from coverage)
-- `adt-rag-inspect` — examine chunks in detail
-- `adt-rag-drift` — find stale or missing chunks
-- `adt-rag-index-rebuild` — full rebuild if coverage strategy changes
+- `adt-rag-curate`, fill coverage gaps
+- `adt-rag-quality`, audit retrieval quality (separate from coverage)
+- `adt-rag-inspect`, examine chunks in detail
+- `adt-rag-drift`, find stale or missing chunks
+- `adt-rag-index-rebuild`, full rebuild if coverage strategy changes

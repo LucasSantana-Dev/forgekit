@@ -30,8 +30,8 @@ Per file, by extension:
 | `*.svg` | `svgo` | `--multipass` | in-place |
 | `*.jpg` / `*.jpeg` | `magick` | `-strip -interlace Plane -sampling-factor 4:2:0 -quality 85` | in-place (kept only if smaller) |
 | `*.jpg` / `*.jpeg` | `cwebp` | `-q 85 -m 6 -mt` | `<name>.webp` (kept only if smaller than source) |
-| `*.webp`, `*.gif`, `*.pbm` | — | kept as-is | — |
-| `.DS_Store` | `rm` | — | deleted |
+| `*.webp`, `*.gif`, `*.pbm` | - | kept as-is | - |
+| `.DS_Store` | `rm` | - | deleted |
 
 ## Preconditions
 
@@ -62,23 +62,23 @@ Replace `<img src="foo.png">` with a `<picture>` fallback so PNG stays intact:
 </picture>
 ```
 
-GitHub's README renderer supports this — modern browsers get webp, everyone else falls back to the already-optimized PNG.
+GitHub's README renderer supports this, modern browsers get webp, everyone else falls back to the already-optimized PNG.
 
 ## Don'ts
 
-- Do **not** run `pngquant` in the default pipeline — it's lossy and not needed when oxipng gets 20–40 % for free. Only enable it if oxipng's output still exceeds a size budget.
-- Do **not** delete original PNG/JPG files when emitting webp — keep both so `<picture>` fallback works.
+- Do **not** run `pngquant` in the default pipeline, it's lossy and not needed when oxipng gets 20-40 % for free. Only enable it if oxipng's output still exceeds a size budget.
+- Do **not** delete original PNG/JPG files when emitting webp, keep both so `<picture>` fallback works.
 - Do **not** recompress animated GIFs with this pipeline; they need `gif2webp` or `ffmpeg` instead.
 - Do **not** run on `node_modules/`, build output, or committed binary bitmaps (`.pbm`) meant for pipelines.
 
 ## Expected gains (indicative)
 
-- PNG: 20–45 % size reduction (oxipng strip + max level)
-- SVG: 5–30 % (whitespace + default plugins)
-- JPG: 25–50 % when source was saved unoptimized
-- WEBP siblings: 60–90 % smaller than source PNG/JPG
+- PNG: 20-45 % size reduction (oxipng strip + max level)
+- SVG: 5-30 % (whitespace + default plugins)
+- JPG: 25-50 % when source was saved unoptimized
+- WEBP siblings: 60-90 % smaller than source PNG/JPG
 
 ## Related
 
-- `optimize-context` — unrelated, for token budget not byte budget
-- `dev-assets-sync` — syncs Claude config assets, not repo images
+- `optimize-context`, unrelated, for token budget not byte budget
+- `dev-assets-sync`, syncs Claude config assets, not repo images

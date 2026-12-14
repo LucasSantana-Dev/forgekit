@@ -1,6 +1,6 @@
 ---
 name: eval
-description: Evaluate LLM outputs systematically — benchmarks, automated metrics, human preference, and regression tracking. Use to benchmark or test the model, measure LLM output quality, and compare eval runs.
+description: Evaluate LLM outputs systematically, benchmarks, automated metrics, human preference, and regression tracking. Use to benchmark or test the model, measure LLM output quality, and compare eval runs.
 triggers:
   - eval
   - evaluate
@@ -22,17 +22,17 @@ Measure before you ship. An LLM that feels better may not score better. Verify w
 | Automated metrics | Fast feedback during dev                 | Low          |
 | LLM-as-judge      | Nuanced quality without human annotation | Medium       |
 | Human preference  | Ground truth for alignment               | High         |
-| Regression suite  | Pre-release gate — catch regressions     | Low (cached) |
+| Regression suite  | Pre-release gate, catch regressions     | Low (cached) |
 
 ## Automated Metrics
 
 Use for text generation quality:
 
-- **ROUGE-L**: recall-oriented overlap — good for summarization
-- **BLEU**: precision-oriented n-gram overlap — good for translation
-- **BERTScore**: semantic similarity via embeddings — better than n-gram overlap
+- **ROUGE-L**: recall-oriented overlap, good for summarization
+- **BLEU**: precision-oriented n-gram overlap, good for translation
+- **BERTScore**: semantic similarity via embeddings, better than n-gram overlap
 - **Exact Match / F1**: for extractive QA (spans, named entities)
-- **Pass@K**: for code generation — does any of K samples pass tests?
+- **Pass@K**: for code generation, does any of K samples pass tests?
 
 ```text
 Score threshold: ROUGE-L > 0.4, BERTScore F1 > 0.85 for production tasks
@@ -43,7 +43,7 @@ Score threshold: ROUGE-L > 0.4, BERTScore F1 > 0.85 for production tasks
 Ask a capable model (e.g., Claude Opus) to score outputs:
 
 ```text
-Rate the following response on a scale of 1–5 for:
+Rate the following response on a scale of 1-5 for:
 - Correctness: is the answer factually accurate?
 - Completeness: does it address all parts of the question?
 - Conciseness: is it appropriately brief?
@@ -72,30 +72,30 @@ Build and maintain a golden dataset:
 
 ```text
 eval/
-├── golden.jsonl       — curated input/output pairs
-├── run.ts             — eval runner (loads golden, calls model, scores)
-└── report.md          — latest results (committed, not gitignored)
+├── golden.jsonl, curated input/output pairs
+├── run.ts, eval runner (loads golden, calls model, scores)
+└── report.md, latest results (committed, not gitignored)
 ```
 
 ## Benchmark Suites (Public)
 
 For capability measurement against known standards:
 
-- **MMLU** — broad knowledge (57 subjects)
-- **GSM8K** — multi-step math reasoning
-- **HumanEval / MBPP** — code generation
-- **TruthfulQA** — hallucination resistance
-- **HellaSwag** — commonsense reasoning
+- **MMLU**, broad knowledge (57 subjects)
+- **GSM8K**, multi-step math reasoning
+- **HumanEval / MBPP**, code generation
+- **TruthfulQA**, hallucination resistance
+- **HellaSwag**, commonsense reasoning
 
 Use `lm-evaluation-harness` (EleutherAI) to run standardized benchmarks.
 
 ## Steps
 
-1. Define what "good" means — pick 2–3 dimensions that matter for your use case
+1. Define what "good" means, pick 2-3 dimensions that matter for your use case
 2. Collect 50+ representative inputs (cover happy path, edge cases, adversarial)
 3. Run baseline (current model/prompt) and record scores
 4. Make your change (new prompt, model, RAG config)
-5. Re-run and compare — report delta, not just absolute scores
+5. Re-run and compare, report delta, not just absolute scores
 6. Commit passing evals to golden suite; add failing cases as regression tests
 
 ## Output

@@ -11,7 +11,7 @@ triggers:
   - capture session
 ---
 
-# Sync Memories — Session Knowledge Capture
+# Sync Memories, Session Knowledge Capture
 
 Update persistent memory systems with session accomplishments so future sessions have accurate context.
 
@@ -47,14 +47,14 @@ npm test 2>&1 | grep -E "Tests:|Test Suites:" | tail -2
 
 Use all that apply. They don't conflict; recall queries each separately.
 
-### 3. Update — one fact per file
+### 3. Update, one fact per file
 
 Each memory file holds one fact. Frontmatter required (see global CLAUDE.md). For project memories: `type: project`, link related notes with `[[name]]`, and add a one-line pointer to `MEMORY.md` so the index loads it next session.
 
 For Serena memories, standard categories:
-- `project_overview` — version, test count, recent PRs, open work
-- `architecture` — boundaries, key files
-- `gotchas` — things that surprised you
+- `project_overview`, version, test count, recent PRs, open work
+- `architecture`, boundaries, key files
+- `gotchas`, things that surprised you
 - one memory per logical accomplishment, not per file
 
 ### 4. Verify
@@ -71,11 +71,11 @@ Check: version matches `package.json`, test count matches latest run, recent PRs
 ## Anti-patterns
 
 - Duplicating AGENTS.md / CLAUDE.md content in memories (those are static rules; memories are dynamic state)
-- Speculative / future content — only current state
-- Entire file contents — use paths and brief descriptions
+- Speculative / future content, only current state
+- Entire file contents, use paths and brief descriptions
 - Memories for trivial changes (typo fixes, formatting)
-- Stale test counts — they drift fast and mislead future sessions
-- Multiple memories covering the same fact — find and update, don't add
+- Stale test counts, they drift fast and mislead future sessions
+- Multiple memories covering the same fact, find and update, don't add
 
 ## Outputs
 
@@ -86,5 +86,5 @@ Check: version matches `package.json`, test count matches latest run, recent PRs
 ## Stop conditions
 
 - Stop if prerequisites missing or request scope changed
-- Never write incorrect version numbers — always read from `package.json`
+- Never write incorrect version numbers, always read from `package.json`
 - If a memory would duplicate an existing one verbatim, abort and update the original

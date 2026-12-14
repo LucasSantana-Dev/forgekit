@@ -1,6 +1,6 @@
 ---
 name: auto-invoke
-description: Meta-skill — defines when to apply other skills automatically without being asked. Answers which skill to use and handles skill routing, for example what skill should I use for this task.
+description: Meta-skill, defines when to apply other skills automatically without being asked. Answers which skill to use and handles skill routing, for example what skill should I use for this task.
 triggers:
   - which skill
   - what skill should i use
@@ -10,7 +10,7 @@ triggers:
 
 # Auto-Invoke
 
-Apply the right skill automatically. Do not wait to be asked — recognize the situation and act.
+Apply the right skill automatically. Do not wait to be asked, recognize the situation and act.
 
 ## Skill Routing Table
 
@@ -18,9 +18,9 @@ Apply the right skill automatically. Do not wait to be asked — recognize the s
 |---|---|---|
 | Building document/semantic search | **rag** | At task start, before writing any retrieval code |
 | Changing a prompt or model | **eval** | Before the change ships; write eval first |
-| Tool call or phase fails | **self-heal** | Immediately — diagnose before any retry |
+| Tool call or phase fails | **self-heal** | Immediately, diagnose before any retry |
 | Any error, test failure, broken build | **debug** | Before touching code |
-| Context ≥ 60% of limit | **context** | Proactively — don't wait for degradation |
+| Context ≥ 60% of limit | **context** | Proactively, don't wait for degradation |
 | Session ending or key decision made | **memory** | At session end; also after any surprising gotcha |
 | Before PR touching auth/payments/data | **secure** | Before `git push`, not after |
 | Before claiming any phase done | **verify** | Every time, no exceptions |
@@ -47,18 +47,18 @@ When you encounter a new task or event, ask in this order:
 ## Rules
 
 - Skills are **automatic responses to situations**, not optional enhancements
-- Apply `verify` before EVERY PR — no exceptions, no shortcuts
-- Apply `memory` at EVERY session end — do not let decisions live only in conversation
-- Apply `self-heal` BEFORE retrying any failed tool call — diagnose first
-- Apply `eval` BEFORE any LLM feature ships — write the measurement first
+- Apply `verify` before EVERY PR, no exceptions, no shortcuts
+- Apply `memory` at EVERY session end, do not let decisions live only in conversation
+- Apply `self-heal` BEFORE retrying any failed tool call, diagnose first
+- Apply `eval` BEFORE any LLM feature ships, write the measurement first
 - Never apply multiple skills simultaneously; sequence them (heal first, then verify, then ship)
 
 ## What NOT to auto-invoke
 
-- `plan` — only when starting a new multi-phase task, not on every subtask
-- `research` — only when genuinely uncertain about external state (library, API, tool)
-- `orchestrate` — only when spawning subagents for parallel work
-- `rag` — only when the task involves external document retrieval, not general coding
+- `plan`, only when starting a new multi-phase task, not on every subtask
+- `research`, only when genuinely uncertain about external state (library, API, tool)
+- `orchestrate`, only when spawning subagents for parallel work
+- `rag`, only when the task involves external document retrieval, not general coding
 
 ## Usage
 

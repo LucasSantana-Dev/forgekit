@@ -33,7 +33,7 @@ Returns:
 Edit `audit.sh` to maintain the user's skip list. Defaults:
 
 - **Language LSPs** not in use: `clangd-lsp`, `csharp-lsp`, `gopls-lsp`, `jdtls-lsp`, `kotlin-lsp`, `lua-lsp`, `php-lsp`, `ruby-lsp`, `rust-analyzer-lsp`, `swift-lsp`, `typescript-lsp` (TS LSP often skipped if you already have editor-integrated TS tooling).
-- **SaaS integrations** not in use: `asana`, `imessage`, `telegram`, `greptile`, `firebase`, `gitlab`, `discord` (plugin — you may run Discord via MCP), `laravel-boost`, `terraform` (unless running IaC).
+- **SaaS integrations** not in use: `asana`, `imessage`, `telegram`, `greptile`, `firebase`, `gitlab`, `discord` (plugin, you may run Discord via MCP), `laravel-boost`, `terraform` (unless running IaC).
 - **Samples**: `example-plugin`, `fakechat`, `math-olympiad`, `playground`.
 
 Everything else is surfaced with a `(candidate)` tag.
@@ -44,9 +44,9 @@ Everything else is surfaced with a `(candidate)` tag.
 Installed: 30  |  Available (post-filter): 8  |  Delta: 3
 
 Candidates to install:
-  - session-report    — structured end-of-session report
-  - hookify           — hook authoring assistant
-  - mcp-server-dev    — MCP server build patterns
+  - session-report, structured end-of-session report
+  - hookify, hook authoring assistant
+  - mcp-server-dev, MCP server build patterns
 
 Install plan:
   claude plugin install session-report@claude-plugins-official
@@ -60,6 +60,6 @@ Claude's `find-skills` skill searches the full ecosystem (90k+ skills) and is gr
 
 ## Related
 
-- `find-skills` — community-wide discovery
-- `skill-creator` — authoring new skills once installed
-- `skill-maintainer` — auditing installed skills (not plugins)
+- `find-skills`, community-wide discovery
+- `skill-creator`, authoring new skills once installed
+- `skill-maintainer`, auditing installed skills (not plugins)

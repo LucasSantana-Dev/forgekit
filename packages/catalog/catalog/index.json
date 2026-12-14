@@ -1978,7 +1978,7 @@
       "kind": "skill",
       "id": "adt-adr-write",
       "name": "ADR Write",
-      "description": "Capture an Architecture Decision Record — what was decided, why, what alternatives were considered, and when to revisit. Writes a numbered ADR file to docs/adr/ in the active repo, with consistent formatting that downstream skills (improve-codebase-architecture, refactor-plan) can read. Use right after deciding something non-obvious so the reasoning isn't lost.",
+      "description": "Capture an Architecture Decision Record, what was decided, why, what alternatives were considered, and when to revisit. Writes a numbered ADR file to docs/adr/ in the active repo, with consistent formatting that downstream skills (improve-codebase-architecture, refactor-plan) can read. Use right after deciding something non-obvious so the reasoning isn't lost.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -1995,7 +1995,7 @@
       "kind": "skill",
       "id": "adt-audit-deep",
       "name": "Audit Deep",
-      "description": "Composite skill — full project health check across testing, config, hooks, performance, security, MCP, and plugins. Runs the audit skills in parallel and reconciles into one severity-ranked report with prioritized remediation plan. Use weekly per active project, before major releases, or as part of quarterly tech-debt review.",
+      "description": "Composite skill, full project health check across testing, config, hooks, performance, security, MCP, and plugins. Runs the audit skills in parallel and reconciles into one severity-ranked report with prioritized remediation plan. Use weekly per active project, before major releases, or as part of quarterly tech-debt review.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2013,7 +2013,7 @@
       "kind": "skill",
       "id": "adt-auto-invoke",
       "name": "Auto Invoke",
-      "description": "Meta-skill — defines when to apply other skills automatically without being asked",
+      "description": "Meta-skill, defines when to apply other skills automatically without being asked",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2137,7 +2137,7 @@
       "kind": "skill",
       "id": "adt-context",
       "name": "Context",
-      "description": "Optimize context window usage — compact stale data, compress via summarization, preserve active state",
+      "description": "Optimize context window usage, compact stale data, compress via summarization, preserve active state",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2158,7 +2158,7 @@
       "kind": "skill",
       "id": "adt-context-hygiene",
       "name": "Context Hygiene",
-      "description": "Keep sessions focused and efficient — prune stale outputs, preserve active state, recommend compaction",
+      "description": "Keep sessions focused and efficient, prune stale outputs, preserve active state, recommend compaction",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2214,7 +2214,7 @@
       "kind": "skill",
       "id": "adt-debug-deep",
       "name": "Debug Deep",
-      "description": "Composite skill — full debugging workflow from \"this is broken\" to root cause and fix. Chains systematic-debugging (root-cause hypotheses) → tracer agent (evidence walk) → sentry (production correlation if applicable) → ci-watch (regression check) → incident-response (if production-impacting). Use when a bug needs deep investigation, not just a quick fix.",
+      "description": "Composite skill, full debugging workflow from \"this is broken\" to root cause and fix. Chains systematic-debugging (root-cause hypotheses) → tracer agent (evidence walk) → sentry (production correlation if applicable) → ci-watch (regression check) → incident-response (if production-impacting). Use when a bug needs deep investigation, not just a quick fix.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2233,7 +2233,7 @@
       "kind": "skill",
       "id": "adt-dep-lifecycle",
       "name": "Dep Lifecycle",
-      "description": "Full dependency lifecycle composite — audit known vulnerabilities, triage by severity and breaking-change risk, upgrade targeted packages, verify tests pass, ship PR. Never does a blanket upgrade; always triages first.",
+      "description": "Full dependency lifecycle composite, audit known vulnerabilities, triage by severity and breaking-change risk, upgrade targeted packages, verify tests pass, ship PR. Never does a blanket upgrade; always triages first.",
       "tags": [
         "skill-md",
         "composite",
@@ -2287,7 +2287,7 @@
       "kind": "skill",
       "id": "adt-eval",
       "name": "Eval",
-      "description": "Evaluate LLM outputs systematically — benchmarks, automated metrics, human preference, and regression tracking",
+      "description": "Evaluate LLM outputs systematically, benchmarks, automated metrics, human preference, and regression tracking",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2324,7 +2324,7 @@
       "kind": "skill",
       "id": "adt-feature-from-zero",
       "name": "Feature From Zero",
-      "description": "Mega-composite — full greenfield feature development from idea to live. Chains research-and-decide (validate the idea + capture decision) → scope-and-execute (analysis + plan + implement) → repaint (if UI involved) → fix-the-suite (if tests need work) → merge-confidently → ship-it → knowledge-loop. The single command for \"build feature X end-to-end.\"",
+      "description": "Mega-composite, full greenfield feature development from idea to live. Chains research-and-decide (validate the idea + capture decision) → scope-and-execute (analysis + plan + implement) → repaint (if UI involved) → fix-the-suite (if tests need work) → merge-confidently → ship-it → knowledge-loop. The single command for \"build feature X end-to-end.\"",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2342,7 +2342,7 @@
       "kind": "skill",
       "id": "adt-fix-the-suite",
       "name": "Fix The Suite",
-      "description": "Composite skill — diagnose, repair, and validate a test suite end-to-end. Chains test-health (diagnose) → config-drift-detect (gate compatibility) → test-cleanup (prune + add integration tests) → mutation-test (validate survivors) → adr-write (capture decisions) → docs-sync. Use when \"the test suite is bad\" or you've hit the test-cleanup-bails-at-the-gate failure mode.",
+      "description": "Composite skill, diagnose, repair, and validate a test suite end-to-end. Chains test-health (diagnose) → config-drift-detect (gate compatibility) → test-cleanup (prune + add integration tests) → mutation-test (validate survivors) → adr-write (capture decisions) → docs-sync. Use when \"the test suite is bad\" or you've hit the test-cleanup-bails-at-the-gate failure mode.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2449,7 +2449,7 @@
       "kind": "skill",
       "id": "adt-knowledge-loop",
       "name": "Knowledge Loop",
-      "description": "Composite skill — query, capture, improve, and persist knowledge in one workflow. Chains recall (RAG query) → sync-memories (write durable note) → rag-curate (improve weak retrievals) → handoff (durable snapshot if session-ending). Use when the work involves \"what did we decide\", \"remember this\", \"save where we are\", or any closing checkpoint.",
+      "description": "Composite skill, query, capture, improve, and persist knowledge in one workflow. Chains recall (RAG query) → sync-memories (write durable note) → rag-curate (improve weak retrievals) → handoff (durable snapshot if session-ending). Use when the work involves \"what did we decide\", \"remember this\", \"save where we are\", or any closing checkpoint.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2502,7 +2502,7 @@
       "kind": "skill",
       "id": "adt-loop",
       "name": "Loop",
-      "description": "Autonomous development cycle — plan, implement, test, review, fix, commit, and PR without stopping",
+      "description": "Autonomous development cycle, plan, implement, test, review, fix, commit, and PR without stopping",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2560,7 +2560,7 @@
       "kind": "skill",
       "id": "adt-merge-confidently",
       "name": "Merge Confidently",
-      "description": "Composite skill — take a PR from \"I think it's ready\" to merged with full gate verification. Chains pr-merge-readiness (verdict) → ci-watch / gh-fix-ci (if blockers) → gh-address-comments (if review needed) → ship (when verdict is MERGE). Use as the one-call answer to \"can I merge this?\" instead of running 4 skills sequentially.",
+      "description": "Composite skill, take a PR from \"I think it's ready\" to merged with full gate verification. Chains pr-merge-readiness (verdict) → ci-watch / gh-fix-ci (if blockers) → gh-address-comments (if review needed) → ship (when verdict is MERGE). Use as the one-call answer to \"can I merge this?\" instead of running 4 skills sequentially.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2579,7 +2579,7 @@
       "kind": "skill",
       "id": "adt-multi-agent",
       "name": "Multi Agent",
-      "description": "Orchestrate teams of specialized agents — DAG execution, task distribution, state sharing, failure recovery",
+      "description": "Orchestrate teams of specialized agents, DAG execution, task distribution, state sharing, failure recovery",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2632,7 +2632,7 @@
       "kind": "skill",
       "id": "adt-onboard-new-repo",
       "name": "Onboard New Repo",
-      "description": "Composite skill — first-touch workflow for an unfamiliar repo. Chains adt-repo-intake (understand) → audit-deep (health check) → config-drift-detect (gate audit) → init (CLAUDE.md if missing) → fewer-permission-prompts (prune permission noise). Use when entering a new repo for the first time, taking over from another developer, or after a major repo restructure.",
+      "description": "Composite skill, first-touch workflow for an unfamiliar repo. Chains adt-repo-intake (understand) → audit-deep (health check) → config-drift-detect (gate audit) → init (CLAUDE.md if missing) → fewer-permission-prompts (prune permission noise). Use when entering a new repo for the first time, taking over from another developer, or after a major repo restructure.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2703,7 +2703,7 @@
       "kind": "skill",
       "id": "adt-perf-audit",
       "name": "Perf Audit",
-      "description": "End-to-end performance audit composite — baseline the slow metric, profile to find the real hotspot, implement the smallest targeted fix, re-benchmark to confirm improvement, capture in ADR. Never optimize without profiling first.",
+      "description": "End-to-end performance audit composite, baseline the slow metric, profile to find the real hotspot, implement the smallest targeted fix, re-benchmark to confirm improvement, capture in ADR. Never optimize without profiling first.",
       "tags": [
         "skill-md",
         "composite",
@@ -2758,7 +2758,7 @@
       "kind": "skill",
       "id": "adt-pr-merge-readiness",
       "name": "PR Merge Readiness",
-      "description": "Aggregate every signal that gates a PR merge (CI, reviews, conflicts, branch staleness, security scans, third-party reviewers like CodeRabbit/Greptile/Sonar) into a single readiness verdict — MERGE / WAIT / FIX. Use as the one-call check before clicking merge instead of running ci-watch + gh-fix-ci + manual scan.",
+      "description": "Aggregate every signal that gates a PR merge (CI, reviews, conflicts, branch staleness, security scans, third-party reviewers like CodeRabbit/Greptile/Sonar) into a single readiness verdict, MERGE / WAIT / FIX. Use as the one-call check before clicking merge instead of running ci-watch + gh-fix-ci + manual scan.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2776,7 +2776,7 @@
       "kind": "skill",
       "id": "adt-production-incident",
       "name": "Production Incident",
-      "description": "Composite skill — full production incident workflow from alert to post-mortem. Chains sentry (triage incoming events) → debug-deep (root cause) → incident-response (coordinate fix + comms) → ship-it (rollback or hotfix deploy) → adr-write (post-mortem). Use when production is on fire — not for dev-time debugging (use debug-deep alone for that).",
+      "description": "Composite skill, full production incident workflow from alert to post-mortem. Chains sentry (triage incoming events) → debug-deep (root cause) → incident-response (coordinate fix + comms) → ship-it (rollback or hotfix deploy) → adr-write (post-mortem). Use when production is on fire, not for dev-time debugging (use debug-deep alone for that).",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2812,7 +2812,7 @@
       "kind": "skill",
       "id": "adt-rag",
       "name": "RAG",
-      "description": "Build and debug Retrieval-Augmented Generation pipelines — chunking, embedding, retrieval, reranking",
+      "description": "Build and debug Retrieval-Augmented Generation pipelines, chunking, embedding, retrieval, reranking",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2964,7 +2964,7 @@
       "kind": "skill",
       "id": "adt-refactor-pipeline",
       "name": "Refactor Pipeline",
-      "description": "Composite skill — safely refactor a module end-to-end with sequencing, parallel implementation, post-refactor cleanup, and rationale capture. Chains refactor-plan (phased plan + rollback) → three-man-team (architect/builder/reviewer in parallel) → fix-the-suite post-refactor → adr-write → docs-sync. Use for non-trivial refactors that need both careful sequencing and durable record.",
+      "description": "Composite skill, safely refactor a module end-to-end with sequencing, parallel implementation, post-refactor cleanup, and rationale capture. Chains refactor-plan (phased plan + rollback) → three-man-team (architect/builder/reviewer in parallel) → fix-the-suite post-refactor → adr-write → docs-sync. Use for non-trivial refactors that need both careful sequencing and durable record.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -2982,7 +2982,7 @@
       "kind": "skill",
       "id": "adt-release-flow",
       "name": "Release Flow",
-      "description": "Ship validated changes with repeatable release evidence — version bump, changelog, tag, and optional GitHub release",
+      "description": "Ship validated changes with repeatable release evidence, version bump, changelog, tag, and optional GitHub release",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3052,7 +3052,7 @@
       "kind": "skill",
       "id": "adt-research-and-decide",
       "name": "Research And Decide",
-      "description": "Composite skill — research a question, challenge the conclusion, plan adoption, and capture the decision. Chains adt-research or brainstorming (explore) → critic agent (challenge) → plan (sequence) → adr-write (record). Use when evaluating a library / pattern / architecture choice — forces the research-to-ADR pairing that usually slips.",
+      "description": "Composite skill, research a question, challenge the conclusion, plan adoption, and capture the decision. Chains adt-research or brainstorming (explore) → critic agent (challenge) → plan (sequence) → adr-write (record). Use when evaluating a library / pattern / architecture choice, forces the research-to-ADR pairing that usually slips.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3106,7 +3106,7 @@
       "kind": "skill",
       "id": "adt-schedule",
       "name": "Schedule",
-      "description": "Define and manage recurring automated agent runs — CI monitoring, dep updates, security scans",
+      "description": "Define and manage recurring automated agent runs, CI monitoring, dep updates, security scans",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3124,7 +3124,7 @@
       "kind": "skill",
       "id": "adt-scope-and-execute",
       "name": "Scope And Execute",
-      "description": "Composite skill — understand a problem area, plan the work, execute it, and ship it in one chained workflow. Chains adt-repo-intake or ecosystem-health (analysis) → context-pack (load context) → plan (phased plan) → dispatch or loop (execute) → ship (merge). Use when the task is \"fix the X area\" or \"implement Y end-to-end\" — the single command for analysis through merge.",
+      "description": "Composite skill, understand a problem area, plan the work, execute it, and ship it in one chained workflow. Chains adt-repo-intake or ecosystem-health (analysis) → context-pack (load context) → plan (phased plan) → dispatch or loop (execute) → ship (merge). Use when the task is \"fix the X area\" or \"implement Y end-to-end\", the single command for analysis through merge.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3160,7 +3160,7 @@
       "kind": "skill",
       "id": "adt-security-sweep",
       "name": "Security Sweep",
-      "description": "Composite skill — full security pass across secrets, dependencies, code paths, and OWASP risks. Chains security-audit (broad) + socket-audit (npm supply chain) + semgrep (pattern scan) + code-security (code review for vulns) in parallel, reconciles into one severity-ranked report with remediation plan. Use quarterly per active repo or before any release of security-sensitive code.",
+      "description": "Composite skill, full security pass across secrets, dependencies, code paths, and OWASP risks. Chains security-audit (broad) + socket-audit (npm supply chain) + semgrep (pattern scan) + code-security (code review for vulns) in parallel, reconciles into one severity-ranked report with remediation plan. Use quarterly per active repo or before any release of security-sensitive code.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3177,7 +3177,7 @@
       "kind": "skill",
       "id": "adt-self-heal",
       "name": "Self Heal",
-      "description": "Autonomous error recovery — detect failures, diagnose root cause, apply fixes, and resume without stopping",
+      "description": "Autonomous error recovery, detect failures, diagnose root cause, apply fixes, and resume without stopping",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3195,7 +3195,7 @@
       "kind": "skill",
       "id": "adt-seo-a11y-audit",
       "name": "SEO A11y Audit",
-      "description": "Composite skill — full SEO + Accessibility audit of a website or webapp in one workflow. Chains audit-website (squirrelscan SEO + tech + perf scan) + seo-audit (SEO framing) + playwright-best-practices (axe-core a11y) + repaint (design-system accessibility patterns) → reconciled severity-ranked report split by SEO vs A11y vs Both. Use for periodic site health checks, pre-launch audits, or when search rankings drop.",
+      "description": "Composite skill, full SEO + Accessibility audit of a website or webapp in one workflow. Chains audit-website (squirrelscan SEO + tech + perf scan) + seo-audit (SEO framing) + playwright-best-practices (axe-core a11y) + repaint (design-system accessibility patterns) → reconciled severity-ranked report split by SEO vs A11y vs Both. Use for periodic site health checks, pre-launch audits, or when search rankings drop.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3213,7 +3213,7 @@
       "kind": "skill",
       "id": "adt-session-bootstrap",
       "name": "Session Bootstrap",
-      "description": "Composite skill — start-of-day routine. Chains wake-up (compact brief) → next-priority (decide) → pr-snapshot (PR queue) → context-pack (load relevant context if work-intent). Replaces \"what was I doing\", \"what's next\", \"load context\" with one invocation. Auto-fires on the first non-trivial prompt of a fresh session.",
+      "description": "Composite skill, start-of-day routine. Chains wake-up (compact brief) → next-priority (decide) → pr-snapshot (PR queue) → context-pack (load relevant context if work-intent). Replaces \"what was I doing\", \"what's next\", \"load context\" with one invocation. Auto-fires on the first non-trivial prompt of a fresh session.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3268,7 +3268,7 @@
       "kind": "skill",
       "id": "adt-ship-it",
       "name": "Ship It",
-      "description": "Composite skill — take a merged PR all the way to production. Chains version-bump → changelog-update → ship (tag + release) → deployment-automation or vercel-deploy / cloudflare-deploy / prod-rebuild → post-deploy verify (sentry + ci-watch). Distinct from merge-confidently which stops at merge; this one ends with \"live in prod, verified, no incidents.\"",
+      "description": "Composite skill, take a merged PR all the way to production. Chains version-bump → changelog-update → ship (tag + release) → deployment-automation or vercel-deploy / cloudflare-deploy / prod-rebuild → post-deploy verify (sentry + ci-watch). Distinct from merge-confidently which stops at merge; this one ends with \"live in prod, verified, no incidents.\"",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3287,7 +3287,7 @@
       "kind": "skill",
       "id": "adt-smart-commands",
       "name": "Smart Commands",
-      "description": "Decision guide for when to proactively use Claude Code slash commands — /think, /model, /compact, /clear. Use when choosing whether to invoke a command before or during a task, or when a complexity-classifier hook has flagged a task as high or critical. Pairs with the complexity-classifier UserPromptSubmit hook.",
+      "description": "Decision guide for when to proactively use Claude Code slash commands, /think, /model, /compact, /clear. Use when choosing whether to invoke a command before or during a task, or when a complexity-classifier hook has flagged a task as high or critical. Pairs with the complexity-classifier UserPromptSubmit hook.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3308,7 +3308,7 @@
       "kind": "skill",
       "id": "adt-smart-model-route",
       "name": "Smart Model Route",
-      "description": "Auto-classify prompt complexity via Sonnet (with heuristic fallback) and inject model routing hints for Agent tool calls. Wired as a UserPromptSubmit hook — fires on every prompt, routes low and standard tasks to Sonnet, complex to Sonnet with thorough reasoning, and critical (security/arch/migrations) to Opus, with Fable for apex reasoning. Haiku is retired.",
+      "description": "Auto-classify prompt complexity via Sonnet (with heuristic fallback) and inject model routing hints for Agent tool calls. Wired as a UserPromptSubmit hook, fires on every prompt, routes low and standard tasks to Sonnet, complex to Sonnet with thorough reasoning, and critical (security/arch/migrations) to Opus, with Fable for apex reasoning. Haiku is retired.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3424,7 +3424,7 @@
       "kind": "skill",
       "id": "adt-test-pipeline",
       "name": "Test Pipeline",
-      "description": "Full test suite improvement composite — audit health, prune dead tests, validate with mutation testing, capture rationale in ADR. Use after a major feature ship, before tightening coverage gates, or when the suite shows bloat, excessive skips, or slow runtime.",
+      "description": "Full test suite improvement composite, audit health, prune dead tests, validate with mutation testing, capture rationale in ADR. Use after a major feature ship, before tightening coverage gates, or when the suite shows bloat, excessive skips, or slow runtime.",
       "tags": [
         "skill-md",
         "composite",
@@ -3480,7 +3480,7 @@
       "kind": "skill",
       "id": "adt-token-audit",
       "name": "Token Audit",
-      "description": "Audit historical Claude Code token usage from JSONL session files — shows total spend, cache hit rates, top costly sessions, weekly trends, and where tokens are going. Run after heavy sessions or weekly to measure optimization impact.",
+      "description": "Audit historical Claude Code token usage from JSONL session files, shows total spend, cache hit rates, top costly sessions, weekly trends, and where tokens are going. Run after heavy sessions or weekly to measure optimization impact.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3501,7 +3501,7 @@
       "kind": "skill",
       "id": "adt-unstick-pr",
       "name": "Unstick PR",
-      "description": "Recover a PR whose head SHA disagrees with its branch ref (webhook desync). Force-push and close+reopen rarely fix it — recreate the PR.",
+      "description": "Recover a PR whose head SHA disagrees with its branch ref (webhook desync). Force-push and close+reopen rarely fix it, recreate the PR.",
       "tags": [
         "skill-md",
         "forgekit",
@@ -3575,7 +3575,7 @@
       "kind": "skill",
       "id": "agent-development",
       "name": "Agent Development",
-      "description": "Guidance for authoring Claude Code subagents — frontmatter fields, when to set a description, examples, tools, colors, triggering conditions, and best practices for autonomous-agent design.",
+      "description": "Guidance for authoring Claude Code subagents, frontmatter fields, when to set a description, examples, tools, colors, triggering conditions, and best practices for autonomous-agent design.",
       "tags": [
         "skill-md",
         "claude-code",
@@ -3632,7 +3632,7 @@
       "kind": "skill",
       "id": "branch-hygiene",
       "name": "Branch Hygiene",
-      "description": "Composite skill — one-pass cleanup of stale local branches, dead worktrees, merged branches, and abandoned remote PR branches. Chains `git fetch --prune` → clean_gone → worktree prune → delete merged-to-main/release branches → delete remote PR branches whose PRs merged >7 days ago. Use instead of running clean_gone alone; that only catches half the rot.",
+      "description": "Composite skill, one-pass cleanup of stale local branches, dead worktrees, merged branches, and abandoned remote PR branches. Chains `git fetch --prune` → clean_gone → worktree prune → delete merged-to-main/release branches → delete remote PR branches whose PRs merged >7 days ago. Use instead of running clean_gone alone; that only catches half the rot.",
       "tags": [
         "skill-md",
         "composite",
@@ -3691,7 +3691,7 @@
       "kind": "skill",
       "id": "command-development",
       "name": "Command Development",
-      "description": "Guidance for creating Claude Code slash commands — YAML frontmatter, dynamic arguments, bash execution, file references, interactive AskUserQuestion patterns, and best practices for organizing custom commands.",
+      "description": "Guidance for creating Claude Code slash commands, YAML frontmatter, dynamic arguments, bash execution, file references, interactive AskUserQuestion patterns, and best practices for organizing custom commands.",
       "tags": [
         "skill-md",
         "claude-code",
@@ -3747,7 +3747,7 @@
       "kind": "skill",
       "id": "debug",
       "name": "Debug",
-      "description": "Systematic root-cause analysis for bugs, errors, and unexpected behavior. Prompts the agent to gather evidence, form competing hypotheses, and rule them out one at a time before proposing a fix — instead of pattern-matching to the most recent similar issue. Triggers on phrases like 'why is this failing', 'investigate', 'root cause', 'ultradebug'.",
+      "description": "Systematic root-cause analysis for bugs, errors, and unexpected behavior. Prompts the agent to gather evidence, form competing hypotheses, and rule them out one at a time before proposing a fix, instead of pattern-matching to the most recent similar issue. Triggers on phrases like 'why is this failing', 'investigate', 'root cause', 'ultradebug'.",
       "tags": [
         "skill-md",
         "core",
@@ -3764,7 +3764,7 @@
       "kind": "skill",
       "id": "first-pr",
       "name": "First PR",
-      "description": "Composite skill — land a safe first PR in an unfamiliar repo without rediscovery loops or guessing at conventions. Chains onboard-new-repo (architecture + scripts + CI scan) → context-pack (relevant files + standards + ADRs) → scope-and-execute (narrow the task) → test-driven-development (failing test first) → pr-to-release (open the PR). Use the first time you contribute to a repo.",
+      "description": "Composite skill, land a safe first PR in an unfamiliar repo without rediscovery loops or guessing at conventions. Chains onboard-new-repo (architecture + scripts + CI scan) → context-pack (relevant files + standards + ADRs) → scope-and-execute (narrow the task) → test-driven-development (failing test first) → pr-to-release (open the PR). Use the first time you contribute to a repo.",
       "tags": [
         "skill-md",
         "composite",
@@ -3855,7 +3855,7 @@
       "kind": "skill",
       "id": "hook-development",
       "name": "Hook Development",
-      "description": "Guidance for creating Claude Code plugin hooks — PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart, SessionEnd, UserPromptSubmit, PreCompact, Notification events. Covers ${CLAUDE_PLUGIN_ROOT}, prompt-based hooks API, validation patterns, and blocking dangerous commands.",
+      "description": "Guidance for creating Claude Code plugin hooks, PreToolUse, PostToolUse, Stop, SubagentStop, SessionStart, SessionEnd, UserPromptSubmit, PreCompact, Notification events. Covers ${CLAUDE_PLUGIN_ROOT}, prompt-based hooks API, validation patterns, and blocking dangerous commands.",
       "tags": [
         "skill-md",
         "claude-code",
@@ -3891,7 +3891,7 @@
       "kind": "skill",
       "id": "hotfix",
       "name": "Hotfix",
-      "description": "Composite skill — emergency bypass of the release branch when production is broken and waiting for the next release-cut is not viable. Chains incident scoping → branch from main → minimal fix → pr-merge-readiness → merge → patch-tag → deploy → cherry-pick to release → post-deploy verify (sentry + ci-watch). Use ONLY for production-impacting breakage; routine fixes belong in /pr-to-release.",
+      "description": "Composite skill, emergency bypass of the release branch when production is broken and waiting for the next release-cut is not viable. Chains incident scoping → branch from main → minimal fix → pr-merge-readiness → merge → patch-tag → deploy → cherry-pick to release → post-deploy verify (sentry + ci-watch). Use ONLY for production-impacting breakage; routine fixes belong in /pr-to-release.",
       "tags": [
         "skill-md",
         "composite",
@@ -3910,7 +3910,7 @@
       "kind": "skill",
       "id": "incident-followup",
       "name": "Incident Followup",
-      "description": "Composite skill — runs the postmortem chain after any production incident (hotfix, rollback, or prod outage). Chains adt-research → adr-write → generate-tests → security-sweep (conditional) → knowledge-loop → handoff. Stops the silent-postmortem failure mode where a hotfix ships and the lessons evaporate. Fires after /hotfix Phase 10 or when user says 'postmortem' / 'what did we learn'.",
+      "description": "Composite skill, runs the postmortem chain after any production incident (hotfix, rollback, or prod outage). Chains adt-research → adr-write → generate-tests → security-sweep (conditional) → knowledge-loop → handoff. Stops the silent-postmortem failure mode where a hotfix ships and the lessons evaporate. Fires after /hotfix Phase 10 or when user says 'postmortem' / 'what did we learn'.",
       "tags": [
         "skill-md",
         "composite",
@@ -4044,7 +4044,7 @@
       "kind": "skill",
       "id": "release-cut",
       "name": "Release Cut",
-      "description": "Composite skill — promote the long-lived `release` branch to `main` and cut a single tagged version that batches every PR accumulated since the last tag. Chains pr-merge-readiness → version-bump → changelog-update → ship → stale-branch cleanup. Use instead of releasing every small fix individually so many small commits become one well-scoped release.",
+      "description": "Composite skill, promote the long-lived `release` branch to `main` and cut a single tagged version that batches every PR accumulated since the last tag. Chains pr-merge-readiness → version-bump → changelog-update → ship → stale-branch cleanup. Use instead of releasing every small fix individually so many small commits become one well-scoped release.",
       "tags": [
         "skill-md",
         "composite",
@@ -4062,7 +4062,7 @@
       "kind": "skill",
       "id": "repo-bootstrap",
       "name": "Repo Bootstrap",
-      "description": "Composite skill — configure a fresh or under-configured repo for the release-branch workflow in one pass. Creates the `release` branch on origin, seeds Keep-a-Changelog `CHANGELOG.md`, drops in `.claude/dep-sweep-config.json` + `.claude/branch-hygiene-config.json` + a `release-cadence.md` standard stub, opens a `chore/repo-bootstrap` PR to main. Without this, none of the release-branch composites can fire. Idempotent.",
+      "description": "Composite skill, configure a fresh or under-configured repo for the release-branch workflow in one pass. Creates the `release` branch on origin, seeds Keep-a-Changelog `CHANGELOG.md`, drops in `.claude/dep-sweep-config.json` + `.claude/branch-hygiene-config.json` + a `release-cadence.md` standard stub, opens a `chore/repo-bootstrap` PR to main. Without this, none of the release-branch composites can fire. Idempotent.",
       "tags": [
         "skill-md",
         "composite",
@@ -4244,7 +4244,7 @@
       "kind": "skill",
       "id": "xp",
       "name": "XP Navigator",
-      "description": "Drive Extreme Programming pair-development cycles — plan → test → implement → refactor → commit — with TDD discipline and role boundaries.",
+      "description": "Drive Extreme Programming pair-development cycles, plan → test → implement → refactor → commit, with TDD discipline and role boundaries.",
       "tags": [
         "skill-md",
         "forgekit",

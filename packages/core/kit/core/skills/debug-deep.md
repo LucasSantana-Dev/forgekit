@@ -1,6 +1,6 @@
 ---
 name: debug-deep
-description: Composite skill — full debugging workflow from "this is broken" to root cause and fix. Chains hypothesis-tree (root-cause candidates) → tracer agent (evidence walk) → error-monitoring query (production correlation if applicable) → ci-watch (regression check) → production-incident (if production-impacting). Use when a bug needs deep investigation, not just a quick fix.
+description: Composite skill, full debugging workflow from "this is broken" to root cause and fix. Chains hypothesis-tree (root-cause candidates) → tracer agent (evidence walk) → error-monitoring query (production correlation if applicable) → ci-watch (regression check) → production-incident (if production-impacting). Use when a bug needs deep investigation, not just a quick fix.
 triggers:
   - debug-deep
   - complex-bug-reports
@@ -25,17 +25,17 @@ with one chained skill that gathers evidence systematically.
 
 ## Workflow
 
-### Phase 1 — Hypothesis tree (always)
+### Phase 1, Hypothesis tree (always)
 Build a structured hypothesis tree with evidence-for/against columns per candidate.
-No fixes yet — just root-cause analysis. Rank by: most-likely cause, recent change
+No fixes yet, just root-cause analysis. Rank by: most-likely cause, recent change
 that could explain it, and any environmental-only reproductions.
 
-### Phase 2 — Evidence walk (always)
+### Phase 2, Evidence walk (always)
 Invoke `tracer` agent (via Agent tool, subagent_type=tracer) to walk the call paths
 and collect concrete evidence per hypothesis. Tracer ranks hypotheses by evidence
 weight and recommends next probes.
 
-### Phase 3 — Production correlation (if production-impacting)
+### Phase 3, Production correlation (if production-impacting)
 Query error monitoring (Sentry, Datadog, or the project's observability tool) for
 matching error signatures in the last 30 days. Look for:
 - Frequency trend (rising / steady / one-off)
@@ -45,27 +45,27 @@ matching error signatures in the last 30 days. Look for:
 If production data contradicts the hypothesis tree → loop back to Phase 1 with the
 new evidence.
 
-### Phase 4 — Regression check (always)
+### Phase 4, Regression check (always)
 Invoke `ci-watch` to find when the failure first appeared in CI history. Bisect to
 the introducing commit if linear history allows. Cross-reference with the hypothesis
 tree's "introduced when" entries.
 
-### Phase 5 — Fix (autonomous if hypothesis is high-confidence)
+### Phase 5, Fix (autonomous if hypothesis is high-confidence)
 Once the tree converges on one hypothesis with strong evidence:
 - For local-scope fixes: implement directly via Edit
 - For cross-module fixes: invoke `refactor-pipeline`
 - For production-impacting fixes: invoke `production-incident` to coordinate the fix
   with rollback plan, comms, and post-mortem
 
-### Phase 6 — Capture (always)
+### Phase 6, Capture (always)
 - Invoke `adr-write` if the bug revealed a structural issue worth recording
-- Add a regression test (don't skip — that's how the bug comes back)
+- Add a regression test (don't skip, that's how the bug comes back)
 - Invoke `knowledge-loop` to capture the debugging path for next time
 
 ## Reconciliation
 
 ```
-DEBUG DEEP — <bug summary>
+DEBUG DEEP, <bug summary>
   Phase 1 Hypotheses:    N candidates ranked
   Phase 2 Evidence:      <strongest hypothesis, confidence>
   Phase 3 Production:    <Sentry frequency, affected scope>

@@ -1,7 +1,7 @@
 {
   "id": "adt-context",
   "name": "Context",
-  "description": "Optimize context window usage — compact stale data, compress via summarization, preserve active state",
+  "description": "Optimize context window usage, compact stale data, compress via summarization, preserve active state",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -25,7 +25,7 @@
   "homepage": "https://github.com/LucasSantana-Dev/forgekit/tree/main/packages/core/kit/core/skills/context.md",
   "usage": {
     "use_when": "The agent session is approaching context limits, or you need to carry important state across many turns without re-reading files.",
-    "skip_when": "A short one-shot task — skip compaction overhead and just run the task.",
+    "skip_when": "A short one-shot task, skip compaction overhead and just run the task.",
     "prerequisites": [
       "Claude Code 0.15+ (or compatible agent with skill support)"
     ],
@@ -46,7 +46,7 @@
   "translations": {
     "pt-BR": {
       "name": "Context",
-      "description": "Otimize uso da janela de contexto — compacte dados obsoletos, comprima via summarização, remova ruído, prepare context antes de grandes tarefas."
+      "description": "Otimize uso da janela de contexto, compacte dados obsoletos, comprima via summarização, remova ruído, prepare context antes de grandes tarefas."
     }
   }
 }

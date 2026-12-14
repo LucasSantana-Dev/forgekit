@@ -5,14 +5,14 @@ description: Configure Warp terminal to share Claude Code's MCP servers and AI r
 
 # Warp AI Setup
 
-Warp supports MCP servers and AI rules but has no file-based global config — it mixes UI settings with file detection. This skill documents the exact toggles and files so our Claude tooling propagates to Warp AI.
+Warp supports MCP servers and AI rules but has no file-based global config, it mixes UI settings with file detection. This skill documents the exact toggles and files so our Claude tooling propagates to Warp AI.
 
 ## One-time UI toggles
 
-1. **Settings → AI → MCP Servers → "File-based MCP Servers"** — enable
+1. **Settings → AI → MCP Servers → "File-based MCP Servers"**, enable
    - Effect: Warp reads `~/.claude.json` (Claude Code format) and any project-root `.mcp.json`
-2. **Settings → AI → Agents** — verify default agent is set (otherwise `/agent` commands fail)
-3. **Warp Drive → Personal → Rules → Global** — optional: paste core identity rules (UI-only; no file mirror). Keep short; detailed rules live in project `AGENTS.md`.
+2. **Settings → AI → Agents**, verify default agent is set (otherwise `/agent` commands fail)
+3. **Warp Drive → Personal → Rules → Global**, optional: paste core identity rules (UI-only; no file mirror). Keep short; detailed rules live in project `AGENTS.md`.
 
 ## File-based rules (per-project)
 

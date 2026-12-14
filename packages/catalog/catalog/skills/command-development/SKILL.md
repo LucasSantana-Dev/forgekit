@@ -8,20 +8,20 @@ description: Use when creating, writing, or organizing slash commands. Covers fr
 **Critical: Commands are directives TO Claude, not messages TO the user.**
 
 ```markdown
-# CORRECT — instruction for Claude
+# CORRECT, instruction for Claude
 Review this code for SQL injection and XSS.
 Provide line numbers and severity.
 
-# INCORRECT — message to user
+# INCORRECT, message to user
 This command reviews your code for security.
 You'll get a detailed report.
 ```
 
 ## Locations
 
-- `.claude/commands/` — project-specific (team-shared)
-- `~/.claude/commands/` — personal (all projects)
-- `plugin-name/commands/` — plugin-bundled
+- `.claude/commands/`, project-specific (team-shared)
+- `~/.claude/commands/`, personal (all projects)
+- `plugin-name/commands/`, plugin-bundled
 
 Subdirectories create namespaces: `ci/build.md` → `/build (project:ci)`
 

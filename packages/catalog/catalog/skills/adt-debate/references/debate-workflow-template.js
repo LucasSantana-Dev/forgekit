@@ -1,4 +1,4 @@
-// Debate workflow template — fill in ARTIFACT, LENSES, and optionally OPENROUTER_MODELS,
+// Debate workflow template, fill in ARTIFACT, LENSES, and optionally OPENROUTER_MODELS,
 // then invoke via the Workflow tool (script: this file's contents, or scriptPath if saved).
 // Do not hand-roll a fresh debate script each time - copy this one and fill the three
 // blanks below. See ~/.claude/skills/debate/SKILL.md for the full method.

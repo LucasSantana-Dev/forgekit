@@ -1,6 +1,6 @@
 ---
 name: schedule
-description: Define and manage recurring automated agent runs — CI monitoring, dep updates, security scans. Use for cron jobs or to run every day or week.
+description: Define and manage recurring automated agent runs, CI monitoring, dep updates, security scans. Use for cron jobs or to run every day or week.
 triggers:
   - schedule
   - recurring
@@ -39,11 +39,11 @@ Define recurring agent tasks that run without manual triggering.
 
 ## Keywords
 
-- `on-pr` — run when a PR is created or updated
-- `on-push` — run on every push to the branch
-- `on-session-start` — run at the beginning of each agent session
-- `on-session-end` — run at the end of each session
-- `daily` / `weekly` / `monthly` — calendar schedules
+- `on-pr`, run when a PR is created or updated
+- `on-push`, run on every push to the branch
+- `on-session-start`, run at the beginning of each agent session
+- `on-session-end`, run at the end of each session
+- `daily` / `weekly` / `monthly`, calendar schedules
 
 ## Rules
 
@@ -51,4 +51,4 @@ Define recurring agent tasks that run without manual triggering.
 - Never schedule destructive actions (deploy, force push)
 - On failure: retry once, then log and continue
 - Scheduled results feed back into the next session via memory
-- Keep schedules minimal — 3-5 recurring tasks max
+- Keep schedules minimal, 3-5 recurring tasks max

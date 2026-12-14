@@ -1,7 +1,7 @@
 {
   "id": "adt-multi-agent",
   "name": "Multi Agent",
-  "description": "Orchestrate teams of specialized agents — DAG execution, task distribution, state sharing, failure recovery",
+  "description": "Orchestrate teams of specialized agents, DAG execution, task distribution, state sharing, failure recovery",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Multi Agent",
-      "description": "Orquestre times de agentes especializados — execução DAG, distribuição de tarefas, state management distribuído."
+      "description": "Orquestre times de agentes especializados, execução DAG, distribuição de tarefas, state management distribuído."
     }
   }
 }

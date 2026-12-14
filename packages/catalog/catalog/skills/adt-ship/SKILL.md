@@ -53,5 +53,5 @@ gh pr create --title "<type>: <description>" --body "..."
 
 - Never push directly to main
 - Never use `--no-verify` unless change is docs/config only
-- Stage specific files — not `git add .` blindly
+- Stage specific files, not `git add .` blindly
 - Delete local branch after merge

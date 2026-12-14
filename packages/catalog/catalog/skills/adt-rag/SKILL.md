@@ -1,6 +1,6 @@
 ---
 name: rag
-description: Build and debug Retrieval-Augmented Generation pipelines — chunking, embedding, retrieval, reranking. Covers RAG, semantic search, vector search, and document retrieval. Use for any RAG question, RAG pipeline or RAG debug.
+description: Build and debug Retrieval-Augmented Generation pipelines, chunking, embedding, retrieval, reranking. Covers RAG, semantic search, vector search, and document retrieval. Use for any RAG question, RAG pipeline or RAG debug.
 triggers:
   - rag
   - retrieval
@@ -12,7 +12,7 @@ triggers:
 
 # RAG
 
-Build production-ready Retrieval-Augmented Generation pipelines. Don't retrieve blindly — curate what reaches the model.
+Build production-ready Retrieval-Augmented Generation pipelines. Don't retrieve blindly, curate what reaches the model.
 
 ## Pipeline Stages
 
@@ -26,10 +26,10 @@ Choose based on document structure:
 
 | Strategy        | Use when                         | Chunk size                    |
 | --------------- | -------------------------------- | ----------------------------- |
-| Fixed-size      | Uniform docs (logs, transcripts) | 256–512 tokens, 10% overlap   |
+| Fixed-size      | Uniform docs (logs, transcripts) | 256-512 tokens, 10% overlap   |
 | Semantic        | Articles, manuals, code          | Split on headings/paragraphs  |
 | Hierarchical    | Nested content (books, wikis)    | Parent + child chunks         |
-| Sentence-window | QA over dense text               | 3–5 sentences, sliding window |
+| Sentence-window | QA over dense text               | 3-5 sentences, sliding window |
 
 Rules:
 
@@ -43,31 +43,31 @@ Rules:
 embed(chunk) → vector[dim]
 ```
 
-- Use the same model for indexing AND querying — mismatches break retrieval
+- Use the same model for indexing AND querying, mismatches break retrieval
 - Normalize vectors before indexing (cosine similarity requires unit vectors)
-- Re-embed when switching models — old vectors are incompatible
+- Re-embed when switching models, old vectors are incompatible
 
 Common models: `text-embedding-3-small`, `text-embedding-ada-002`, `all-MiniLM-L6-v2`
 
 ## 3. Retrieval
 
-**Dense retrieval** (semantic): cosine similarity over embeddings — good for paraphrase matching
-**Sparse retrieval** (BM25): keyword overlap — good for exact terms, names, codes
-**Hybrid**: combine both with RRF (Reciprocal Rank Fusion) — best for production
+**Dense retrieval** (semantic): cosine similarity over embeddings, good for paraphrase matching
+**Sparse retrieval** (BM25): keyword overlap, good for exact terms, names, codes
+**Hybrid**: combine both with RRF (Reciprocal Rank Fusion), best for production
 
 ```text
-Top-K candidates: start with K=20, rerank to top 3–5
+Top-K candidates: start with K=20, rerank to top 3-5
 ```
 
-**Query expansion**: generate 2–3 query variants before retrieval to improve coverage
+**Query expansion**: generate 2-3 query variants before retrieval to improve coverage
 
 ## 4. Reranking
 
-Never trust retrieval order alone — rerank before passing to LLM:
+Never trust retrieval order alone, rerank before passing to LLM:
 
-1. Cross-encoder reranker (e.g., `cross-encoder/ms-marco-MiniLM-L-6-v2`) — slow but accurate
-2. LLM reranker: ask the model to score relevance (1–5) for each candidate
-3. Reciprocal Rank Fusion: no reranker needed — combine multiple retrieval passes
+1. Cross-encoder reranker (e.g., `cross-encoder/ms-marco-MiniLM-L-6-v2`), slow but accurate
+2. LLM reranker: ask the model to score relevance (1-5) for each candidate
+3. Reciprocal Rank Fusion: no reranker needed, combine multiple retrieval passes
 
 ## 5. Context Augmentation
 
@@ -82,9 +82,9 @@ User: <original query>
 
 Rules:
 
-- Most relevant first — LLMs attend more to the beginning
+- Most relevant first, LLMs attend more to the beginning
 - Include source citations in chunks (`[Source: doc.pdf, p.12]`)
-- Set a hard token budget for context (e.g., 2000 tokens) — trim from the bottom
+- Set a hard token budget for context (e.g., 2000 tokens), trim from the bottom
 
 ## Debugging Checklist
 

@@ -1,6 +1,6 @@
 ---
 name: unstick-pr
-description: Recover a PR whose head SHA disagrees with its branch ref (webhook desync). Force-push and close+reopen rarely fix it — recreate the PR. Use when a PR is conflicting but local is clean.
+description: Recover a PR whose head SHA disagrees with its branch ref (webhook desync). Force-push and close+reopen rarely fix it, recreate the PR. Use when a PR is conflicting but local is clean.
 triggers:
   - unstick pr
   - webhook desync
@@ -21,7 +21,7 @@ PR=N; REPO=owner/repo
 HEAD_BRANCH=$(gh pr view $PR -R $REPO --json headRefName -q .headRefName)
 BASE_BRANCH=$(gh pr view $PR -R $REPO --json baseRefName -q .baseRefName)
 
-# 1. Diagnose — confirm desync
+# 1. Diagnose, confirm desync
 PR_HEAD=$(gh pr view $PR -R $REPO --json headRefOid -q .headRefOid)
 BR_HEAD=$(git ls-remote origin "refs/heads/$HEAD_BRANCH" | cut -f1)
 [ "$PR_HEAD" = "$BR_HEAD" ] && { echo "ABORT: not a desync"; exit 1; }
@@ -32,7 +32,7 @@ TITLE=$(gh pr view $PR -R $REPO --json title -q .title)
 BODY=$(gh pr view $PR -R $REPO --json body -q .body)
 
 # 3. Close old PR with note
-gh pr close $PR -R $REPO -c "Closing — webhook desync on head SHA. Recreating as fresh PR from same branch."
+gh pr close $PR -R $REPO -c "Closing, webhook desync on head SHA. Recreating as fresh PR from same branch."
 
 # 4. Open fresh PR
 gh pr create -R $REPO \
@@ -49,8 +49,8 @@ gh pr create -R $REPO \
 
 ## When NOT to use
 
-- PR has CodeRabbit / reviewer threads you'd lose — comment first, ask reviewer to re-review
-- PR has approval you need to preserve — closing loses approval state; the trade-off is usually still worth it but call it out
+- PR has CodeRabbit / reviewer threads you'd lose, comment first, ask reviewer to re-review
+- PR has approval you need to preserve, closing loses approval state; the trade-off is usually still worth it but call it out
 
 ## Anti-pattern
 

@@ -15,7 +15,7 @@ Run all quality gates. Do not commit or PR until all pass.
 
 ## Before running
 
-State-check: if the most recent CI run against the same commit SHA is already fully green on all required gates, log "already verified at <SHA> — skipping" and stop.
+State-check: if the most recent CI run against the same commit SHA is already fully green on all required gates, log "already verified at <SHA>, skipping" and stop.
 
 ## Gates (run in order)
 
@@ -28,7 +28,7 @@ npm run build        # confirm no build errors
 
 ## Rules
 
-- Fix lint errors before moving on — don't suppress
+- Fix lint errors before moving on, don't suppress
 - If tests fail, determine root cause before changing the test
 - Coverage below threshold = a problem to fix, not a number to ignore
 - Security: `npm audit --audit-level=high` for any dependency changes
@@ -38,11 +38,11 @@ npm run build        # confirm no build errors
 Signal-first: verdict on the first line, then only gates with findings.
 
 ```
-PASS — all required gates green
+PASS, all required gates green
   Skipped: security (no dep changes)
 
-FAIL — 1 gate failed
-  ✗ tests — 3 failures (see log)
+FAIL, 1 gate failed
+  ✗ tests, 3 failures (see log)
   ✓ lint
   ✓ type-check
   ✓ build

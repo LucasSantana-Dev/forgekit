@@ -78,7 +78,7 @@ After a full build or an `--update` that **changed graph structure** (node count
 BRAIN="${DEV_ROOT:-$HOME/dev}/knowledge-brain"
 # Mount guard (standards/knowledge-brain.md §1): vault is on the external drive.
 if ! mount | grep -q "${DEV_ROOT:-$HOME/dev}" || [ ! -d "$BRAIN/.git" ]; then
-  echo "Graph snapshot: skipped — External drive not mounted (knowledge-brain unreachable)"
+  echo "Graph snapshot: skipped, External drive not mounted (knowledge-brain unreachable)"
 elif [ -f graphify-out/graph.json ]; then
   PROJECT=$(basename "$(git rev-parse --show-toplevel 2>/dev/null || pwd)")
   mkdir -p "$BRAIN/graphs/$PROJECT"
@@ -89,7 +89,7 @@ elif [ -f graphify-out/graph.json ]; then
     git -C "$BRAIN" commit -q -m "chore: refresh $PROJECT graph snapshot" && git -C "$BRAIN" push -q
     echo "Graph snapshot pushed: graphs/$PROJECT/graph.json"
   else
-    echo "Graph snapshot unchanged — skipping push"
+    echo "Graph snapshot unchanged, skipping push"
   fi
 fi
 ```

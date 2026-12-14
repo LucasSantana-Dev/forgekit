@@ -1,7 +1,7 @@
 {
   "id": "adt-ship-it",
   "name": "Ship It",
-  "description": "Composite skill — take a merged PR all the way to production. Chains version-bump → changelog-update → ship (tag + release) → deployment-automation or vercel-deploy / cloudflare-deploy / prod-rebuild → post-deploy verify (sentry + ci-watch). Distinct from merge-confidently which stops at merge; this one ends with \"live in prod, verified, no incidents.\"",
+  "description": "Composite skill, take a merged PR all the way to production. Chains version-bump → changelog-update → ship (tag + release) → deployment-automation or vercel-deploy / cloudflare-deploy / prod-rebuild → post-deploy verify (sentry + ci-watch). Distinct from merge-confidently which stops at merge; this one ends with \"live in prod, verified, no incidents.\"",
   "version": "0.2.0",
   "tags": [
     "skill-md",
@@ -27,7 +27,7 @@
   "translations": {
     "pt-BR": {
       "name": "Ship It",
-      "description": "Skill composta — leva um PR mergeado até produção. Encadeia version-bump → changelog-update → ship (tag + release) → deployer correto → verify pós-deploy. Pareia com merge-confidently (que termina no merge)."
+      "description": "Skill composta, leva um PR mergeado até produção. Encadeia version-bump → changelog-update → ship (tag + release) → deployer correto → verify pós-deploy. Pareia com merge-confidently (que termina no merge)."
     }
   }
 }

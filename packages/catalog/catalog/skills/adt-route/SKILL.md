@@ -24,12 +24,12 @@ Eliminate ambiguity when a task could fit multiple skills or agents. Route makes
 
 ## Decision Protocol
 
-1. **Parse intent** — Extract primary verb (implement, fix, refactor, test, deploy, document, review) and object (code, config, feature, test, docs, infra).
-2. **Check skill inventory** — Query `~/.claude/skills/` dirs + `/packages/core/kit/core/skills/` for matching trigger keywords.
-3. **Score matches** — Confidence based on trigger word overlap + description relevance.
-4. **High confidence (≥0.85)** — Fire the skill immediately, no additional input.
-5. **Medium confidence (0.65–0.84)** — Run `recall` to pull context, then decide.
-6. **Low confidence (<0.65)** — Ask user for clarification or suggest top 3 candidates.
+1. **Parse intent**, Extract primary verb (implement, fix, refactor, test, deploy, document, review) and object (code, config, feature, test, docs, infra).
+2. **Check skill inventory**, Query `~/.claude/skills/` dirs + `/packages/core/kit/core/skills/` for matching trigger keywords.
+3. **Score matches**, Confidence based on trigger word overlap + description relevance.
+4. **High confidence (≥0.85)**, Fire the skill immediately, no additional input.
+5. **Medium confidence (0.65-0.84)**, Run `recall` to pull context, then decide.
+6. **Low confidence (<0.65)**, Ask user for clarification or suggest top 3 candidates.
 
 ## Output
 

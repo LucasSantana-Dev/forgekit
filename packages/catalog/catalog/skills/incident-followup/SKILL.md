@@ -1,6 +1,6 @@
 ---
 name: incident-followup
-description: 'Composite skill — runs the postmortem chain after any production incident (`/hotfix`, rollback, or prod outage acknowledged). Chains adt-research (root-cause learning) → adr-write (decision capture) → generate-tests (regression test) → security-sweep (conditional, only if root cause is auth/input/secret-related) → knowledge-loop (memory + RAG curation) → handoff. Stops the silent-postmortem failure mode where a hotfix ships and the lessons evaporate. Auto-queues after `/hotfix` Phase 10 completes; also fires when user says "postmortem", "what did we learn", "write up the incident". Run post rollback.'
+description: 'Composite skill, runs the postmortem chain after any production incident (`/hotfix`, rollback, or prod outage acknowledged). Chains adt-research (root-cause learning) → adr-write (decision capture) → generate-tests (regression test) → security-sweep (conditional, only if root cause is auth/input/secret-related) → knowledge-loop (memory + RAG curation) → handoff. Stops the silent-postmortem failure mode where a hotfix ships and the lessons evaporate. Auto-queues after `/hotfix` Phase 10 completes; also fires when user says "postmortem", "what did we learn", "write up the incident". Run post rollback.'
 user-invocable: true
 auto-invoke: '"postmortem", "incident review", "what did we learn from", "write up the incident", post-hotfix Phase 10, post-rollback'
 metadata:
@@ -26,37 +26,36 @@ chain non-skippable.
   "we just bumped the ignore threshold" anti-pattern)
 
 If less than 6 hours have passed since the incident and the user is still in
-mitigation mode, defer this composite — print a one-line reminder and exit:
+mitigation mode, defer this composite, print a one-line reminder and exit:
 `incident-followup queued: re-run after the bleed has fully stopped`.
 
 ## Workflow
 
-### Phase 1 — Scope the incident (always)
+### Phase 1, Scope the incident (always)
 
 Gather, in this order:
 - The triggering artifact: `/hotfix` PR URL, revert SHA, or Sentry issue URL
 - Timeline: when it started, when detected, when mitigated (rough is fine)
 - Blast radius: % of users / requests / regions affected (best estimate)
 - The exact commit that introduced the regression, if known (use `git log -S` or
-  `git bisect` only if cheap; otherwise mark as "unknown — see ADR")
+  `git bisect` only if cheap; otherwise mark as "unknown, see ADR")
 
 Capture into a scratch incident packet at `.claude/incidents/<date>-<slug>.md`
 (create directory if missing). This packet is the input for the next phases.
 
-### Phase 2 — Root-cause research (adt-research)
+### Phase 2, Root-cause research (adt-research)
 
-Invoke `adt-research` with the failure mode as the query. Goal: find prior art —
-has this class of bug happened before in this repo or any of the user's tracked
+Invoke `adt-research` with the failure mode as the query. Goal: find prior art, has this class of bug happened before in this repo or any of the user's tracked
 repos? Look for:
 - Similar Sentry signatures in the last 12 months
 - Past ADRs naming the same component
 - Past skill outputs / handoffs that warned about this surface
 
 If `adt-research` returns weak hits (cosine < 0.40 on the strongest match),
-note it in the incident packet — the lack of prior art is itself a signal that
+note it in the incident packet, the lack of prior art is itself a signal that
 no one was watching this surface.
 
-### Phase 3 — Decision capture (adr-write)
+### Phase 3, Decision capture (adr-write)
 
 Invoke `adr-write`. The ADR must answer:
 - What happened (1 paragraph, blame-free)
@@ -67,7 +66,7 @@ Invoke `adr-write`. The ADR must answer:
 Place the ADR under the repo's `docs/adr/` or `.agents/adr/` (whichever already
 exists; if neither, create `docs/adr/`). Number it sequentially.
 
-### Phase 4 — Regression test (generate-tests)
+### Phase 4, Regression test (generate-tests)
 
 Invoke `generate-tests` scoped to the regressing code path. Requirements:
 - The test must fail against the pre-hotfix HEAD (verify by checking out parent
@@ -81,7 +80,7 @@ If a suitable test already exists in the hotfix PR, skip generation but verify
 the pre-hotfix-fail / post-hotfix-pass property holds. Note the verification
 in the incident packet.
 
-### Phase 5 — Security sweep (conditional)
+### Phase 5, Security sweep (conditional)
 
 Run `security-sweep` ONLY IF the root cause involved one of:
 - Authentication, authorization, session handling
@@ -94,7 +93,7 @@ Skip and record `security-sweep skipped: root cause is <category>` if the
 incident was, e.g., a config drift, race condition in app logic, or external
 service outage.
 
-### Phase 6 — Knowledge capture (knowledge-loop)
+### Phase 6, Knowledge capture (knowledge-loop)
 
 Invoke `knowledge-loop` to:
 - Write a project-scoped memory: `incident-<slug>.md` with `type: project`,
@@ -102,7 +101,7 @@ Invoke `knowledge-loop` to:
 - Update the repo's RAG index so future `recall` queries surface the ADR + test
 - If the memory `gotchas.md` standard exists for this repo, append a one-liner
 
-### Phase 7 — Handoff (always)
+### Phase 7, Handoff (always)
 
 Invoke `handoff` with the incident packet path + ADR path + test path + memory
 path bundled into the next-action block. This guarantees the next session can
@@ -112,7 +111,7 @@ pending.
 ## Reconciliation block (mandatory output)
 
 ```
-INCIDENT FOLLOWUP — <incident-slug>
+INCIDENT FOLLOWUP, <incident-slug>
   Scope:        <packet path>
   Prior art:    <n hits, top cosine, or "no prior art found">
   ADR:          <path> (decision: <one-line>)
@@ -124,19 +123,19 @@ INCIDENT FOLLOWUP — <incident-slug>
 ```
 
 If any phase failed or was deferred, mark it explicitly (`(deferred: <reason>)`
-or `(failed: <reason>)`). Never silently skip — the contract is that every
+or `(failed: <reason>)`). Never silently skip, the contract is that every
 phase reports.
 
 ## Stop conditions
 
 - If Phase 4 cannot produce a failing-before-fix test (e.g., the regression is
   in a path that cannot be unit-tested), surface this as `Regression: NOT
-  POSSIBLE — needs manual <integration / e2e / chaos> test` and continue. Do
+  POSSIBLE, needs manual <integration / e2e / chaos> test` and continue. Do
   not block the chain; flag for the next session.
 - If `adt-research` is unavailable (no RAG index for this repo), substitute
   with `grep -r` over recent commit messages + open issues, and note the
   fallback in the reconciliation block.
-- Refuse to run if Phase 1 cannot identify a triggering artifact — there is
+- Refuse to run if Phase 1 cannot identify a triggering artifact, there is
   nothing to be postmortem-of without it.
 
 ## Negative rules
@@ -145,5 +144,5 @@ phase reports.
   failure as a system/process gap.
 - Do NOT skip Phase 4 because "the fix is obvious". The regression test is the
   durable artifact; the fix code drifts.
-- Do NOT mark the composite complete without a handoff — open watches are real
+- Do NOT mark the composite complete without a handoff, open watches are real
   and need to survive session boundaries.

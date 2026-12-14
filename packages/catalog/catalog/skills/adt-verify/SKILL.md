@@ -24,7 +24,7 @@ npm run build        # confirm no build errors
 
 ## Rules
 
-- Fix lint errors before moving on — don't suppress
+- Fix lint errors before moving on, don't suppress
 - If tests fail, determine root cause before changing the test
 - Coverage below threshold = a problem to fix, not a number to ignore
 - Security: `npm audit --audit-level=high` for any dependency changes
@@ -33,8 +33,8 @@ npm run build        # confirm no build errors
 
 Report status for each gate:
 ```text
-✓ lint        — passed
-✓ type-check  — passed
-✓ tests       — 142 passed, 87% coverage
-✓ build       — succeeded
+✓ lint, passed
+✓ type-check, passed
+✓ tests, 142 passed, 87% coverage
+✓ build, succeeded
 ```

@@ -44,7 +44,7 @@ grep -c "^\`\`\`" README.md README.pt-BR.md  # code block openers
 
 ## Workflow
 
-### Scenario A — EN-primary repo (e.g. `ai-dev-toolkit`)
+### Scenario A, EN-primary repo (e.g. `ai-dev-toolkit`)
 
 1. Read current `README.md` and `README.pt-BR.md`.
 2. If line-count parity is broken or new sections exist in EN but not PT, dispatch a translation subagent (see prompt template below).
@@ -56,10 +56,10 @@ grep -c "^\`\`\`" README.md README.pt-BR.md  # code block openers
    ```
 4. Commit as `docs(readme): sync PT translation with EN`.
 
-### Scenario B — PT-primary repo (e.g. `ai-dev-toolkit-pt-br`)
+### Scenario B, PT-primary repo (e.g. `ai-dev-toolkit-pt-br`)
 
 1. Pull canonical EN README from the EN repo; treat as source of truth.
-2. PT repo's `README.md` **is** the PT version — mirror structure from canonical EN.
+2. PT repo's `README.md` **is** the PT version, mirror structure from canonical EN.
 3. Language-switch header uses absolute URL for the EN link:
    ```
    [English](https://github.com/<org>/<en-repo>) | [Português](README.md)
@@ -69,7 +69,7 @@ grep -c "^\`\`\`" README.md README.pt-BR.md  # code block openers
 4. If repo currently has a redundant `README.pt-BR.md` (duplicate of `README.md`), `git rm` it.
 5. Commit as `docs: parity with <canonical-repo> README`.
 
-### Scenario C — repo pair (EN canonical ↔ PT fork)
+### Scenario C, repo pair (EN canonical ↔ PT fork)
 
 Do both A and B in one session. Use git worktrees so the two commits land on separate feature branches, one PR per repo.
 
@@ -104,9 +104,9 @@ All three must carry the language-switch header. Parity is ratcheted by running 
 ## Non-goals
 
 - This skill does **not** translate entire `docs/` trees automatically. Use a separate translation pipeline for `docs/guides/` etc. This skill is scoped to README parity.
-- It does not lint prose quality or fix typos in existing translations — it only enforces structural + code-block parity.
+- It does not lint prose quality or fix typos in existing translations, it only enforces structural + code-block parity.
 
 ## Related
 
-- `spec-new` — for larger content additions that warrant a spec record.
-- `aggregate-roadmap` — for propagating roadmap state across repo pairs.
+- `spec-new`, for larger content additions that warrant a spec record.
+- `aggregate-roadmap`, for propagating roadmap state across repo pairs.

@@ -44,8 +44,8 @@ Hooks are event-driven scripts that validate operations, enforce policies, and a
 
 ## Exit Codes
 
-- **0** — Success; stdout in transcript
-- **2** — Block; stderr to Claude (halt)
+- **0**, Success; stdout in transcript
+- **2**, Block; stderr to Claude (halt)
 
 Prompt hooks return JSON: `{decision: approve|block|ask}`
 
@@ -87,7 +87,7 @@ echo '{"decision":"approve"}'
 - Use `${CLAUDE_PLUGIN_ROOT}` for portability
 - Set timeouts: command 60s, prompt 30s
 - Validate all inputs
-- Hooks load at session start — restart to apply changes
+- Hooks load at session start, restart to apply changes
 
 ---
 

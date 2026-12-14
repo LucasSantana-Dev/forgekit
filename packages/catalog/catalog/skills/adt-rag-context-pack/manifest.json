@@ -29,7 +29,7 @@
   "translations": {
     "pt-BR": {
       "name": "RAG Context Pack",
-      "description": "Prepare um context bundle RAG — embeddings, ranked retrieval, paráfrases, citações."
+      "description": "Prepare um context bundle RAG, embeddings, ranked retrieval, paráfrases, citações."
     }
   }
 }

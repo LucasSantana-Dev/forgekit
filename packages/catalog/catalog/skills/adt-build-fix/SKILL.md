@@ -34,14 +34,14 @@ Detects and runs one of: `npm run build`, `make`, `tsc --noEmit`, `cargo build`,
 ## Output Format
 
 ```
-[SEVERITY] file.ts:line — <message> — suggested fix
+[SEVERITY] file.ts:line, <message>, suggested fix
 ```
 
 Examples:
 ```
-[error] src/auth.ts:42 — Cannot find name 'encrypt' — add import: import { encrypt } from '@lib/crypto'
-[error] src/types.ts:8 — Type 'User' is not assignable to 'Admin' — use type assertion: as Admin
-[error] go.mod — Package not found — run: go get github.com/user/pkg
+[error] src/auth.ts:42, Cannot find name 'encrypt', add import: import { encrypt } from '@lib/crypto'
+[error] src/types.ts:8, Type 'User' is not assignable to 'Admin', use type assertion: as Admin
+[error] go.mod, Package not found, run: go get github.com/user/pkg
 ```
 
 ## Exit Conditions
@@ -56,5 +56,5 @@ Examples:
 
 - Local counterpart to `gh-fix-ci` (which triages GitHub Actions CI failures)
 - Focused on common patterns; complex errors require human inspection
-- No auto-fix applied — all suggestions are printed for review
+- No auto-fix applied, all suggestions are printed for review
 - Respects `.gitignore` and `node_modules/` (does not re-install)

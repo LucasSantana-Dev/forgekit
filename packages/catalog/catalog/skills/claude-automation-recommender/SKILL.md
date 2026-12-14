@@ -68,7 +68,7 @@ Based on analysis, generate recommendations across all categories:
 
 #### A. MCP Server Recommendations
 
-See [references/mcp-servers.md](references/mcp-servers.md) for detailed patterns.
+See references/mcp-servers.md for detailed patterns.
 
 | Codebase Signal | Recommended MCP Server |
 |-----------------|------------------------|
@@ -86,7 +86,7 @@ See [references/mcp-servers.md](references/mcp-servers.md) for detailed patterns
 
 #### B. Skills Recommendations
 
-See [references/skills-reference.md](references/skills-reference.md) for details.
+See references/skills-reference.md for details.
 
 Create skills in `.claude/skills/<name>/SKILL.md`. Some are also available via plugins:
 
@@ -113,7 +113,7 @@ Create skills in `.claude/skills/<name>/SKILL.md`. Some are also available via p
 
 #### C. Hooks Recommendations
 
-See [references/hooks-patterns.md](references/hooks-patterns.md) for configurations.
+See references/hooks-patterns.md for configurations.
 
 | Codebase Signal | Recommended Hook |
 |-----------------|------------------|
@@ -127,7 +127,7 @@ See [references/hooks-patterns.md](references/hooks-patterns.md) for configurati
 
 #### D. Subagent Recommendations
 
-See [references/subagent-templates.md](references/subagent-templates.md) for templates.
+See references/subagent-templates.md for templates.
 
 | Codebase Signal | Recommended Subagent |
 |-----------------|---------------------|
@@ -140,7 +140,7 @@ See [references/subagent-templates.md](references/subagent-templates.md) for tem
 
 #### E. Plugin Recommendations
 
-See [references/plugins-reference.md](references/plugins-reference.md) for available plugins.
+See references/plugins-reference.md for available plugins.
 
 | Codebase Signal | Recommended Plugin |
 |-----------------|-------------------|
@@ -222,7 +222,7 @@ disable-model-invocation: true  # for user-only
 
 ### When to Recommend Skills
 
-- Document generation (docx, xlsx, pptx, pdf — also in plugins)
+- Document generation (docx, xlsx, pptx, pdf, also in plugins)
 - Frequently repeated prompts or workflows
 - Project-specific tasks with arguments
 - Applying templates or scripts to tasks (skills can bundle supporting files)
@@ -230,9 +230,9 @@ disable-model-invocation: true  # for user-only
 - Workflows that should run in isolation (`context: fork`)
 
 **Invocation control:**
-- `disable-model-invocation: true` — User-only (for side effects: deploy, commit, send)
-- `user-invocable: false` — Claude-only (for background knowledge)
-- Default (omit both) — Both can invoke
+- `disable-model-invocation: true`, User-only (for side effects: deploy, commit, send)
+- `user-invocable: false`, Claude-only (for background knowledge)
+- Default (omit both), Both can invoke
 
 ### When to Recommend Hooks
 - Repetitive post-edit actions (formatting, linting)

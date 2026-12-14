@@ -1,7 +1,7 @@
 {
   "id": "adt-fix-the-suite",
   "name": "Fix The Suite",
-  "description": "Composite skill — diagnose, repair, and validate a test suite end-to-end. Chains test-health (diagnose) → config-drift-detect (gate compatibility) → test-cleanup (prune + add integration tests) → mutation-test (validate survivors) → adr-write (capture decisions) → docs-sync. Use when \"the test suite is bad\" or you've hit the test-cleanup-bails-at-the-gate failure mode.",
+  "description": "Composite skill, diagnose, repair, and validate a test suite end-to-end. Chains test-health (diagnose) → config-drift-detect (gate compatibility) → test-cleanup (prune + add integration tests) → mutation-test (validate survivors) → adr-write (capture decisions) → docs-sync. Use when \"the test suite is bad\" or you've hit the test-cleanup-bails-at-the-gate failure mode.",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -25,7 +25,7 @@
   "translations": {
     "pt-BR": {
       "name": "Fix the Suite",
-      "description": "Skill composta — diagnostica, repara e valida uma suíte de testes end-to-end. Encadeia test-health → config-drift-detect → test-cleanup → mutation-test → adr-write → docs-sync."
+      "description": "Skill composta, diagnostica, repara e valida uma suíte de testes end-to-end. Encadeia test-health → config-drift-detect → test-cleanup → mutation-test → adr-write → docs-sync."
     }
   }
 }

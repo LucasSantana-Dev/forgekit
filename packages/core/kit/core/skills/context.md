@@ -1,6 +1,6 @@
 ---
 name: context
-description: Optimize context window usage — compact stale data, compress via summarization, preserve active state. Use when the context is too large, the session is slow, or you need to free up context under context pressure.
+description: Optimize context window usage, compact stale data, compress via summarization, preserve active state. Use when the context is too large, the session is slow, or you need to free up context under context pressure.
 triggers:
   - optimize context
   - context too large
@@ -19,7 +19,7 @@ Keep the context window focused on what matters right now.
 - Session feels slow or responses degrade
 - Switching between unrelated tasks
 - After completing a major task and pivoting
-- Context approaching 60–70% capacity
+- Context approaching 60-70% capacity
 
 ## Compression Strategies
 
@@ -27,16 +27,16 @@ Choose based on how much to recover:
 
 | Strategy                                                        | Savings | Risk   |
 | --------------------------------------------------------------- | ------- | ------ |
-| **Prune** — drop tool outputs, resolved threads                 | 10–30%  | Low    |
-| **Summarize** — replace resolved subtasks with 3-bullet summary | 30–60%  | Low    |
-| **Checkpoint** — save state to file, fresh session              | 100%    | Medium |
+| **Prune**, drop tool outputs, resolved threads                 | 10-30%  | Low    |
+| **Summarize**, replace resolved subtasks with 3-bullet summary | 30-60%  | Low    |
+| **Checkpoint**, save state to file, fresh session              | 100%    | Medium |
 
 ### Summarize pattern
 
 Replace a completed subtask block with:
 
 ```markdown
-## [SUMMARIZED] Auth refactor — 2026-04-10
+## [SUMMARIZED] Auth refactor, 2026-04-10
 
 - Replaced JWT middleware with JWKS-based validation
 - 3 new tests; all green

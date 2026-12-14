@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# sync-ai-tools — mirror Claude Code AI tooling to Cursor, VSCode, Warp
+# sync-ai-tools, mirror Claude Code AI tooling to Cursor, VSCode, Warp
 set -euo pipefail
 
 CLAUDE_SKILLS="$HOME/.claude/skills"

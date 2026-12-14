@@ -27,11 +27,11 @@ Coordinate multiple agent sessions for parallel implementation, review, and synt
 
 ### Team Structure
 
-1. **Define independent workstreams** — Each track has owner, expected output, handoff condition, and dependencies.
-2. **Assign lead integrator** — One agent maintains the task board, resolves blockers, and synthesizes results.
-3. **Bounded prompts per agent** — Each agent gets files, constraints, and stop conditions.
-4. **Sync at dependency boundaries only** — Not continuously; sync when one track's output feeds another.
-5. **Validate together** — Recombine the work, rerun required validation, report integrated outcome.
+1. **Define independent workstreams**, Each track has owner, expected output, handoff condition, and dependencies.
+2. **Assign lead integrator**, One agent maintains the task board, resolves blockers, and synthesizes results.
+3. **Bounded prompts per agent**, Each agent gets files, constraints, and stop conditions.
+4. **Sync at dependency boundaries only**, Not continuously; sync when one track's output feeds another.
+5. **Validate together**, Recombine the work, rerun required validation, report integrated outcome.
 
 ### Workflow
 
@@ -52,7 +52,7 @@ Coordinate multiple agent sessions for parallel implementation, review, and synt
 
 ## Related Skills
 
-- `adt-orchestrate` — Composite orchestration skill for phased workflows
-- `adt-parallel-investigate` — Parallel investigation pattern for multi-agent research
-- `adt-route` — Route sub-agents to the right tier
-- `team-coordinator` — Alias for agent-teams
+- `adt-orchestrate`, Composite orchestration skill for phased workflows
+- `adt-parallel-investigate`, Parallel investigation pattern for multi-agent research
+- `adt-route`, Route sub-agents to the right tier
+- `team-coordinator`, Alias for agent-teams

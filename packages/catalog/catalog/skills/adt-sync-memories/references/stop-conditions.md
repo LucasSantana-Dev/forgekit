@@ -10,7 +10,7 @@ When to halt the skill and surface a blocker.
 
 **Action:** Surface immediately:
 ```
-BLOCKED: External drive not mounted — knowledge-brain vault unreachable.
+BLOCKED: External drive not mounted, knowledge-brain vault unreachable.
 Defer full sync or fall back to local .agents/memory/ capture only.
 ```
 
@@ -46,7 +46,7 @@ Skipping test count sync. If this is a test-driven project, fix suite first.
 Continuing with version + commit metadata only.
 ```
 
-**Escalation:** None required — version alone is useful. Flag in memory as "test data incomplete."
+**Escalation:** None required, version alone is useful. Flag in memory as "test data incomplete."
 
 ---
 
@@ -60,7 +60,7 @@ INFO: Serena not configured for this project.
 Skipping Serena memory update. Proceeding to local .agents/memory/ capture only.
 ```
 
-**Escalation:** None — local memory still captures state.
+**Escalation:** None, local memory still captures state.
 
 ---
 

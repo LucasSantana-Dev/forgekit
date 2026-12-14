@@ -149,7 +149,7 @@ ORDER BY avg_size;
 EOF
 ```
 
-Goal: Most chunks in the 200–800 range.
+Goal: Most chunks in the 200-800 range.
 
 ## Count chunks with missing metadata
 
@@ -196,7 +196,7 @@ If you find duplicates, note the paths and consider a full rebuild.
 
 | Attribute | Good | Bad |
 |-----------|------|-----|
-| Size | 200–800 chars | <80 or >2000 |
+| Size | 200-800 chars | <80 or >2000 |
 | Content | Coherent unit (paragraph, function, section) | Truncated mid-sentence or entire doc |
 | Metadata | path, start_line, end_line, source_type all set | Missing fields |
 | Language | Clear, keyword-rich | Noise, filler, or context-less |
@@ -218,6 +218,6 @@ If you find duplicates, note the paths and consider a full rebuild.
 
 ## See also
 
-- `adt-rag-coverage` — audit corpus distribution by type and repo
-- `adt-rag-quality` — find zero-hit queries and weak retrievals
-- `adt-rag-index-rebuild` — reindex after findings require changes
+- `adt-rag-coverage`, audit corpus distribution by type and repo
+- `adt-rag-quality`, find zero-hit queries and weak retrievals
+- `adt-rag-index-rebuild`, reindex after findings require changes

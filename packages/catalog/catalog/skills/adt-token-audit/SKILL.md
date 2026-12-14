@@ -1,6 +1,6 @@
 ---
 name: token-audit
-description: Audit historical Claude Code token usage from JSONL session files — shows total spend, cache hit rates, top costly sessions, weekly trends, and where tokens are going. Run after heavy sessions or weekly to measure optimization impact. Answers how many tokens a session used, how expensive was that session, session cost, and token usage report.
+description: Audit historical Claude Code token usage from JSONL session files, shows total spend, cache hit rates, top costly sessions, weekly trends, and where tokens are going. Run after heavy sessions or weekly to measure optimization impact. Answers how many tokens a session used, how expensive was that session, session cost, and token usage report.
 triggers:
   - token audit
   - token usage report
@@ -36,7 +36,7 @@ python3 ~/.claude/skills/token-audit/audit.py --json       # machine-readable
 ## What It Reports
 
 ```
-Token Audit — Last 30 days
+Token Audit, Last 30 days
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   Sessions:         247   Turns:            18,420
   Input tokens:     13K   Cache write:      19.6M
@@ -58,14 +58,14 @@ Token Audit — Last 30 days
 | Rate | Status | Action |
 |------|--------|--------|
 | < 40% | Cold starts dominating | Use `context-pack` before new tasks; avoid `/clear` mid-session |
-| 40–60% | Improvable | Compact at task boundaries, not mid-task |
+| 40-60% | Improvable | Compact at task boundaries, not mid-task |
 | ≥ 60% | Healthy | Continue current strategy |
 
 ## Cost Notes
 
 - Prices use Anthropic 2025/2026 API rates per model (Haiku / Sonnet / Opus)
 - Mixed-model sessions priced per-turn for accuracy
-- Values are estimates — actual billing may differ by plan
+- Values are estimates, actual billing may differ by plan
 
 ## Session End Summary
 

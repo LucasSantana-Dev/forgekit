@@ -34,7 +34,7 @@ Reports: load avg, swap %, top 10 CPU procs, top 10 RSS procs, zombie claude ses
 ## Common fixes (ranked by impact)
 
 ### 1. Kill zombie claude processes (biggest quick win)
-Stale CC sessions hold 400–700MB each. Find + kill anything older than 6 hours:
+Stale CC sessions hold 400-700MB each. Find + kill anything older than 6 hours:
 ```bash
 ps -axo pid,etime,rss,comm | awk '$4=="claude" && $2 ~ /-/ {print $1, $2, $3}'
 # Review output, then:
@@ -46,7 +46,7 @@ Restart via `claude --resume` if that terminal tab is still open.
 ```bash
 sudo purge   # needs password; reclaims cached/purgeable pages
 ```
-Use when swap >70%. Takes 2–5s. Safe — only drops reclaimable caches.
+Use when swap >70%. Takes 2-5s. Safe, only drops reclaimable caches.
 
 ### 3. Tune Node heap for CC
 Default V8 old-space is ~4GB. On a 24GB Mac running 2+ CC sessions, cap each:
@@ -67,7 +67,7 @@ launchctl unload -w ~/Library/LaunchAgents/<plist>
 ```
 
 ### 5. Spotlight pruning (CC source dirs)
-Developer directories don't need Spotlight indexing — saves mdworker CPU:
+Developer directories don't need Spotlight indexing, saves mdworker CPU:
 ```bash
 sudo mdutil -i off /Volumes/External\ HD/Desenvolvimento
 sudo mdutil -E /Volumes/External\ HD/Desenvolvimento   # erase existing index
@@ -75,18 +75,18 @@ sudo mdutil -E /Volumes/External\ HD/Desenvolvimento   # erase existing index
 
 ### 6. Close known high-idle-CPU offenders
 Check diagnose output. Usual suspects on this box:
-- **Bitwarden** (20–30% idle CPU — known Electron bug) — quit when not unlocking
-- **UTM / Virtualization.framework VM** — `osascript -e 'tell application "UTM" to quit'` then `kill <VM-XPC-pid>` if orphaned (parent=1). Frees 3–4 GB RAM.
+- **Bitwarden** (20-30% idle CPU, known Electron bug), quit when not unlocking
+- **UTM / Virtualization.framework VM**, `osascript -e 'tell application "UTM" to quit'` then `kill <VM-XPC-pid>` if orphaned (parent=1). Frees 3-4 GB RAM.
 - **OpenClaw** (no longer used on this machine): `launchctl unload -w ~/Library/LaunchAgents/ai.openclaw.*.plist` + `pkill -f openclaw`.
-- **Spotify / Discord / WhatsApp** — quit during heavy CC sessions
-- **Brave tabs** — each renderer ≈ 200–300MB, 49 procs ≈ 6.6GB total on this box.
+- **Spotify / Discord / WhatsApp**, quit during heavy CC sessions
+- **Brave tabs**, each renderer ≈ 200-300MB, 49 procs ≈ 6.6GB total on this box.
 
 ### 7. Brave Memory Saver (applied 2026-04-15)
 Prefs patched at `~/Library/Application Support/BraveSoftware/Brave-Browser/Default/Preferences`:
 - `performance_tuning.high_efficiency_mode.state = 2` (always on)
 - `tab_discarding.enabled = true`
 
-Requires a **Brave restart** to take effect. After restart, inactive tabs auto-suspend (~60–80% RAM reclaim on idle tabs without losing session).
+Requires a **Brave restart** to take effect. After restart, inactive tabs auto-suspend (~60-80% RAM reclaim on idle tabs without losing session).
 
 To reapply after profile reset: re-run the python snippet in `boost.sh` or:
 ```bash
@@ -108,7 +108,7 @@ First run fix #1 (zombies) + #2 (purge), recheck, then proceed.
 
 ## Don't do
 
-- Don't `kill -9` claude — it leaves orphaned MCP server processes that eat RAM.
+- Don't `kill -9` claude, it leaves orphaned MCP server processes that eat RAM.
 - Don't disable Spotlight system-wide (breaks Raycast, Alfred).
-- Don't `sudo purge` in a tight loop — once per hour max.
+- Don't `sudo purge` in a tight loop, once per hour max.
 - Don't set `--max-old-space-size` above 8192 on a 24GB Mac with VMs running.

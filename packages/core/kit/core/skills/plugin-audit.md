@@ -41,9 +41,9 @@ Everything else is surfaced with a `(candidate)` tag.
 Installed: 30  |  Available (post-filter): 8  |  Delta: 3
 
 Candidates to install:
-  - session-report    — structured end-of-session report
-  - hookify           — hook authoring assistant
-  - mcp-server-dev    — MCP server build patterns
+  - session-report, structured end-of-session report
+  - hookify, hook authoring assistant
+  - mcp-server-dev, MCP server build patterns
 
 Install plan:
   claude plugin install session-report@claude-plugins-official
@@ -57,6 +57,6 @@ Claude's `find-skills` skill searches the full ecosystem (90k+ skills) and is gr
 
 ## Related
 
-- `find-skills` — community-wide discovery
-- `skill-creator` — authoring new skills once installed
-- `skill-maintainer` — auditing installed skills (not plugins)
+- `find-skills`, community-wide discovery
+- `skill-creator`, authoring new skills once installed
+- `skill-maintainer`, auditing installed skills (not plugins)
