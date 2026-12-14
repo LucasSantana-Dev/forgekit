@@ -502,10 +502,10 @@ memory alone. Grouped by what you're hunting for; each site is single-purpose, s
 - [behance.net](http://behance.net/) — broad creative/visual work, not web-specific
 
 **Landing pages / SaaS**
-- [landing.love](http://landing.love/)
+- landing.love
 - [purelanding.page](http://purelanding.page/)
 - [saaslandingpage.com](http://saaslandingpage.com/)
-- [saaspo.com](http://saaspo.com/) — SaaS websites
+- saaspo.com — SaaS websites
 - [saasframe.io](http://saasframe.io/)
 - [lad-book.com](http://lad-book.com/) — land-book, landing-page inspiration
 
@@ -517,7 +517,7 @@ memory alone. Grouped by what you're hunting for; each site is single-purpose, s
 - [component.gallery](http://component.gallery/) — design systems, cross-company pattern comparison
 
 **Motion**
-- [appmotion.design](http://appmotion.design/)
+- appmotion.design
 - [60fps.design](http://60fps.design/)
 - [animejs.com](http://animejs.com/) — animation library, not a gallery
 
@@ -526,7 +526,7 @@ memory alone. Grouped by what you're hunting for; each site is single-purpose, s
 
 **Brand / identity**
 - [rebrand.gallery](http://rebrand.gallery/)
-- [dieline.com](http://dieline.com/) — packaging design
+- dieline.com — packaging design
 
 **Type**
 - [uncut.wtf](http://uncut.wtf/) — fonts
@@ -556,7 +556,7 @@ memory alone. Grouped by what you're hunting for; each site is single-purpose, s
 **Misc tools**
 - [designmd-store.com](http://designmd-store.com/) — templates
 - [dynapictures.com](http://dynapictures.com/) — dynamic image generation
-- [iloveenhance.com](http://iloveenhance.com/) — AI image enhance
+- iloveenhance.com — AI image enhance
 - cosmos — visual bookmarking/moodboard tool (verify current domain before citing)
 
 Use like §A anchors: pick 1-2 sites matching the brief's register, pull 2-3 concrete references, name what's

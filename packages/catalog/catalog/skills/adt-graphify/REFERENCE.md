@@ -3,20 +3,20 @@
 Complete step-by-step pipeline, Python blocks, subagent logic, and configuration details for the /graphify skill.
 
 ## Table of Contents
-- [Step 0: Clone GitHub Repos](#step-0--clone-github-repos)
-- [Step 1: Ensure graphify is Installed](#step-1--ensure-graphify-is-installed)
-- [Step 2: Detect Files](#step-2--detect-files)
-- [Step 2.5: Transcribe Audio/Video](#step-25--transcribe-audiovideo)
-- [Step 3: Extract Nodes and Edges](#step-3--extract-nodes-and-edges)
-- [Step 4: Build Graph and Cluster](#step-4--build-graph-and-cluster)
-- [Step 5: Generate Report and Viz](#step-5--generate-report-and-viz)
-- [Step 6: Write Outputs](#step-6--write-outputs)
-- [Part A: Subagent Dispatch Logic](#part-a--subagent-dispatch-logic)
-- [Part B: Cross-Repo Merge Patterns](#part-b--cross-repo-merge-patterns)
-- [Part C: Query and Explain Logic](#part-c--query-and-explain-logic)
-- [Whisper Configuration](#whisper-configuration)
-- [MCP Server Mode](#mcp-server-mode)
-- [Watch Mode](#watch-mode)
+- Step 0: Clone GitHub Repos
+- Step 1: Ensure graphify is Installed
+- Step 2: Detect Files
+- Step 2.5: Transcribe Audio/Video
+- Step 3: Extract Nodes and Edges
+- Step 4: Build Graph and Cluster
+- Step 5: Generate Report and Viz
+- Step 6: Write Outputs
+- Part A: Subagent Dispatch Logic
+- Part B: Cross-Repo Merge Patterns
+- Part C: Query and Explain Logic
+- Whisper Configuration
+- MCP Server Mode
+- Watch Mode
 
 ---
 
