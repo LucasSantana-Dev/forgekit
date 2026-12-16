@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.32.1] - 2026-12-16
+
 ### Changed
 
 - feat(catalog): `repaint` (adt-repaint, 0.3.0) Stitch MCP section now uses a secret-broker stdio entry (`tokenward exec STITCH_API_KEY -- npx -y @_davideast/stitch-mcp@<pinned-version> proxy`) instead of an HTTP entry with an API key header, with notes on allowlisting, pinning the third-party proxy and verifying with a read-only call.
