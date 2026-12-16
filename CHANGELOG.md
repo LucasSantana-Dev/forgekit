@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- feat(catalog): `repaint` (adt-repaint, 0.2.0) folds in the design-system token pipeline: `references/design-system-pipeline.md` (DTCG tokens, Style Dictionary v4 build, governance checklist, Stitch MCP flow, shadcn + CVA mapping), `scripts/validate-tokens.mjs` with a `node --test` file, a Phase 2 pointer, DTCG/Style Dictionary/Stitch trigger phrases, and three evals (34 total).
+
 ## [0.32.0] - 2026-12-14
 
 ### Added
