@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- feat(catalog): `repaint` (adt-repaint, 0.3.0) Stitch MCP section now uses a secret-broker stdio entry (`tokenward exec STITCH_API_KEY -- npx -y @_davideast/stitch-mcp@<pinned-version> proxy`) instead of an HTTP entry with an API key header, with notes on allowlisting, pinning the third-party proxy and verifying with a read-only call.
 - feat(catalog): `repaint` (adt-repaint, 0.2.0) folds in the design-system token pipeline: `references/design-system-pipeline.md` (DTCG tokens, Style Dictionary v4 build, governance checklist, Stitch MCP flow, shadcn + CVA mapping), `scripts/validate-tokens.mjs` with a `node --test` file, a Phase 2 pointer, DTCG/Style Dictionary/Stitch trigger phrases, and three evals (34 total).
 
 ## [0.32.0] - 2026-12-14
