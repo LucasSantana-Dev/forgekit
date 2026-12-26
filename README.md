@@ -79,6 +79,8 @@ Discover individual building blocks in ForgeKit. For a portable, versioned codin
 
 For source-cited local memory and code retrieval, configure [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) with your own sources. The [rag-index catalog entry](https://forgekit.lucassantana.tech/servers/rag-index/) retains its stable ID, but now points to the maintained `sqlrecall-mcp` server. These are independent projects: ForgeKit does not bundle or start sqlrecall automatically.
 
+Try the [opt-in offline ecosystem smoke demo](examples/ecosystem-smoke/README.md) with trusted local snapshots and a synthetic corpus.
+
 ---
 
 ## Guides
