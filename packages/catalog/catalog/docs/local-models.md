@@ -195,5 +195,5 @@ find one that's solid, open a PR adding it to
 
 ## See also
 
-- [Local models adoption guide](/docs/guides/local-models.md) — a
+- [Local models adoption guide](../../../../docs/guides/local-models.md) — a
   practical walkthrough with concrete install steps.

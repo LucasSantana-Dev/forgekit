@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## Unreleased
 
 ### Added
 
@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **`TOOLKIT_VERSION` bumped `0.14.0` → `0.17.0`** — picks up `v0.15.0` (agent sandboxing patterns, OpenTelemetry GenAI, prompt injection defense, cost-aware routing, local-first agents, reasoning-model prompting, plugin-audit + bilingual-readme-sync skills, env-var generalization, GitHub Actions marketplace pattern), `v0.16.0` (3 new patterns: MCP lazy-loading, agent-evals-ci, benchmark-reality-gap; 5 autonomous-dev skills: route, orchestrate, fallback, add, secure), and `v0.17.0` (resume skill, tier-based tool governance test, state reconciliation, SKILL.md adoption pattern, dev-assets-sync skill).
 
-## [0.1.0] - 2026-04-03
+## 0.1.0 - 2026-04-03
 
 ### Added
 
@@ -32,6 +32,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Doctor and CI check scripts** for environment validation
 - **Content ownership documentation** (OWNERSHIP.md) defining setup-owned vs toolkit-sourced files
 - **Responsibility split documentation** (TOOLKIT_COMPARISON.md) clarifying ai-dev-toolkit vs ai-dev-toolkit-setup roles
-
-[Unreleased]: https://github.com/LucasSantana-Dev/ai-dev-toolkit-setup/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/LucasSantana-Dev/ai-dev-toolkit-setup/releases/tag/v0.1.0

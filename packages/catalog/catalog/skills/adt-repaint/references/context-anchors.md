@@ -554,7 +554,6 @@ memory alone. Grouped by what you're hunting for; each site is single-purpose, s
 - [ui.aceternity.com](http://ui.aceternity.com/), React component library for landing pages
 
 **Misc tools**
-- [designmd-store.com](http://designmd-store.com/), templates
 - [dynapictures.com](http://dynapictures.com/), dynamic image generation
 - iloveenhance.com, AI image enhance
 - cosmos, visual bookmarking/moodboard tool (verify current domain before citing)

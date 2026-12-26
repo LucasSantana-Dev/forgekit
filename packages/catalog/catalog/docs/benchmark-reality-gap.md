@@ -199,7 +199,7 @@ Don't build eval sets once and forget them:
 - **Skill updates**: When you add a new skill or tool to the agent, re-run evals to catch regressions.
 - **Model upgrades**: When your LLM provider releases a new model, benchmark against the old eval set first.
 
-See [`packages/core/patterns/agent-evals-ci.md`](./agent-evals-ci.md) for integrating these evals into your CI pipeline and automating regression detection.
+See [`packages/core/patterns/agent-evals-ci.md`](../../../../packages/core/patterns/agent-evals-ci.md) for integrating these evals into your CI pipeline and automating regression detection.
 
 ## What not to do
 
@@ -211,7 +211,7 @@ See [`packages/core/patterns/agent-evals-ci.md`](./agent-evals-ci.md) for integr
 
 ## Related
 
-- [`packages/core/patterns/agent-evals-ci.md`](./agent-evals-ci.md) — integrating these evals into CI; regression detection; per-skill scoring
+- [`packages/core/patterns/agent-evals-ci.md`](../../../../packages/core/patterns/agent-evals-ci.md) — integrating these evals into CI; regression detection; per-skill scoring
 - [`packages/core/patterns/agent-observability.md`](./agent-observability.md) — instrumenting the agent to understand where queries fail
-- [`packages/core/patterns/prompting-discipline.md`](./prompting-discipline.md) — prompt patterns that improve real-world task success
-- [`packages/core/best-practices/ai-skill-stewardship.md`](../packages/core/best-practices/ai-skill-stewardship.md) — human-in-the-loop frameworks that complement agent autonomy
+- [`packages/core/patterns/prompting-discipline.md`](../../../../packages/core/patterns/prompting-discipline.md) — prompt patterns that improve real-world task success
+- [`packages/core/best-practices/ai-skill-stewardship.md`](../../../../packages/core/best-practices/ai-skill-stewardship.md) — human-in-the-loop frameworks that complement agent autonomy

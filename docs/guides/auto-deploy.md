@@ -24,7 +24,7 @@ red, it just no-ops, until the token is configured.
 
 ### 1. Create the token
 
-1. Go to <https://dash.cloudflare.com/profile/api-tokens>.
+1. Open **My Profile → API Tokens** in the Cloudflare dashboard. See [Create API tokens](https://developers.cloudflare.com/fundamentals/api/get-started/create-token/).
 2. Click **Create Token**.
 3. Pick the **Edit Cloudflare Workers** template.
 4. Account resources: **Include — your account** (the one that owns

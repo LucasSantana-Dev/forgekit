@@ -10,7 +10,7 @@ This document lists all documentation files for `ai-dev-toolkit-setup`, with bri
 | [OWNERSHIP.md](../OWNERSHIP.md) | File ownership: setup-owned vs toolkit-sourced | Developers, maintainers |
 | [TOOLKIT_COMPARISON.md](../TOOLKIT_COMPARISON.md) | Detailed responsibility split with examples | Developers, architects |
 | [TOOLKIT_VERSION.md](TOOLKIT_VERSION.md) | How to check and bump the toolkit version pin | Release engineers, contributors |
-| [CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute to this repo | Contributors |
+| [CONTRIBUTING.md](../../../CONTRIBUTING.md) | How to contribute to this repo | Contributors |
 | [CHANGELOG.md](../CHANGELOG.md) | Release notes and history | Release engineers |
 
 ---
@@ -51,7 +51,7 @@ This document lists all documentation files for `ai-dev-toolkit-setup`, with bri
 
 **Contributing code?** Read these first:
 
-1. [CONTRIBUTING.md](../CONTRIBUTING.md) — contribution guidelines
+1. [CONTRIBUTING.md](../../../CONTRIBUTING.md) — contribution guidelines
 2. [OWNERSHIP.md](../OWNERSHIP.md) — understand which files to edit
 
 ---

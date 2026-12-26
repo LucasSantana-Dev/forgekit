@@ -242,7 +242,7 @@ bash ~/.claude/hooks/adt-hook-validate-secrets.sh <<<'{"tool":"Write","path":"./
   in scripts, not hooks.
 
 See **[Hooks](./hooks.md)** for the full pattern catalog and
-**[Authoring a hook](./authoring-a-hook.md)** *(coming)* for the lifecycle.
+**[Authoring a hook](../../packages/catalog/catalog/skills/hook-development/SKILL.md)** for the lifecycle.
 
 ---
 
