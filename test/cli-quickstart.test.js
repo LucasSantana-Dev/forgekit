@@ -28,3 +28,24 @@ test("CLI and install guides do not require a registry release", () => {
     expect(read(file)).not.toMatch(/\b(?:npx|npm (?:i|install) -g) forge-kit\b/);
   }
 });
+
+test("source builds use the workspace Node.js minimum", () => {
+  const { engines } = JSON.parse(read("package.json"));
+  const minimum = engines.node.replace(/^>=/, "");
+  for (const file of ["README.md", "README.pt-BR.md", "packages/cli/README.md"]) {
+    expect(read(file)).toContain(`Node.js ${minimum}+`);
+  }
+});
+
+test("gateway examples load the configured env file from the repository root", () => {
+  const guides = ["packages/cli/README.md", "docs/guides/installing.md"];
+  for (const file of ["README.md", "README.pt-BR.md", ...guides]) {
+    expect(read(file)).toContain(`node --env-file=infra/gateway/.env ${bin} setup `);
+  }
+  for (const file of guides) {
+    const guide = read(file);
+    expect(guide).toContain("cd infra/gateway");
+    expect(guide).toContain("cd ../..");
+    expect(guide).not.toContain("cp .env.example .env");
+  }
+});

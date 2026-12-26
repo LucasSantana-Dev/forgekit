@@ -6,7 +6,7 @@ to Claude Code, Codex, Cursor, Gemini, Windsurf, or Claude Desktop.
 
 ## Install
 
-Use Node.js 20.11+ and pnpm 9.12.0. From a fresh checkout, build once and browse the local catalog.
+Use Node.js 22+ and pnpm 9.12.0. From a fresh checkout, build once and browse the local catalog.
 
 ```bash
 git clone https://github.com/LucasSantana-Dev/forgekit.git && cd forgekit
@@ -59,18 +59,18 @@ Every setup command:
 ```bash
 # 1. Start your local gateway (one-time)
 cd infra/gateway
-# create .env per the gateway README
+# Create .env per the gateway README. Set GATEWAY_ADMIN_TOKEN, ADMIN_USER and GATEWAY_PORT.
 docker compose up -d
 python seeds/seed.py
-cd ../..
 
 # 2. Wire every installed editor
-node packages/cli/dist/index.js setup --all
+cd ../..
+node --env-file=infra/gateway/.env packages/cli/dist/index.js setup --all
 
 # 3. Browse + install
 node packages/cli/dist/index.js list --kind skill
 node packages/cli/dist/index.js install prompting-discipline
-node packages/cli/dist/index.js doctor
+node --env-file=infra/gateway/.env packages/cli/dist/index.js doctor
 ```
 
 ## Data sources

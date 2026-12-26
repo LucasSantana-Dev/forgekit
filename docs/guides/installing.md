@@ -307,8 +307,7 @@ agent sees one aggregated endpoint instead of one-per-server.
 ```bash
 # 1. Run the gateway (one-time)
 cd infra/gateway
-cp .env.example .env
-# edit .env: set GATEWAY_ADMIN_TOKEN and any upstream server secrets
+# Create .env per the gateway README. Set GATEWAY_ADMIN_TOKEN, ADMIN_USER and GATEWAY_PORT.
 docker compose up -d
 
 # 2. Register the server
@@ -318,9 +317,9 @@ python seeds/seed.py                     # seed every catalog server
 
 # 3. Wire your editor to the gateway (editor config, not an install)
 cd ../..
-node packages/cli/dist/index.js setup claude-code
+node --env-file=infra/gateway/.env packages/cli/dist/index.js setup claude-code
 # This is the *only* command that touches an editor config file.
-# It writes ~/.claude/mcp.json to point at http://127.0.0.1:<port>/servers/library/mcp
+# It updates ~/.claude/settings.json with the gateway URL for the library server.
 # and that's it. Read the source: packages/cli/src/commands/setup.ts.
 ```
 
