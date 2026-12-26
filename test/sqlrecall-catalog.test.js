@@ -53,6 +53,7 @@ test("the rebuild skill separates public sqlrecall setup from private scripts", 
   );
   expect(entry.description).toBe(manifest.description);
   expect(entry.description).toContain("sqlrecall");
+  expect(entry.description).toMatch(/\breindex\b/i);
   const [guide, personal] = read(`${skill}SKILL.md`).split(/^## Private workflow/m);
   expect(guide).toContain(server.homepage);
   expect(guide).toContain(server.command);

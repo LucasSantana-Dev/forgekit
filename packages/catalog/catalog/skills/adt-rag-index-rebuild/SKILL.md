@@ -1,6 +1,6 @@
 ---
 name: rag-index-rebuild
-description: Rebuild a sqlrecall index or maintain an existing private rag-index checkout
+description: Reindex a sqlrecall corpus or maintain an existing private rag-index checkout
 triggers:
   - rag rebuild
   - reindex
