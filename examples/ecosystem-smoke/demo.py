@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SHAREKIT = "40363bafa3c34dc45328eed6ec4ec061ff717ada"
+SHAREKIT = "a0d7004eccfdc9c5f81914fcb62fbd35f18edd87"
 PROFILE = "3ad6354d5dbee003b470b14a6c6a815118ae6c82"
 SQLRECALL = "9c5b02858c4e5dfb8cfea05a8197c07be453c216"
 OWNER = "LucasSantana-Dev"
@@ -154,13 +154,17 @@ def main():
         cli("rollback", OWNER, "--yes")
         require(manifest(home) == before, "default install did not roll back")
         print("PASS default install preserved settings; rollback restored fixture")
-        cli("install", OWNER, "--include-hooks", "--yes")
+        opted_in = cli("install", OWNER, "--include-hooks", "--yes").stdout
+        require("merged (hooks)" in opted_in, "opted-in plan did not report merged hooks")
+        require("skipped without --include-hooks" not in opted_in
+                and "Hook configuration files (settings.json / hooks.json) can run shell commands; skipped" not in opted_in,
+                "opted-in plan incorrectly reported skipped hooks")
         config = json.loads(settings.read_text())
         require(config["customSetting"] == "keep-me", "existing setting lost")
         require(config["hooks"]["SessionStart"][0] == json.loads(SETTINGS)["hooks"]["SessionStart"][0],
                 "existing hook lost")
         require("memory-scope-gate.sh" in json.dumps(config["hooks"]), "requested Profile hook not registered")
-        print("PASS explicit hooks opt-in merged settings and registered memory gate")
+        print("PASS explicit hooks opt-in reported merged hooks, preserved settings and registered memory gate")
 
         a, b, general = root / "proj-a", root / "proj-b", root / "general"
         for project, marker in ((a, "AMBER-ALPHA-739"), (b, "COBALT-BETA-842")):

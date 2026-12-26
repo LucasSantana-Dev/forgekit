@@ -21,7 +21,7 @@ client-layer isolation to the installed memory scope gate.
 
 | Project | Pinned commit |
 | --- | --- |
-| [ShareKit](https://github.com/LucasSantana-Dev/sharekit) | `40363bafa3c34dc45328eed6ec4ec061ff717ada` |
+| [ShareKit](https://github.com/LucasSantana-Dev/sharekit) | `a0d7004eccfdc9c5f81914fcb62fbd35f18edd87` |
 | [ShareKit Profile](https://github.com/LucasSantana-Dev/sharekit-profile) | `3ad6354d5dbee003b470b14a6c6a815118ae6c82` |
 | [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) | `9c5b02858c4e5dfb8cfea05a8197c07be453c216` |
 
@@ -53,7 +53,8 @@ the source revisions and runtime versions, then checks:
 1. The maintained server is discoverable under ForgeKit's stable catalog ID.
 2. ShareKit preview changes no fixture files. Default install leaves the
    synthetic Claude settings file untouched; explicit hook opt-in merges an
-   existing setting and hook.
+   existing setting and hook, and the install plan reports merged hooks rather
+   than a skipped-hooks warning.
 3. The real sqlrecall MCP process initializes, lists its tools and returns a
    cited synthetic marker for each of two clients. Passing the other client's
    working directory in the tool argument does not switch the active layer.
