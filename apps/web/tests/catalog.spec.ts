@@ -38,6 +38,25 @@ test("/ — renders hero and catalog sections", async ({ page }) => {
   await expect(page.locator('a[href="/skills/"]').first()).toBeVisible();
 });
 
+test("/ — copies the displayed install command from the hero", async ({ page }) => {
+  await page.goto("/");
+  const writes = await page.evaluateHandle(() => {
+    const calls: string[] = [];
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async (text: string) => { calls.push(text); } },
+    });
+    return calls;
+  });
+
+  const hero = page.locator(".hero-install");
+  const command = (await hero.locator("code").innerText()).trim();
+  expect(command).toBe("node packages/cli/dist/index.js install prompting-discipline");
+  const copy = hero.getByRole("button", { name: "Copy command" });
+  await copy.click();
+  await expect.poll(() => writes.jsonValue()).toEqual([command]);
+  await expect(copy).toHaveText("copied");
+});
+
 // Search page
 test("/search/ — page loads and input is interactive", async ({ page }) => {
   await page.goto("/search/");
