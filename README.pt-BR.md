@@ -79,6 +79,8 @@ Descubra componentes individuais no ForgeKit. Para um setup de código portátil
 
 Para memória local e busca de código com citações, configure o [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) com suas próprias fontes. A [entrada rag-index do catálogo](https://forgekit.lucassantana.tech/servers/rag-index/) mantém o ID estável, mas agora aponta para o servidor mantido `sqlrecall-mcp`. São projetos independentes: o ForgeKit não inclui nem inicia o sqlrecall automaticamente.
 
+Experimente a [demonstração offline opcional do ecossistema](examples/ecosystem-smoke/README.md) com snapshots locais confiáveis e um corpus sintético.
+
 ---
 
 ## Guias
