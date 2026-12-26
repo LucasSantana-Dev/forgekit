@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Register every catalog/servers/*.yaml into the local mcp-context-forge gateway.
+"""Register every packages/catalog/catalog/servers/*.yaml into the local mcp-context-forge gateway.
 
 Idempotent: upserts by server id. Creates the single library virtual-server.
 
 Usage:
-    cd gateway/
+    cd infra/gateway/
     pip install -r seeds/requirements.txt
     python seeds/seed.py
 """
@@ -18,8 +18,8 @@ from pathlib import Path
 import httpx
 import yaml
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-CATALOG_SERVERS = REPO_ROOT / "catalog" / "servers"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+CATALOG_SERVERS = REPO_ROOT / "packages" / "catalog" / "catalog" / "servers"
 VIRTUAL_SERVER_FILE = Path(__file__).with_name("virtual-server.yaml")
 
 
@@ -108,7 +108,7 @@ def main() -> None:
         ensure_virtual_server(client)
         specs = sorted(CATALOG_SERVERS.glob("*.yaml"))
         if not specs:
-            print("(no servers in catalog/servers/ yet)")
+            print(f"(no servers in {CATALOG_SERVERS} yet)")
             return
         for path in specs:
             try:

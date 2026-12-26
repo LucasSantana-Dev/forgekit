@@ -26,7 +26,7 @@ docker compose up -d
 docker compose ps          # all healthy
 docker compose logs gateway   # tail startup
 
-# Seed servers from catalog/servers/*.yaml
+# Seed servers from packages/catalog/catalog/servers/*.yaml
 pip install -r seeds/requirements.txt
 python seeds/seed.py
 ```
