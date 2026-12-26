@@ -8,6 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test:unit": "node --experimental-strip-types --test test/*.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

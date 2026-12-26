@@ -147,6 +147,8 @@ jobs:
         run: pnpm run cli:typecheck
       - name: Test CLI
         run: pnpm run cli:test
+      - name: Test web catalog loaders
+        run: pnpm --filter @forge-kit/web run test:unit
       - name: Build web app
         run: pnpm run web:build
 
