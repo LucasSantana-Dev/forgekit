@@ -9,6 +9,27 @@ export interface GatewayConfig {
   port: number;
 }
 
+// Parse the single-line token from the gateway's Compose .env. Keep literal
+// values (no interpolation or shell evaluation) and Node 20.11 compatibility.
+function parseGatewayAdminToken(raw: string): string {
+  const escapes: Record<string, string> = { n: "\n", r: "\r", t: "\t", '"': '"', "\\": "\\" };
+  let token = "";
+  for (const line of raw.split(/\r?\n/)) {
+    const assignment = /^\s*(?:export\s+)?GATEWAY_ADMIN_TOKEN\s*=(.*)$/.exec(line);
+    if (!assignment) continue;
+    const value = assignment[1].trim();
+    const quoted = /^"((?:[^"\\]|\\.)*)"\s*(?:#.*)?$|^'((?:[^'\\]|\\.)*)'\s*(?:#.*)?$/.exec(value);
+    if (quoted?.[1] !== undefined) {
+      token = quoted[1].replace(/\\([nrt"\\])/g, (_, escape: string) => escapes[escape]);
+    } else if (quoted?.[2] !== undefined) {
+      token = quoted[2].replace(/\\'/g, "'");
+    } else if (!/^["']/.test(value)) {
+      token = assignment[1].replace(/\s+#.*$/, "").trim();
+    }
+  }
+  return token;
+}
+
 export async function loadGatewayConfig(repoRoot?: string): Promise<GatewayConfig> {
   // Priority:
   //   1. process.env (ADTL_GATEWAY_URL / ADTL_GATEWAY_TOKEN / ADTL_GATEWAY_USER)
@@ -23,10 +44,7 @@ export async function loadGatewayConfig(repoRoot?: string): Promise<GatewayConfi
     const envFile = path.join(repoRoot, "gateway", ".env");
     if (existsSync(envFile)) {
       const raw = await readFile(envFile, "utf8");
-      for (const line of raw.split(/\r?\n/)) {
-        const m = line.match(/^\s*GATEWAY_ADMIN_TOKEN\s*=\s*(.+?)\s*$/);
-        if (m) adminToken = m[1];
-      }
+      adminToken = parseGatewayAdminToken(raw);
     }
   }
 

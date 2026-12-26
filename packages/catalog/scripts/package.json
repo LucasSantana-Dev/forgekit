@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "validate": "tsx validate-catalog.ts",
+    "test": "node --import tsx --test test/*.test.ts",
     "index": "tsx generate-index.ts",
     "llms": "tsx generate-llms.ts",
     "import:patterns": "tsx import-patterns.ts",

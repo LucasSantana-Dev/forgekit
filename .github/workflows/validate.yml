@@ -143,6 +143,8 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Validate catalog
         run: pnpm run catalog:validate
+      - name: Test catalog validation
+        run: pnpm run catalog:test
       - name: Typecheck CLI
         run: pnpm run cli:typecheck
       - name: Test CLI
