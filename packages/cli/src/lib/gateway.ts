@@ -36,6 +36,9 @@ export async function loadGatewayConfig(repoRoot?: string): Promise<GatewayConfi
   //   2. gateway/.env in the provided repoRoot
   //   3. Defaults (localhost:4444, admin, unset token — will fail at request time)
   const port = Number(process.env.GATEWAY_PORT ?? 4444);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error(`GATEWAY_PORT must be an integer between 1 and 65535 (got: ${port})`);
+  }
   const baseUrl = process.env.ADTL_GATEWAY_URL ?? `http://127.0.0.1:${port}`;
   const adminUser = process.env.ADTL_GATEWAY_USER ?? process.env.ADMIN_USER ?? "admin";
   let adminToken = process.env.ADTL_GATEWAY_TOKEN ?? process.env.GATEWAY_ADMIN_TOKEN ?? "";
