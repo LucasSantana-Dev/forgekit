@@ -14,6 +14,7 @@ process.env.ADTL_GATEWAY_URL = "https://gateway.invalid";
 process.env.ADTL_GATEWAY_TOKEN = "fixture-only";
 const { runAddServer } = await import("../src/commands/add-server.js");
 const { runInstall } = await import("../src/commands/install.js");
+const { loadIndex, fetchRawFile } = await import("../src/lib/catalog.js");
 after(async () => {
   process.chdir(initialCwd);
   await rm(tmp, { recursive: true, force: true });
@@ -236,4 +237,85 @@ test("external skill uses its manifest source when local body is absent", async 
     "explicit upstream body",
   );
   assert.deepEqual(result.catalogRequests, [upstream]);
+});
+
+test("stalled remote index aborts and returns the cached index", async (t) => {
+  await checkout("timeout-index");
+  const fallback = index("cached-timeout");
+  await put(
+    tmp,
+    ".cache/forge-kit/catalog-index.json",
+    JSON.stringify(fallback),
+  );
+  const previous = process.env.FORGE_KIT_FETCH_TIMEOUT_MS;
+  process.env.FORGE_KIT_FETCH_TIMEOUT_MS = "15";
+  t.after(() => {
+    if (previous === undefined) delete process.env.FORGE_KIT_FETCH_TIMEOUT_MS;
+    else process.env.FORGE_KIT_FETCH_TIMEOUT_MS = previous;
+  });
+  let signal: AbortSignal | null | undefined;
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (_url: string | URL, init?: RequestInit) => {
+      signal = init?.signal;
+      await new Promise<never>((_, reject) => {
+        const timer = setTimeout(
+          () => reject(new Error("watchdog: signal never aborted")),
+          250,
+        );
+        signal?.addEventListener(
+          "abort",
+          () => {
+            clearTimeout(timer);
+            reject(signal!.reason);
+          },
+          { once: true },
+        );
+      });
+      throw new Error("unreachable");
+    },
+  );
+  assert.deepEqual(await loadIndex(), fallback);
+  assert.equal(
+    signal?.aborted,
+    true,
+    "the remote request must be aborted, not merely rejected by the watchdog",
+  );
+});
+
+test("catalog fetch uses the default timeout for invalid overrides and bounds raw file requests", async (t) => {
+  const previous = process.env.FORGE_KIT_FETCH_TIMEOUT_MS;
+  t.after(() => {
+    if (previous === undefined) delete process.env.FORGE_KIT_FETCH_TIMEOUT_MS;
+    else process.env.FORGE_KIT_FETCH_TIMEOUT_MS = previous;
+  });
+  const durations: number[] = [];
+  const signal = new AbortController().signal;
+  t.mock.method(AbortSignal, "timeout", (duration: number) => {
+    durations.push(duration);
+    return signal;
+  });
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (_url: string | URL, init?: RequestInit) => {
+      assert.equal(init?.signal, signal);
+      return new Response("fixture");
+    },
+  );
+  for (const override of [
+    undefined,
+    "abc",
+    "0",
+    "-1",
+    "1.5",
+    "999999999999",
+    "1200",
+  ]) {
+    if (override === undefined) delete process.env.FORGE_KIT_FETCH_TIMEOUT_MS;
+    else process.env.FORGE_KIT_FETCH_TIMEOUT_MS = override;
+    assert.equal(await fetchRawFile("catalog/servers/sample.yaml"), "fixture");
+  }
+  assert.deepEqual(durations, [10000, 10000, 10000, 10000, 10000, 10000, 1200]);
 });
