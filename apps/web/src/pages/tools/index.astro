@@ -1,8 +1,9 @@
 ---
+import CliPrerequisite from "../../components/CliPrerequisite.astro";
 import Base from "../../layouts/Base.astro";
 import Card from "../../components/Card.astro";
 import { getTools } from "../../lib/catalog.ts";
-import { deriveCategory, deriveProvider } from "../../lib/ui.ts";
+import { deriveCategory, deriveProvider, installCommand } from "../../lib/ui.ts";
 
 const tools = await getTools();
 const base = import.meta.env.BASE_URL;
@@ -22,8 +23,9 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-").replace(/[^a
 <Base title="Tools" description={`Browse ${tools.length} standalone CLIs and shell scripts — installers, MCP health probes, release helpers, and capture utilities for AI-assisted dev.`}>
   <h1>Tools</h1>
   <p class="lead-muted">
+    <CliPrerequisite />
     Standalone scripts and CLIs — token optimization, RAG, compression, MCP ops, diagnostics.
-    Install with <code>npx forge-kit install &lt;id&gt;</code> → lands in
+    Install with <code>{installCommand("tool", "<id>")}</code> → lands in
     <code>~/.local/bin/&lt;id&gt;</code>.
   </p>
 

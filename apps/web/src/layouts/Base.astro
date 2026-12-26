@@ -80,7 +80,7 @@ const padSuffix =
   : "";
 // Optional second-tier filler appended only when the first padSuffix still
 // leaves the description under the 120-char SEO floor.
-const padFiller = " Install with one command: `npx forge-kit install <slug>`.";
+const padFiller = " Browse installation instructions and source files in the Forge Kit catalog.";
 let metaDescription = description;
 if (metaDescription.length < 120 && padSuffix) {
   metaDescription = `${metaDescription.replace(/\s+$/, "").replace(/\.$/, "")}${padSuffix}`;

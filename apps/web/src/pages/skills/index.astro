@@ -1,9 +1,10 @@
 ---
+import CliPrerequisite from "../../components/CliPrerequisite.astro";
 import Base from "../../layouts/Base.astro";
 import Card from "../../components/Card.astro";
 import SearchFilter from "../../components/SearchFilter.astro";
 import { getSkills } from "../../lib/catalog.ts";
-import { deriveCategory, deriveProvider } from "../../lib/ui.ts";
+import { deriveCategory, deriveProvider, installCommand } from "../../lib/ui.ts";
 
 const skills = await getSkills();
 const base = import.meta.env.BASE_URL;
@@ -24,7 +25,8 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-").replace(/[^a
 <Base title="Skills" description={`Browse ${skills.length} installable Claude Code skills — context, RAG, planning, testing, security, deploy, and more, grouped by category.`}>
   <h1>Skills</h1>
   <p class="lead-muted">
-    Actionable procedures. Install with <code>npx forge-kit install &lt;id&gt;</code>.
+    <CliPrerequisite />
+    Actionable procedures. Install with <code>{installCommand("skill", "<id>")}</code>.
     Lands in <code>~/.claude/skills/&lt;id&gt;/</code>.
   </p>
   <SearchFilter placeholder={`Search ${skills.length} skills…`} tags={tags} />

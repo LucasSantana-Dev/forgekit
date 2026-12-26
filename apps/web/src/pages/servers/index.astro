@@ -1,9 +1,10 @@
 ---
+import CliPrerequisite from "../../components/CliPrerequisite.astro";
 import Base from "../../layouts/Base.astro";
 import Card from "../../components/Card.astro";
 import SearchFilter from "../../components/SearchFilter.astro";
 import { getServers } from "../../lib/catalog.ts";
-import { deriveCategory, deriveProvider } from "../../lib/ui.ts";
+import { deriveCategory, deriveProvider, installCommand } from "../../lib/ui.ts";
 
 const servers = await getServers();
 const base = import.meta.env.BASE_URL;
@@ -26,8 +27,9 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-").replace(/[^a
 <Base title="Servers" description={`Browse ${servers.length} Model Context Protocol servers — local and remote, with stdio and HTTP transports, ready to plug into your gateway.`}>
   <h1>Servers</h1>
   <p class="lead-muted">
+    <CliPrerequisite gateway />
     MCP servers registered with your local <code>mcp-context-forge</code> gateway. Register with
-    <code>npx forge-kit add-server &lt;id&gt;</code>.
+    <code>{installCommand("server", "<id>")}</code>.
   </p>
   <SearchFilter placeholder={`Search ${servers.length} servers…`} tags={tags} />
 

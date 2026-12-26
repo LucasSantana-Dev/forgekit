@@ -1,9 +1,10 @@
 ---
+import CliPrerequisite from "../../components/CliPrerequisite.astro";
 import Base from "../../layouts/Base.astro";
 import Card from "../../components/Card.astro";
 import SearchFilter from "../../components/SearchFilter.astro";
 import { getAgents } from "../../lib/catalog.ts";
-import { deriveCategory, deriveProvider } from "../../lib/ui.ts";
+import { deriveCategory, deriveProvider, installCommand } from "../../lib/ui.ts";
 
 const agents = await getAgents();
 const base = import.meta.env.BASE_URL;
@@ -24,7 +25,8 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-").replace(/[^a
 <Base title="Agents" description={`Browse ${agents.length} Claude Code sub-agents — code review, planning, security, testing, debugging, release, and orchestration specialists.`}>
   <h1>Agents</h1>
   <p class="lead-muted">
-    Claude Code sub-agents. Install with <code>npx forge-kit install &lt;id&gt;</code> —
+    <CliPrerequisite />
+    Claude Code sub-agents. Install with <code>{installCommand("agent", "<id>")}</code> —
     lands in <code>~/.claude/agents/&lt;id&gt;.md</code>.
   </p>
   <SearchFilter placeholder={`Search ${agents.length} agents…`} tags={tags} />

@@ -1,3 +1,4 @@
+import { installCommand } from "../lib/ui.ts";
 // llms-full.txt — exhaustive list of every catalog entry with one-line summaries.
 // Targets agentic search (Anthropic, OpenAI, Cursor) that prefers a single
 // digestible text bundle over crawling N detail pages.
@@ -48,7 +49,9 @@ export const GET: APIRoute = async ({ site }) => {
   const body = [
     "# Forge Kit — full catalog",
     "",
-    "> One-line summary of every entry in the forgekit catalog. Install with `npx forge-kit install <id>` for skills/agents/hooks/commands/tools, `npx forge-kit add-server <id>` for MCP servers.",
+    "> Build the CLI with Node.js 22+ and pnpm 9.12.0 (https://github.com/LucasSantana-Dev/forgekit/blob/main/packages/cli/README.md#install). Run from the repository root.",
+    "Install a skill, agent, hook, command or tool: " + installCommand("skill", "<id>"),
+    "Register an MCP server with a configured local gateway: " + installCommand("server", "<id>"),
     "",
     section("Skills", "skills", base, skills),
     section("Sub-agents", "agents", base, agents),

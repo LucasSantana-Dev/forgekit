@@ -1,4 +1,6 @@
 ---
+import CliPrerequisite from "../components/CliPrerequisite.astro";
+import { installCommand } from "../lib/ui.ts";
 import Base from "../layouts/Base.astro";
 ---
 <Base
@@ -15,7 +17,7 @@ import Base from "../layouts/Base.astro";
       Forge Kit is an opinionated, curated index of installable building blocks that work with Claude Code, Codex, Gemini, Cursor, and local LLMs. Every entry has been used in real projects — there's no "added for completeness" filler.
     </p>
     <p>
-      Install with <code>npx forge-kit install &lt;id&gt;</code>. Skills, agents, hooks, commands, and tools land in <code>~/.claude/&lt;kind&gt;/</code>. MCP servers register with the local <code>mcp-context-forge</code> gateway via <code>npx forge-kit add-server &lt;id&gt;</code>.
+      <CliPrerequisite /> Install individual skills with <code>{installCommand("skill", "<id>")}</code>. MCP servers register with the local <code>mcp-context-forge</code> gateway via <code>{installCommand("server", "<id>")}</code>.
     </p>
 
     <h2>What this isn't</h2>

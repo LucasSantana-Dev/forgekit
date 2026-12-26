@@ -1,3 +1,4 @@
+import { installCommand } from "../lib/ui.ts";
 // llms.txt — short discovery file for agentic search and AI crawlers.
 // Spec: https://llmstxt.org/  (concise navigation, point at canonical sections).
 import type { APIRoute } from "astro";
@@ -31,7 +32,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const body = `# Forge Kit
 
-> Curated catalog of skills, sub-agents, MCP servers, hooks, commands, and tools for Claude Code, Codex, Gemini, Cursor, and local LLMs. Install with \`npx forge-kit install <id>\`.
+> Curated catalog of skills, sub-agents, MCP servers, hooks, commands, and tools for Claude Code, Codex, Gemini, Cursor, and local LLMs. See the installation steps below.
 
 ## Catalog
 
@@ -53,11 +54,13 @@ export const GET: APIRoute = async ({ site }) => {
 
 ## Install
 
+Build the CLI with Node.js 22+ and pnpm 9.12.0 (https://github.com/LucasSantana-Dev/forgekit/blob/main/packages/cli/README.md#install). Run from the repository root.
+
 \`\`\`
-npx forge-kit install <id>
+${installCommand("skill", "prompting-discipline")}
 \`\`\`
 
-Skills, agents, hooks, commands, and tools land in \`~/.claude/<kind>/<id>\`. MCP servers register with the local \`mcp-context-forge\` gateway via \`npx forge-kit add-server <id>\`.
+Replace the example skill ID with your chosen entry. Configure infra/gateway/.env before registering MCP servers with the local \`mcp-context-forge\` gateway via \`${installCommand("server", "<id>")}\`.
 
 ## Source
 

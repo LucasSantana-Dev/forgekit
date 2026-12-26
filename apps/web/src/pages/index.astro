@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Card from "../components/Card.astro";
 import CollectionsFeaturedGrid from "../components/CollectionsFeaturedGrid.astro";
+import { installCommand } from "../lib/ui.ts";
 import HeroTerminal from "../components/HeroTerminal.astro";
 import {
   getSkills,
@@ -71,7 +72,7 @@ const popularTags = [...tagCount.entries()]
         <div class="hero-aside">
           <div class="hero-install">
             <div class="hero-surface-title">{t("home.commandTitle", locale)}</div>
-            <HeroTerminal command="npx forge-kit install <slug>" locale={locale} />
+            <HeroTerminal command={installCommand("skill", "prompting-discipline")!} locale={locale} />
             <p>{t("home.commandExample", locale)}</p>
             <p><a href="https://github.com/LucasSantana-Dev/forgekit/blob/main/docs/guides/installing.md">{t("home.commandGuideCta", locale)} →</a></p>
           </div>

@@ -1,8 +1,10 @@
 ---
+import CliPrerequisite from "./CliPrerequisite.astro";
 import { resolveLocale, t, type Locale } from "../lib/i18n";
 
 interface Props {
   command: string;
+  gateway?: boolean;
   label?: string;
   locale?: Locale;
   installLabel?: string;
@@ -14,6 +16,7 @@ const {
   installLabel = t("entry.install", locale),
 } = Astro.props;
 ---
+<p><CliPrerequisite gateway={Astro.props.gateway} /></p>
 <div class="install-term">
   <div class="install-term-bar">
     <span class="install-term-traffic" aria-hidden="true">

@@ -26,7 +26,7 @@ The `adt-rag` skill suite gives Claude persistent memory across prompts in a ses
 This tutorial covers:
 1. Installing the three RAG skills
 2. Indexing your project
-3. Using `adt-rag-recall` in a prompt
+3. Checking retrieval in a prompt
 4. Packing context for a dense, focused session
 
 ## Prerequisites
@@ -38,10 +38,12 @@ This tutorial covers:
 
 ## Step 1 — Install the skills
 
+[Build the CLI](https://github.com/LucasSantana-Dev/forgekit/blob/main/packages/cli/README.md#install) with Node.js 22+ and pnpm 9.12.0. Run these commands from the ForgeKit root.
+
 ```bash
-npx forge-kit install adt-rag
-npx forge-kit install adt-rag-recall
-npx forge-kit install adt-rag-context-pack
+node packages/cli/dist/index.js install adt-rag
+node packages/cli/dist/index.js install adt-rag-index-rebuild
+node packages/cli/dist/index.js install adt-rag-context-pack
 ```
 
 Each command copies the skill markdown into `~/.claude/skills/`.
@@ -51,21 +53,13 @@ Verify:
 ls ~/.claude/skills/ | grep rag
 ```
 
-You should see `adt-rag.md`, `adt-rag-recall.md`, `adt-rag-context-pack.md`.
+You should see the directories `adt-rag`, `adt-rag-index-rebuild` and `adt-rag-context-pack`.
 
 ---
 
 ## Step 2 — Index your project
 
-In your project directory, run:
-
-```bash
-npx forge-kit rag index .
-```
-
-This walks the repo, embeds relevant files, and writes a `.rag/` index alongside your project. Indexing a typical mid-size repo takes 30–60 seconds.
-
-**Tip:** Add `.rag/` to `.gitignore` — the index is ephemeral and machine-specific.
+Follow the public sqlrecall steps in `~/.claude/skills/adt-rag-index-rebuild/SKILL.md`. Select your project in `sources.yaml`, run `sqlrecall-build` in the activated environment and verify a known phrase. Connect [sqlrecall-mcp](https://github.com/LucasSantana-Dev/sqlrecall#mcp-server-agent-integration) to Claude Code.
 
 ---
 
@@ -81,7 +75,7 @@ claude
 Then in a prompt:
 
 ```
-/adt-rag-recall What does the auth middleware do?
+Use rag_query to explain the auth middleware and cite the source files.
 ```
 
 Claude retrieves the most relevant files from the index and answers without reading every source file.
@@ -104,9 +98,9 @@ Claude builds a dense context pack — a ranked summary of the files most releva
 
 | Symptom | Fix |
 |---------|-----|
-| `index not found` error | Run `npx forge-kit rag index .` from the project root |
+| `index not found` error | Check your configured sources and run `sqlrecall-build` |
 | Stale results after big refactor | Re-run the index command |
-| Index too large | Add irrelevant dirs to `.ragignore` (same syntax as `.gitignore`) |
+| Index too large | Narrow the sources in `sources.yaml` |
 
 ---
 

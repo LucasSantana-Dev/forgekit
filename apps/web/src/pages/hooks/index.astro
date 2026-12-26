@@ -1,9 +1,10 @@
 ---
+import CliPrerequisite from "../../components/CliPrerequisite.astro";
 import Base from "../../layouts/Base.astro";
 import Card from "../../components/Card.astro";
 import SearchFilter from "../../components/SearchFilter.astro";
 import { getHooks } from "../../lib/catalog.ts";
-import { deriveCategory, deriveProvider } from "../../lib/ui.ts";
+import { deriveCategory, deriveProvider, installCommand } from "../../lib/ui.ts";
 
 const hooks = await getHooks();
 const base = import.meta.env.BASE_URL;
@@ -28,8 +29,9 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-").replace(/[^a
 <Base title="Hooks" description={`Browse ${hooks.length} Claude Code hooks — pre/post-tool guards, prompt enrichers, session-start bootstrappers, and safety gates for routine workflows.`}>
   <h1>Hooks</h1>
   <p class="lead-muted">
+    <CliPrerequisite />
     Claude Code hooks — shell scripts that fire on tool events. Install with
-    <code>npx forge-kit install &lt;id&gt;</code> → lands in
+    <code>{installCommand("hook", "<id>")}</code> → lands in
     <code>~/.claude/hooks/&lt;id&gt;.sh</code>.
   </p>
   <SearchFilter placeholder={`Search ${hooks.length} hooks…`} tags={tags} />
