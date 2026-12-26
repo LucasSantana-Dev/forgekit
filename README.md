@@ -24,11 +24,17 @@ cp packages/core/rules/CLAUDE.md ~/my-project/CLAUDE.md   # Claude Code / OpenCo
 
 Other tools: `.cursorrules` (Cursor), `.windsurfrules` (Windsurf), `AGENTS.md` (Codex), `COPILOT.md` (Copilot); all in [`packages/core/rules/`](packages/core/rules/).
 
-**Option 2, install a single catalog entry.** Find it on the [catalog site](https://forgekit.lucassantana.tech/), then:
+**Option 2, install a single catalog entry.** From the root of the clone above, use Node.js 22+ and pnpm 9.12.0 to build the CLI and install an example skill.
 
 ```bash
-npx forge-kit install <entry-id>
+pnpm --filter forge-kit install --frozen-lockfile --ignore-scripts
+pnpm run cli:build
+node packages/cli/dist/index.js install prompting-discipline
 ```
+
+You can skip copying the rule file. Replace `prompting-discipline` with another skill ID from the [catalog](https://forgekit.lucassantana.tech/). Run only the last command for subsequent installs.
+
+For gateway setup from the repository root, run `node --env-file=infra/gateway/.env packages/cli/dist/index.js setup claude-code` after [preparing the gateway](docs/guides/installing.md#mode-b--via-the-local-gateway-advanced).
 
 **Option 3, full toolkit (one command).** Rules, skills, hooks, and MCP config for every detected tool:
 

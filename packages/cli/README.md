@@ -6,18 +6,16 @@ to Claude Code, Codex, Cursor, Gemini, Windsurf, or Claude Desktop.
 
 ## Install
 
-No install needed:
+Use Node.js 22+ and pnpm 9.12.0. From a fresh checkout, build once and browse the local catalog.
 
 ```bash
-npx forge-kit <command>
+git clone https://github.com/LucasSantana-Dev/forgekit.git && cd forgekit
+pnpm --filter forge-kit install --frozen-lockfile --ignore-scripts
+pnpm run cli:build
+node packages/cli/dist/index.js list --kind skill
 ```
 
-Or globally:
-
-```bash
-npm i -g forge-kit
-forge-kit <command>
-```
+In the command tables below, replace `forge-kit` with `node packages/cli/dist/index.js` from the repository root.
 
 The old `adtl` binary remains available as a compatibility alias.
 
@@ -60,24 +58,24 @@ Every setup command:
 
 ```bash
 # 1. Start your local gateway (one-time)
-git clone https://github.com/LucasSantana-Dev/forgekit
-cd forgekit/infra/gateway
-# create gateway/.env per gateway/README.md
+cd infra/gateway
+# Create .env per the gateway README. Set GATEWAY_ADMIN_TOKEN, ADMIN_USER and GATEWAY_PORT.
 docker compose up -d
 python seeds/seed.py
 
 # 2. Wire every installed editor
-npx forge-kit setup --all
+cd ../..
+node --env-file=infra/gateway/.env packages/cli/dist/index.js setup --all
 
 # 3. Browse + install
-npx forge-kit list --kind skill
-npx forge-kit install prompting-discipline
-npx forge-kit doctor
+node packages/cli/dist/index.js list --kind skill
+node packages/cli/dist/index.js install prompting-discipline
+node --env-file=infra/gateway/.env packages/cli/dist/index.js doctor
 ```
 
 ## Data sources
 
-- **Catalog index**: fetched from `main` branch on every run (cached under `~/.cache/forge-kit/`). If the remote request fails or times out, the cached index is used when available. Remote catalog index, entry-file, and external skill source requests time out after 10 seconds by default; set `FORGE_KIT_FETCH_TIMEOUT_MS` to a positive integer in milliseconds to override it. Invalid values use the default.
+- **Catalog index**: read from the local checkout when available, otherwise fetched from `main` (cached under `~/.cache/forge-kit/`). If the remote request fails or times out, the cached index is used when available. Remote catalog index, entry-file, and external skill source requests time out after 10 seconds by default; set `FORGE_KIT_FETCH_TIMEOUT_MS` to a positive integer in milliseconds to override it. Invalid values use the default.
 - **Running from inside a cloned repo**: local `packages/catalog/catalog/index.json` wins.
 
 ## License

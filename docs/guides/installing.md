@@ -31,6 +31,8 @@ Selective installation is slower the first day and better the first month.
 
 ## Before you install anything
 
+Build the [CLI from source](../../packages/cli/README.md#install) once. Run the examples from the ForgeKit repository root.
+
 ### Files Forge Kit can touch
 
 | Install kind | Destination (default) |
@@ -86,7 +88,7 @@ at install time. Claude Code discovers the skill on its next session start.
 open https://forgekit.lucassantana.tech/skills/<id>/
 
 # 2. Install it
-npx forge-kit install <id>
+node packages/cli/dist/index.js install <id>
 # → ✓ installed skill '<id>'
 #   → /Users/you/.claude/skills/<id>
 #   Claude Code picks this up on next session start.
@@ -123,7 +125,7 @@ session start.
 ### Steps
 
 ```bash
-npx forge-kit install <id>       # kind: agent
+node packages/cli/dist/index.js install <id>       # kind: agent
 # → ✓ installed agent '<id>'
 #   → /Users/you/.claude/agents/<id>.md
 
@@ -159,7 +161,7 @@ Copies a shell or Python script to `~/.claude/hooks/<id>.sh`, `chmod +x`s it.
 ### Steps
 
 ```bash
-npx forge-kit install <id>       # kind: hook
+node packages/cli/dist/index.js install <id>       # kind: hook
 # → ✓ installed hook '<id>'
 #   → /Users/you/.claude/hooks/<id>.sh
 #   Add a matching entry under `hooks` in ~/.claude/settings.json for it to fire.
@@ -219,7 +221,7 @@ Claude Code after restart.
 ### Steps
 
 ```bash
-npx forge-kit install <id>       # kind: command
+node packages/cli/dist/index.js install <id>       # kind: command
 # → ✓ installed command '<id>'
 #   → /Users/you/.claude/commands/<id>.md
 #   Restart Claude Code; the slash command will be available.
@@ -250,7 +252,7 @@ Copies the executable (`.sh`, `.py`, `.mjs`, etc.) to `~/.local/bin/<id>`,
 echo $PATH | grep -F ".local/bin" || \
   echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 
-npx forge-kit install <id>       # kind: tool
+node packages/cli/dist/index.js install <id>       # kind: tool
 # → ✓ installed tool '<id>'
 #   → /Users/you/.local/bin/<id>
 #   Ensure ~/.local/bin is on your $PATH.
@@ -304,9 +306,8 @@ agent sees one aggregated endpoint instead of one-per-server.
 
 ```bash
 # 1. Run the gateway (one-time)
-cd forgekit/infra/gateway
-cp .env.example .env
-# edit .env: set GATEWAY_ADMIN_TOKEN and any upstream server secrets
+cd infra/gateway
+# Create .env per the gateway README. Set GATEWAY_ADMIN_TOKEN, ADMIN_USER and GATEWAY_PORT.
 docker compose up -d
 
 # 2. Register the server
@@ -315,9 +316,10 @@ python seeds/seed.py --server <id>       # adds that one
 python seeds/seed.py                     # seed every catalog server
 
 # 3. Wire your editor to the gateway (editor config, not an install)
-npx forge-kit setup claude-code
+cd ../..
+node --env-file=infra/gateway/.env packages/cli/dist/index.js setup claude-code
 # This is the *only* command that touches an editor config file.
-# It writes ~/.claude/mcp.json to point at http://127.0.0.1:<port>/servers/library/mcp
+# It updates ~/.claude/settings.json with the gateway URL for the library server.
 # and that's it. Read the source: packages/cli/src/commands/setup.ts.
 ```
 
@@ -343,8 +345,8 @@ the pieces, not the bundle file.
 open https://forgekit.lucassantana.tech/collections/<id>/
 
 # Install each item individually (cut-and-paste from the detail page)
-npx forge-kit install <item-1>
-npx forge-kit install <item-2>
+node packages/cli/dist/index.js install <item-1>
+node packages/cli/dist/index.js install <item-2>
 # …
 ```
 
@@ -368,8 +370,8 @@ If any of these is "no," stop before installing the next thing.
 
 ## If you're ever unsure
 
-1. `npx forge-kit list` — see what's already installed locally.
-2. `npx forge-kit doctor` — sanity-check your local config.
+1. `node packages/cli/dist/index.js list` — browse available catalog entries.
+2. `node packages/cli/dist/index.js doctor` — sanity-check your local config.
 3. Read the source of the installer itself:
    `packages/cli/src/commands/install.ts`. It's ~200 lines; you can read it
    in five minutes and confirm it only copies files.
