@@ -57,8 +57,8 @@ Area labels are optional but recommended:
 
 ## Project board fields
 
-The [forgekit backlog board](https://github.com/users/LucasSantana-Dev/projects/3) has matching
-`Priority` and `Effort` single-select fields. Set them when adding an issue to the board.
+File issues in the [ForgeKit issue tracker](https://github.com/LucasSantana-Dev/forgekit/issues).
+When adding an issue to the backlog board, set the matching `Priority` and `Effort` fields.
 
 ## Description template
 

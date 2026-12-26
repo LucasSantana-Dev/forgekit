@@ -89,7 +89,7 @@ Auto is recommended as the starting point. Switch to Opus 4.7 for complex proble
 
 ## Agent Skills
 
-Skills are reusable procedure packages stored in `.kiro/skills/` (workspace) or `~/.kiro/skills/` (global). They follow the open [Agent Skills standard](https://www.anthropic.com/news/agent-skills) and work across Kiro, Claude Code, Cursor, Cline, and other compatible tools.
+Skills are reusable procedure packages stored in `.kiro/skills/` (workspace) or `~/.kiro/skills/` (global). They follow the open [Agent Skills standard](https://agentskills.io/specification) and work across Kiro, Claude Code, Cursor, Cline, and other compatible tools.
 
 ```
 .kiro/skills/

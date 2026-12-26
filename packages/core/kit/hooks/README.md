@@ -32,7 +32,7 @@ Edit `~/.claude/hooks.json` to customize:
 - Repo-specific skip patterns
 - Output verbosity
 
-See [`docs/guides/hooks.md`](../../docs/guides/hooks.md) for full reference.
+See [`docs/guides/hooks.md`](../../../../docs/guides/hooks.md) for full reference.
 
 ## Behavior
 

@@ -7,4 +7,4 @@ triggers:
   - sync toolkit-setup version
 ---
 
-**Tradução pendente** — veja [versão em inglês](../../../en/kit/core/skills/toolkit-version-check.md).
+Para comparar a versão fixada com as versões publicadas, consulte o [script de sincronização](../../../../../packages/setup/scripts/sync-toolkit-version.py).

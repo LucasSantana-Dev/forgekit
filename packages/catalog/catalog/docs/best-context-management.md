@@ -76,7 +76,7 @@ Match model capability to task complexity:
 
 Rule: Default to the cheapest model that can do the job. Escalate only when needed.
 
-See [Multi-Model Routing](../packages/core/patterns/multi-model-routing.md) for detailed heuristics.
+See [Multi-Model Routing](../../../../packages/core/patterns/multi-model-routing.md) for detailed heuristics.
 
 ## Session Workflow
 

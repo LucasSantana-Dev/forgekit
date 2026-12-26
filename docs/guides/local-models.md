@@ -241,7 +241,7 @@ Novelty isn't adoption.
 
 ## Related
 
-- [Local models catalog doc](/docs/local-models/) — site version of
+- [Local models catalog doc](../../packages/catalog/catalog/docs/local-models.md) — catalog version of
   this topic.
 - **`adt-model-serving`** skill — the production-scale side (vLLM, TGI,
   serving many users).

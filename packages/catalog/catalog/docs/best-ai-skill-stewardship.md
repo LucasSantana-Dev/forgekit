@@ -60,7 +60,7 @@ If a PR is too large to read, it's too large to merge. Split it before reviewing
 For new teammates (junior or senior-in-a-new-stack), prioritize the skeleton before the exoskeleton:
 
 - First week: no agents. Read the codebase, read standards, ship a small change manually.
-- Week 2+: introduce the agent, but require explicit pair-programming discipline (see [`packages/core/patterns/prompting-discipline.md`](../packages/core/patterns/prompting-discipline.md)).
+- Week 2+: introduce the agent, but require explicit pair-programming discipline (see [`packages/core/patterns/prompting-discipline.md`](../../../../packages/core/patterns/prompting-discipline.md)).
 - Ongoing: require the new hire to occasionally review agent output **without** running it — just reading. If they can't evaluate, they can't yet benefit from it.
 
 ### 4. Resist the seduction of volume
@@ -81,7 +81,7 @@ This fills the predictable gaps without needing to know in advance which gap wil
 
 For anything beyond a one-shot change, write a short spec — goal, constraints, test plan — before prompting. The act of writing forces the fundamentals question ("what am I actually building, and why?") through a path the agent can't shortcut for you.
 
-Use [`packages/core/kit/core/skills/ticket.md`](../packages/core/kit/core/skills/ticket.md) or the `docs/specs/` flow to persist the spec.
+Use [`packages/core/kit/core/skills/ticket.md`](../../../../packages/core/kit/core/skills/ticket.md) or the `docs/specs/` flow to persist the spec.
 
 ### 7. Track provenance
 
@@ -103,7 +103,7 @@ When something breaks six months later, provenance tells you where to look first
 
 ## Related
 
-- [`packages/core/patterns/prompting-discipline.md`](../packages/core/patterns/prompting-discipline.md) — the four-block prompt and pair-programming discipline
-- [`packages/core/patterns/code-review.md`](../packages/core/patterns/code-review.md) — what to catch when reading an AI-generated diff
-- [`packages/core/best-practices/security.md`](./security.md) — minimum secrets and auth hygiene
-- [`packages/core/kit/core/skills/ticket.md`](../packages/core/kit/core/skills/ticket.md) — per-feature spec flow
+- [`packages/core/patterns/prompting-discipline.md`](../../../../packages/core/patterns/prompting-discipline.md) — the four-block prompt and pair-programming discipline
+- [`packages/core/patterns/code-review.md`](../../../../packages/core/patterns/code-review.md) — what to catch when reading an AI-generated diff
+- [`packages/core/best-practices/security.md`](./best-security.md) — minimum secrets and auth hygiene
+- [`packages/core/kit/core/skills/ticket.md`](../../../../packages/core/kit/core/skills/ticket.md) — per-feature spec flow

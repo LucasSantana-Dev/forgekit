@@ -5,11 +5,8 @@
 **ai-dev-toolkit** = Canonical source of truth for all AI-assisted development content: patterns, rules, skills, agents, MCP configs, and implementations (provider-agnostic).
 **ai-dev-toolkit-setup** = Optional bootstrap/distribution layer: machine-level setup scripts, shell helpers, and environment preparation that **consumes** from ai-dev-toolkit at a pinned version.
 
-> **Migration status**: This repo is transitioning to consume content from
-> ai-dev-toolkit instead of shipping its own copies. See `OWNERSHIP.md` for the
-> current ownership map, `TOOLKIT_VERSION` for the pinned release, and the
-> toolkit-side canonical declaration in
-> [ai-dev-toolkit/OWNERSHIP.md](https://github.com/LucasSantana-Dev/forgekit/blob/main/OWNERSHIP.md).
+> See the [content ownership map](./OWNERSHIP.md) for the division of responsibilities
+> and [TOOLKIT_VERSION](./TOOLKIT_VERSION) for the pinned version.
 
 ---
 

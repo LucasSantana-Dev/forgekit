@@ -194,7 +194,7 @@ Don't add one-off servers to the shared catalog — the curation signal erodes.
 
 - **[Catalog schema reference](./catalog-schema-reference.md)** — every field
   on the server schema with examples.
-- **[Authoring a hook](./authoring-a-hook.md)** — pair an MCP server with a
+- **[Authoring a hook](../../packages/catalog/catalog/skills/hook-development/SKILL.md)** — pair an MCP server with a
   hook that sanity-checks its output.
 - **[Primitives](./primitives.md)** — where servers fit in the four-primitive
   model.

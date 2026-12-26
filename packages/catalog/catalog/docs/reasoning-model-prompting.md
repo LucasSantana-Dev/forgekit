@@ -185,5 +185,5 @@ Reasoning models benefit from cached context because they can reason over it wit
 ## Related
 
 - [`packages/core/patterns/cost-aware-routing.md`](./cost-aware-routing.md) — when to escalate to reasoning models
-- [`packages/core/patterns/prompting-discipline.md`](./prompting-discipline.md) — general prompt structure that works across models
+- [`packages/core/patterns/prompting-discipline.md`](../../../../packages/core/patterns/prompting-discipline.md) — general prompt structure that works across models
 - [`packages/core/patterns/multi-model-routing.md`](./multi-model-routing.md) — task-based routing before you optimize for reasoning

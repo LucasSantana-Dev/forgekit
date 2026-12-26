@@ -70,7 +70,7 @@ Notion, Rakuten, Sentry, and Asana began integrating Managed Agents in beta (May
 
 ## Getting Started
 
-1. Enroll in the beta at https://www.anthropic.com/claude/managed-agents
+1. Check access requirements in the [Managed Agents overview](https://platform.claude.com/docs/en/managed-agents/overview).
 2. Create an agent via the web console or API
 3. Send requests and inspect execution traces
 4. Integrate the agent into your app (webhook-style or SDK)
