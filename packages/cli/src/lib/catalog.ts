@@ -30,9 +30,22 @@ const CATALOG_URL = `${REPO_RAW_BASE}/${CATALOG_REPO_PATH}/index.json`;
 
 const CACHE_PATH = path.join(os.homedir(), ".cache", "forge-kit", "catalog-index.json");
 
+const DEFAULT_FETCH_TIMEOUT_MS = 10_000;
+
+function catalogFetchSignal(): AbortSignal {
+  const timeout = Number(process.env.FORGE_KIT_FETCH_TIMEOUT_MS);
+  // Avoid invalid or overflowing timers; missing and invalid overrides use
+  // the default rather than disabling the timeout.
+  const duration =
+    Number.isInteger(timeout) && timeout > 0 && timeout <= 2_147_483_647
+      ? timeout
+      : DEFAULT_FETCH_TIMEOUT_MS;
+  return AbortSignal.timeout(duration);
+}
+
 async function fetchRemoteIndex(): Promise<CatalogIndex | null> {
   try {
-    const res = await fetch(CATALOG_URL);
+    const res = await fetch(CATALOG_URL, { signal: catalogFetchSignal() });
     if (!res.ok) return null;
     return (await res.json()) as CatalogIndex;
   } catch {
@@ -137,7 +150,7 @@ export async function loadIndex(opts: { offline?: boolean } = {}): Promise<Catal
 
 export async function fetchRawFile(repoRelativePath: string): Promise<string> {
   const url = `${REPO_RAW_BASE}/${CATALOG_REPO_PATH}/${catalogPath(repoRelativePath)}`;
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: catalogFetchSignal() });
   if (!res.ok) throw new Error(`GET ${url} → ${res.status}`);
   return await res.text();
 }
