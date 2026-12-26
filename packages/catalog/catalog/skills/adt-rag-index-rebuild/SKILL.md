@@ -14,7 +14,7 @@ triggers:
 
 ForgeKit keeps the catalog ID `rag-index` for [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall). Installing this skill only copies instructions. Run the following steps where `sqlrecall-mcp` runs, including inside the gateway runtime if applicable.
 
-For a new installation, use Git and Python 3.10+ in a POSIX shell. Keep the checkout in place for this editable install.
+To install sqlrecall, use Git and Python 3.10+ in a POSIX shell. Keep the checkout in place for this editable install.
 
 ```bash
 git clone https://github.com/LucasSantana-Dev/sqlrecall.git &&
@@ -26,7 +26,7 @@ sqlrecall-build --help
 ```
 
 1. Use the activated environment for subsequent commands. For an MCP client outside that shell, use the absolute path printed by `command -v sqlrecall-mcp`.
-2. On a fresh setup, the help command writes a starter `sources.yaml` without loading a model. Review the file in `~/.sqlrecall` or your configured `RAG_HOME`. Select only the files and directories you intend to index.
+2. If the configuration is missing, the help command writes a starter `sources.yaml` without loading a model. Review the file in `~/.sqlrecall` or your configured `RAG_HOME`. Select only the files and directories you intend to index.
 3. Run `sqlrecall-build` to index those sources. The first model download needs network access.
 4. Run `sqlrecall-query --fast "a known phrase from your files"` with a phrase from your corpus. Verify that the results cite the expected file.
 

@@ -105,7 +105,7 @@ Verify by asking Codex `"merge this PR"` — it should propose `/merge-confident
 
 ### 4. Verify the shared RAG index
 
-Both tools should query the same [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) corpus (formerly Shelfmark). Use Git and Python 3.10+ on the machine running the MCP servers. Keep the checkout in place for the editable install. In a POSIX shell, run the following for a new installation.
+Both tools should query the same [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) corpus (formerly Shelfmark). Use Git and Python 3.10+ on the machine running the MCP servers. Keep the checkout in place for the editable install. Run these commands in a POSIX shell.
 
 ```bash
 git clone https://github.com/LucasSantana-Dev/sqlrecall.git &&
@@ -113,7 +113,7 @@ cd sqlrecall &&
 python3 -m venv .venv &&
 . .venv/bin/activate &&
 python -m pip install -e . &&
-sqlrecall-build --help # creates a starter sources.yaml on a fresh setup
+sqlrecall-build --help # creates a starter sources.yaml if missing
 ```
 
 Review your sources before running the build.
