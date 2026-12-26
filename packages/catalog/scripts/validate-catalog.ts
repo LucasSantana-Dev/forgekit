@@ -103,8 +103,14 @@ async function main() {
   const existingIds = new Set(allEntries.map((e) => `${e.kind}:${e.id}`));
   for (const c of allEntries.filter((e) => e.kind === "collection")) {
     const items = (c.data.items as Array<{ kind: string; id: string }> | undefined) ?? [];
+    const seen = new Set<string>();
     for (const item of items) {
       const ref = `${item.kind}:${item.id}`;
+      if (seen.has(ref)) {
+        console.error(`❌ collection ${c.id} has duplicate item ${ref}`);
+        failures++;
+      }
+      seen.add(ref);
       if (!existingIds.has(ref)) {
         console.error(`❌ collection ${c.id} references missing ${ref}`);
         failures++;

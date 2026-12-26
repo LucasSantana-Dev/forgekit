@@ -36,6 +36,7 @@
     "test:coverage": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "lint": "eslint scripts/ test/",
     "catalog:validate": "pnpm --filter @forge-kit/catalog-scripts run validate",
+    "catalog:test": "pnpm --filter @forge-kit/catalog-scripts run test",
     "catalog:index": "pnpm --filter @forge-kit/catalog-scripts run index",
     "catalog:llms": "pnpm --filter @forge-kit/catalog-scripts run llms",
     "cli:build": "pnpm --filter forge-kit run build",
@@ -45,7 +46,7 @@
     "web:test:e2e": "pnpm --filter @forge-kit/web run test:e2e",
     "web:build": "pnpm --filter @forge-kit/web run build",
     "setup:check": "bash packages/setup/scripts/ci-check.sh",
-    "workspace:validate": "npm run validate && npm run lint && npm run test && pnpm run catalog:validate && pnpm run catalog:llms && pnpm run cli:typecheck && pnpm run cli:test && pnpm run web:build",
+    "workspace:validate": "npm run validate && npm run lint && npm run test && pnpm run catalog:validate && pnpm run catalog:test && pnpm run catalog:llms && pnpm run cli:typecheck && pnpm run cli:test && pnpm run web:build",
     "format": "prettier --write \"**/*.{md,json,yml,yaml}\" --ignore-path .prettierignore",
     "format:check": "prettier --check \"**/*.{md,json,yml,yaml}\" --ignore-path .prettierignore"
   },
