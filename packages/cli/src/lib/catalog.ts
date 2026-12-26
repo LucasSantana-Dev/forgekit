@@ -18,6 +18,12 @@ export interface CatalogIndex {
   entries: IndexEntry[];
 }
 
+export interface Catalog {
+  index: CatalogIndex;
+  loadFile(repoRelativePath: string): Promise<string>;
+  tryLoadFile(repoRelativePath: string): Promise<string | null>;
+}
+
 const REPO_RAW_BASE = "https://raw.githubusercontent.com/LucasSantana-Dev/forgekit/main";
 const CATALOG_REPO_PATH = "packages/catalog/catalog";
 const CATALOG_URL = `${REPO_RAW_BASE}/${CATALOG_REPO_PATH}/index.json`;
@@ -49,16 +55,19 @@ async function writeCache(index: CatalogIndex): Promise<void> {
   await writeFile(CACHE_PATH, JSON.stringify(index, null, 2));
 }
 
-async function readLocalIndex(): Promise<CatalogIndex | null> {
-  // If `forge-kit` is run from inside a checkout, prefer local over remote.
+async function readLocalCatalog(): Promise<Catalog | null> {
+  // Select the index and its files from the same checkout. Never mix a local
+  // index with another catalog or with raw files from the remote main branch.
   const candidates = [
-    path.resolve(process.cwd(), "packages/catalog/catalog/index.json"),
-    path.resolve(process.cwd(), "catalog/index.json"),
+    path.resolve(process.cwd(), CATALOG_REPO_PATH),
+    path.resolve(process.cwd(), "catalog"),
   ];
-  for (const candidate of candidates) {
+  for (const root of candidates) {
+    const candidate = path.join(root, "index.json");
     if (!existsSync(candidate)) continue;
     try {
-      return JSON.parse(await readFile(candidate, "utf8"));
+      const index = JSON.parse(await readFile(candidate, "utf8")) as CatalogIndex | null;
+      return index ? catalogFrom(index, root) : null;
     } catch {
       return null;
     }
@@ -66,20 +75,55 @@ async function readLocalIndex(): Promise<CatalogIndex | null> {
   return null;
 }
 
-export async function loadIndex(opts: { offline?: boolean } = {}): Promise<CatalogIndex> {
-  const local = await readLocalIndex();
+function catalogPath(repoRelativePath: string): string {
+  return repoRelativePath.startsWith("catalog/")
+    ? repoRelativePath.slice("catalog/".length)
+    : repoRelativePath;
+}
+
+function catalogFrom(index: CatalogIndex, root?: string): Catalog {
+  async function loadFile(repoRelativePath: string): Promise<string> {
+    if (!root) return fetchRawFile(repoRelativePath);
+    const candidate = path.resolve(root, catalogPath(repoRelativePath));
+    const relative = path.relative(root, candidate);
+    if (
+      !relative || relative === ".." || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)
+    ) {
+      throw new Error(`Invalid catalog path: ${repoRelativePath}`);
+    }
+    return readFile(candidate, "utf8");
+  }
+  return {
+    index,
+    loadFile,
+    async tryLoadFile(repoRelativePath) {
+      try {
+        return await loadFile(repoRelativePath);
+      } catch (err) {
+        // A missing optional local file is not a reason to borrow from main.
+        // Preserve errors such as an unreadable local file; remote probes
+        // retain their existing best-effort behavior.
+        if (!root || (err as NodeJS.ErrnoException).code === "ENOENT") return null;
+        throw err;
+      }
+    },
+  };
+}
+
+export async function loadCatalog(opts: { offline?: boolean } = {}): Promise<Catalog> {
+  const local = await readLocalCatalog();
   if (local) return local;
 
   if (!opts.offline) {
     const remote = await fetchRemoteIndex();
     if (remote) {
       await writeCache(remote).catch(() => {});
-      return remote;
+      return catalogFrom(remote);
     }
   }
 
   const cached = await readCachedIndex();
-  if (cached) return cached;
+  if (cached) return catalogFrom(cached);
 
   throw new Error(
     `Could not load catalog index. Network unavailable and no cache at ${CACHE_PATH}.\n` +
@@ -87,11 +131,12 @@ export async function loadIndex(opts: { offline?: boolean } = {}): Promise<Catal
   );
 }
 
+export async function loadIndex(opts: { offline?: boolean } = {}): Promise<CatalogIndex> {
+  return (await loadCatalog(opts)).index;
+}
+
 export async function fetchRawFile(repoRelativePath: string): Promise<string> {
-  const catalogRelativePath = repoRelativePath.startsWith("catalog/")
-    ? repoRelativePath.slice("catalog/".length)
-    : repoRelativePath;
-  const url = `${REPO_RAW_BASE}/${CATALOG_REPO_PATH}/${catalogRelativePath}`;
+  const url = `${REPO_RAW_BASE}/${CATALOG_REPO_PATH}/${catalogPath(repoRelativePath)}`;
   const res = await fetch(url);
   if (!res.ok) throw new Error(`GET ${url} → ${res.status}`);
   return await res.text();

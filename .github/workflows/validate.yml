@@ -145,6 +145,8 @@ jobs:
         run: pnpm run catalog:validate
       - name: Typecheck CLI
         run: pnpm run cli:typecheck
+      - name: Test CLI
+        run: pnpm run cli:test
       - name: Build web app
         run: pnpm run web:build
 
