@@ -73,6 +73,14 @@ Agents execute in gated phases (`PLAN → IMPLEMENT → VERIFY → REVIEW → SE
 
 ---
 
+## Companion projects
+
+Discover individual building blocks in ForgeKit. For a portable, versioned coding setup, use [ShareKit](https://github.com/LucasSantana-Dev/sharekit) to preview, install, update, and roll back a [ShareKit Profile](https://github.com/LucasSantana-Dev/sharekit-profile). Start with `npx @lucassantana/sharekit preview LucasSantana-Dev`; review and explicitly opt into executable hooks before installing them. Install a profile through one distribution method to avoid duplicate hooks.
+
+For source-cited local memory and code retrieval, configure [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) with your own sources. The [rag-index catalog entry](https://forgekit.lucassantana.tech/servers/rag-index/) retains its stable ID, but now points to the maintained `sqlrecall-mcp` server. These are independent projects: ForgeKit does not bundle or start sqlrecall automatically.
+
+---
+
 ## Guides
 
 - **New here:** [10-minute start](docs/guides/ten-minute-start.md) · [pick your first tool](docs/guides/pick-your-first-tool.md) · [getting started](docs/guides/getting-started.md)

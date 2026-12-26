@@ -1847,13 +1847,13 @@
     {
       "kind": "server",
       "id": "rag-index",
-      "name": "RAG Index",
-      "description": "Local-first MCP server backing semantic recall over the ai-dev-toolkit knowledge corpus — code, memory notes, plans, handoffs, skill docs, repo READMEs, commit messages, and session transcripts. Embedding inference runs entirely on-device (HF Hub offline) against a SQLite-backed vector store. Exposes `rag_query` for fuzzy / cross-file lookups that grep cannot handle. Best for `recall`, `context-pack`, and `wake-up` skill workflows.",
+      "name": "sqlrecall (RAG Index)",
+      "description": "Local-first MCP server for hybrid BM25 and embedding search over code, notes, plans, handoffs, and repository docs in SQLite. Exposes rag_query with source citations and search_knowledge for durable knowledge. Formerly Shelfmark; the rag-index catalog ID remains stable. Index your own sources before connecting the server.",
       "tags": [
         "rag",
         "retrieval",
         "memory",
-        "ai-dev-toolkit",
+        "sqlrecall",
         "local"
       ],
       "collectionMembership": [
@@ -3012,7 +3012,7 @@
       "collectionMembership": [
         "web-app-development"
       ],
-      "version": "0.2.0",
+      "version": "0.3.0",
       "deprecated": false
     },
     {
