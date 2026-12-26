@@ -61,3 +61,19 @@ test("the rebuild skill separates public sqlrecall setup from private scripts", 
   expect(guide).not.toMatch(/\.claude\/rag-index|build\.py/);
   expect(personal).toContain("build.py --incremental");
 });
+
+test("public setup uses an installable source checkout across the catalog", () => {
+  const server = parse(read(`${catalog}servers/rag-index.yaml`));
+  const skill = read(`${catalog}skills/adt-rag-index-rebuild/SKILL.md`);
+  const parity = read(`${catalog}docs/codex-parity.md`);
+  const prerequisites = server.usage.prerequisites.join(" ");
+  for (const text of [skill, parity, prerequisites]) {
+    expect(text).not.toMatch(/\bpipx?\s+install\s+sqlrecall\b/i);
+    expect(text).toContain("pip install -e .");
+  }
+  for (const guide of [skill.split(/^## Private workflow/m)[0], parity]) {
+    expect(guide).toContain(`git clone ${server.homepage}.git`);
+    expect(guide).toContain("python3 -m venv .venv");
+    expect(guide).toContain(". .venv/bin/activate");
+  }
+});
