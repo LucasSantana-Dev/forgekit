@@ -105,26 +105,33 @@ Verify by asking Codex `"merge this PR"` — it should propose `/merge-confident
 
 ### 4. Verify the shared RAG index
 
-Both tools should query the same RAG corpus. Wire the MCP server in `~/.codex/config.toml`:
+Both tools should query the same [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) corpus (formerly Shelfmark). Install the maintained package once on the machine that runs the MCP servers; do not install the frozen ForgeKit RAG snapshot.
+
+```bash
+pipx install sqlrecall
+sqlrecall-build # first run creates a starter sources.yaml
+# Edit ~/.sqlrecall/sources.yaml (or the configured RAG_HOME) to select your sources.
+sqlrecall-build
+sqlrecall-query --fast "a known topic in one of your indexed files"
+```
+
+The first build downloads the embedding model. Once the model is cached, configure the server in `~/.codex/config.toml` (keep the existing catalog ID `rag-index`). Back up any existing block before changing it.
 
 ```toml
 [mcp_servers.rag-index]
-command = "/Users/<you>/.claude/rag-index/venv/bin/python"
-args = ["/Users/<you>/.claude/rag-index/mcp_server.py"]
+command = "sqlrecall-mcp"
+args = []
 
 [mcp_servers.rag-index.env]
 HF_HUB_OFFLINE = "1"
 TRANSFORMERS_OFFLINE = "1"
 ```
 
-Sanity-check from any session:
+If the MCP host cannot find `sqlrecall-mcp` on its PATH, use the executable's absolute path. Configure Claude Code to use the same sqlrecall installation and index using its [MCP server instructions](https://github.com/LucasSantana-Dev/sqlrecall#mcp-server-agent-integration); if you use a custom `RAG_HOME`, set it consistently for the build and both MCP clients. Review sources and client-layer isolation before sharing the index.
 
-```bash
-~/.claude/rag-index/venv/bin/python -c "import mcp_server; print('ok')"
-ls -lh ~/.claude/rag-index/index.sqlite  # should be modified within last 24h
-```
+From inside Codex, invoke `rag_query` with a known-good query and confirm the corresponding file and source citation appear in the top results. Repeat in Claude Code. Older ForgeKit hooks and skills that refer to the frozen RAG snapshot's executable paths do not automatically migrate with this MCP configuration.
 
-From inside Codex, invoke `rag_query` with a known-good query (e.g. a memory topic you wrote recently) and confirm the corresponding file surfaces in the top results.
+If registering through `forge-kit add-server rag-index`, install the executable, cached model and index in the gateway runtime. Export optional `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` in the shell issuing that command after the model is cached: the CLI forwards those values to the registered upstream.
 
 ## Project-scoped vs global memory priority
 
@@ -168,7 +175,7 @@ find .agents/memory -type l -delete
 cp ~/.codex/AGENTS.md.bak-<timestamp> ~/.codex/AGENTS.md
 ```
 
-The RAG MCP wiring is purely additive — removing the `[mcp_servers.rag-index]` block from `config.toml` reverts it.
+If the RAG MCP block was new, remove the `[mcp_servers.rag-index]` block and its environment subsection from `config.toml` to revert it. If you replaced a legacy configuration, restore your saved block instead. Neither action deletes the sqlrecall index.
 
 ## When NOT to use this pattern
 

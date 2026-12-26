@@ -6,10 +6,10 @@ command: sqlrecall-mcp
 args: []
 env:
   - name: HF_HUB_OFFLINE
-    description: Set to 1 in the MCP host after the embedding model is cached to prevent Hub requests.
+    description: Set to 1 after the embedding model is cached to prevent Hub requests (export in the CLI shell when using forge-kit add-server).
     required: false
   - name: TRANSFORMERS_OFFLINE
-    description: Set to 1 after the initial model download to use cached model files only.
+    description: Set to 1 after the initial model download to use cached model files only (export in the CLI shell when using forge-kit add-server).
     required: false
 tags:
   - rag

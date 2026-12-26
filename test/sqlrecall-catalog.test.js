@@ -33,3 +33,12 @@ test("both locale guides point to sqlrecall rather than the frozen engine", () =
     expect(text).not.toContain("cp -r kit/rag/scripts/");
   }
 });
+
+test("the related Codex parity guide uses the same maintained MCP contract", () => {
+  const guide = read(`${catalog}docs/codex-parity.md`);
+  const server = parse(read(`${catalog}servers/rag-index.yaml`));
+  expect(guide).toContain(`[mcp_servers.${server.id}]`);
+  expect(guide).toContain(`command = "${server.command}"`);
+  expect(guide).toContain("sqlrecall-build");
+  expect(guide).not.toContain(".claude/rag-index/venv/bin/python");
+});
