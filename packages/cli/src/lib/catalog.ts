@@ -32,7 +32,7 @@ const CACHE_PATH = path.join(os.homedir(), ".cache", "forge-kit", "catalog-index
 
 const DEFAULT_FETCH_TIMEOUT_MS = 10_000;
 
-function catalogFetchSignal(): AbortSignal {
+export function catalogFetchSignal(): AbortSignal {
   const timeout = Number(process.env.FORGE_KIT_FETCH_TIMEOUT_MS);
   // Avoid invalid or overflowing timers; missing and invalid overrides use
   // the default rather than disabling the timeout.

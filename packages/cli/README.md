@@ -77,7 +77,7 @@ npx forge-kit doctor
 
 ## Data sources
 
-- **Catalog index**: fetched from `main` branch on every run (cached under `~/.cache/forge-kit/`). If the remote request fails or times out, the cached index is used when available. Remote catalog index and entry-file requests time out after 10 seconds by default; set `FORGE_KIT_FETCH_TIMEOUT_MS` to a positive integer in milliseconds to override it. Invalid values use the default.
+- **Catalog index**: fetched from `main` branch on every run (cached under `~/.cache/forge-kit/`). If the remote request fails or times out, the cached index is used when available. Remote catalog index, entry-file, and external skill source requests time out after 10 seconds by default; set `FORGE_KIT_FETCH_TIMEOUT_MS` to a positive integer in milliseconds to override it. Invalid values use the default.
 - **Running from inside a cloned repo**: local `packages/catalog/catalog/index.json` wins.
 
 ## License
