@@ -1,6 +1,6 @@
 ---
 name: rag-index-rebuild
-description: Trigger a full or incremental reindex of the RAG corpus
+description: Rebuild a sqlrecall index or maintain an existing private rag-index checkout
 triggers:
   - rag rebuild
   - reindex
@@ -10,9 +10,24 @@ triggers:
 
 # RAG Index Rebuild
 
+## Public workflow with sqlrecall
+
+ForgeKit keeps the catalog ID `rag-index` for [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall). Installing this skill only copies instructions. Run the following steps where `sqlrecall-mcp` runs, including inside the gateway runtime if applicable.
+
+1. For a new installation with Python 3.10+ and pipx, run `pipx install sqlrecall` and then `sqlrecall-build` to create the starter configuration.
+2. Review `sources.yaml` in `~/.sqlrecall` or your configured `RAG_HOME`. Select only the files and directories you intend to index.
+3. Run `sqlrecall-build` to index those sources. The first model download needs network access.
+4. Run `sqlrecall-query --fast "a known phrase from your files"` with a phrase from your corpus. Verify that the results cite the expected file.
+
+Stop here for sqlrecall. If a command is missing, check the installation and PATH in that runtime.
+
+## Private workflow for existing rag-index users only
+
+Use the remaining instructions only if you explicitly manage a separate private checkout with `~/.claude/rag-index/build.py` and its own `venv/bin/python`. If either is missing, stop. The scripts, timings and example counts below are specific to that setup.
+
 Reindex the local RAG corpus to add new documents, update stale chunks, or recover from corruption. Choose between **full rebuild** (clean slate, slow) and **incremental** (fast, targets specific files).
 
-## When to rebuild
+### When to rebuild
 
 | Scenario | Command | Time |
 |----------|---------|------|
@@ -22,18 +37,18 @@ Reindex the local RAG corpus to add new documents, update stale chunks, or recov
 | Corpus corruption suspected | Full rebuild | ~5-10 min |
 | Drift accumulation >50 chunks | Full rebuild | ~5-10 min |
 
-## When NOT to rebuild
+### When NOT to rebuild
 
 - **Just queried and got bad results.** Likely a curation/corpus gap, not an index bug. Try the `adt-rag-curate` skill first.
 - **Index is <1 week old.** Drift detection runs automatically at session start. Manual rebuild only if you've made recent bulk edits.
 - **Testing retrieval logic.** Use a static index; don't rebuild during active development.
 
-## Full rebuild (clean slate)
+### Full rebuild (clean slate)
 
 Drops the index and reconstructs all chunks from source files.
 
 ```bash
-cd ~/.claude/rag-index
+cd ~/.claude/rag-index &&
 venv/bin/python build.py
 ```
 
@@ -50,12 +65,12 @@ Total chunks: 14,355
 Time: 7m 42s
 ```
 
-## Incremental rebuild (targeted files)
+### Incremental rebuild (targeted files)
 
 Add new documents or refresh stale ones without rebuilding the entire index.
 
 ```bash
-cd ~/.claude/rag-index
+cd ~/.claude/rag-index &&
 venv/bin/python build.py --incremental file1.md file2.md
 ```
 
@@ -78,12 +93,12 @@ venv/bin/python build.py --incremental ~/Desenvolvimento/forgekit/src/*.py
 - Existing chunks from other files remain untouched
 - Much faster than full rebuild
 
-## Finding what needs reindexing
+### Finding what needs reindexing
 
 Run the report script to see stale/missing chunks:
 
 ```bash
-cd ~/.claude/rag-index
+cd ~/.claude/rag-index &&
 venv/bin/python report.py
 ```
 
@@ -103,12 +118,12 @@ Incremental reindex those files:
 venv/bin/python build.py --incremental ~/.claude/standards/updated-file.md
 ```
 
-## Post-rebuild verification
+### Post-rebuild verification
 
 Test a query against the fresh index:
 
 ```bash
-cd ~/.claude/rag-index
+cd ~/.claude/rag-index &&
 venv/bin/python query.py "your test question" --top 5
 ```
 
@@ -128,7 +143,7 @@ Compare to baseline:
 
 If counts drop significantly, the rebuild may have skipped a source. Check `build.py` configuration.
 
-## Troubleshooting
+### Troubleshooting
 
 **"No chunks added"** after incremental rebuild
 - Verify the file path exists and is in a tracked source dir
@@ -143,7 +158,7 @@ If counts drop significantly, the rebuild may have skipped a source. Check `buil
 - Ensure `venv` is active and `all-MiniLM-L6-v2` model is downloaded: `venv/bin/python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"`
 - If model is missing, download it: the first run will auto-download (~100MB)
 
-## See also
+### See also
 
 - `adt-rag-quality`, evaluate retrieval quality and find zero-hit gaps
 - `adt-rag-drift`, detect and fix stale chunks

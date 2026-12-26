@@ -42,3 +42,21 @@ test("the related Codex parity guide uses the same maintained MCP contract", () 
   expect(guide).toContain("sqlrecall-build");
   expect(guide).not.toContain(".claude/rag-index/venv/bin/python");
 });
+
+test("the rebuild skill separates public sqlrecall setup from private scripts", () => {
+  const server = parse(read(`${catalog}servers/rag-index.yaml`));
+  const id = "adt-rag-index-rebuild";
+  const skill = `${catalog}skills/${id}/`;
+  const manifest = JSON.parse(read(`${skill}manifest.json`));
+  const entry = JSON.parse(read(`${catalog}index.json`)).entries.find(
+    (item) => item.kind === "skill" && item.id === id,
+  );
+  expect(entry.description).toBe(manifest.description);
+  expect(entry.description).toContain("sqlrecall");
+  const [guide, personal] = read(`${skill}SKILL.md`).split(/^## Private workflow/m);
+  expect(guide).toContain(server.homepage);
+  expect(guide).toContain(server.command);
+  expect(guide).toMatch(/sqlrecall-build[\s\S]*sources\.yaml[\s\S]*sqlrecall-build/);
+  expect(guide).not.toMatch(/\.claude\/rag-index|build\.py/);
+  expect(personal).toContain("build.py --incremental");
+});

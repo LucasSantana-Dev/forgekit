@@ -1,7 +1,7 @@
 {
   "id": "adt-rag-index-rebuild",
   "name": "RAG Index Rebuild",
-  "description": "Trigger a full or incremental reindex of the RAG corpus",
+  "description": "Rebuild a sqlrecall index or maintain an existing private rag-index checkout",
   "version": "0.1.0",
   "tags": [
     "skill-md",
@@ -26,7 +26,7 @@
   "translations": {
     "pt-BR": {
       "name": "Reindexação RAG",
-      "description": "Dispara reindexação completa ou incremental do corpus RAG local"
+      "description": "Reconstrua o índice do sqlrecall ou mantenha uma instalação privada existente do rag-index"
     }
   }
 }
