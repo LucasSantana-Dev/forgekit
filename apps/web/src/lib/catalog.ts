@@ -155,6 +155,42 @@ async function listDirs(dir: string): Promise<string[]> {
   return out.sort();
 }
 
+// Guard the minimum display/routing fields after decoding. The separate
+// catalog:validate command still validates the complete per-kind schemas.
+async function readCatalogEntry<T>(
+  file: string,
+  parse: (raw: string) => unknown,
+  label: "name" | "title" = "name",
+): Promise<T | null> {
+  const raw = await readFile(file, "utf8");
+  let data: unknown;
+  try {
+    data = parse(raw);
+  } catch {
+    console.warn(`Skipping invalid catalog entry ${file}: could not parse metadata`);
+    return null;
+  }
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    console.warn(`Skipping invalid catalog entry ${file}: expected an object`);
+    return null;
+  }
+  const record = data as Record<string, unknown>;
+  const missing = ["id", label, "description"].filter((field) => {
+    const value = record[field];
+    return typeof value !== "string" || value.trim().length === 0;
+  });
+  if (missing.length > 0) {
+    console.warn(`Skipping invalid catalog entry ${file}: expected non-empty ${missing.join(", ")}`);
+    return null;
+  }
+  return data as T;
+}
+
+function parseMarkdown(raw: string): unknown {
+  const { data, content } = matter(raw);
+  return { ...data, body: content };
+}
+
 export async function getSkills(): Promise<Skill[]> {
   const dir = path.join(CATALOG, "skills");
   const out: Skill[] = [];
@@ -162,7 +198,8 @@ export async function getSkills(): Promise<Skill[]> {
     const mPath = path.join(dir, slug, "manifest.json");
     const sPath = path.join(dir, slug, "SKILL.md");
     if (!existsSync(mPath)) continue;
-    const manifest = JSON.parse(await readFile(mPath, "utf8")) as Omit<Skill, "body">;
+    const manifest = await readCatalogEntry<Omit<Skill, "body">>(mPath, JSON.parse);
+    if (!manifest) continue;
     const body = existsSync(sPath) ? matter(await readFile(sPath, "utf8")).content : "";
     out.push({ ...manifest, body });
   }
@@ -173,8 +210,8 @@ export async function getServers(): Promise<Server[]> {
   const dir = path.join(CATALOG, "servers");
   const out: Server[] = [];
   for (const file of await listFiles(dir, ".yaml")) {
-    const data = yaml.load(await readFile(path.join(dir, file), "utf8")) as Server;
-    out.push(data);
+    const data = await readCatalogEntry<Server>(path.join(dir, file), yaml.load);
+    if (data) out.push(data);
   }
   return out;
 }
@@ -183,7 +220,8 @@ export async function getCollections(): Promise<Collection[]> {
   const dir = path.join(CATALOG, "collections");
   const out: Collection[] = [];
   for (const file of await listFiles(dir, ".yaml")) {
-    out.push(yaml.load(await readFile(path.join(dir, file), "utf8")) as Collection);
+    const data = await readCatalogEntry<Collection>(path.join(dir, file), yaml.load);
+    if (data) out.push(data);
   }
   return out;
 }
@@ -192,9 +230,8 @@ export async function getDocs(): Promise<Doc[]> {
   const dir = path.join(CATALOG, "docs");
   const out: Doc[] = [];
   for (const file of await listFiles(dir, ".md")) {
-    const raw = await readFile(path.join(dir, file), "utf8");
-    const { data, content } = matter(raw);
-    out.push({ ...(data as Omit<Doc, "body">), body: content });
+    const data = await readCatalogEntry<Doc>(path.join(dir, file), parseMarkdown, "title");
+    if (data) out.push(data);
   }
   return out;
 }
@@ -203,9 +240,8 @@ export async function getTutorials(): Promise<Tutorial[]> {
   const dir = path.join(CATALOG, "tutorials");
   const out: Tutorial[] = [];
   for (const file of await listFiles(dir, ".md")) {
-    const raw = await readFile(path.join(dir, file), "utf8");
-    const { data, content } = matter(raw);
-    out.push({ ...(data as Omit<Tutorial, "body">), body: content });
+    const data = await readCatalogEntry<Tutorial>(path.join(dir, file), parseMarkdown, "title");
+    if (data) out.push(data);
   }
   return out;
 }
@@ -305,9 +341,8 @@ export async function getAgents(): Promise<Agent[]> {
   const dir = path.join(CATALOG, "agents");
   const out: Agent[] = [];
   for (const file of await listFiles(dir, ".md")) {
-    const raw = await readFile(path.join(dir, file), "utf8");
-    const { data, content } = matter(raw);
-    out.push({ ...(data as Omit<Agent, "body">), body: content });
+    const data = await readCatalogEntry<Agent>(path.join(dir, file), parseMarkdown);
+    if (data) out.push(data);
   }
   return out;
 }
@@ -336,13 +371,14 @@ export async function getHooks(): Promise<Hook[]> {
   for (const slug of await listDirs(base)) {
     const manifestPath = path.join(base, slug, "manifest.json");
     if (!existsSync(manifestPath)) continue;
-    const data = JSON.parse(await readFile(manifestPath, "utf8"));
+    const data = await readCatalogEntry<Omit<Hook, "script">>(manifestPath, JSON.parse);
+    if (!data) continue;
     // Find the script next to manifest.json.
     const { readdir } = await import("node:fs/promises");
     const files = await readdir(path.join(base, slug));
     const scriptFile = files.find((f) => /^script\./.test(f)) ?? files.find((f) => /\.(sh|py|bash|zsh)$/.test(f));
     const script = scriptFile ? await readFile(path.join(base, slug, scriptFile), "utf8") : "";
-    out.push({ ...(data as Omit<Hook, "script">), script });
+    out.push({ ...data, script });
   }
   return out;
 }
@@ -368,10 +404,11 @@ export async function getCommands(): Promise<Command[]> {
   for (const slug of await listDirs(base)) {
     const manifestPath = path.join(base, slug, "manifest.json");
     if (!existsSync(manifestPath)) continue;
-    const data = JSON.parse(await readFile(manifestPath, "utf8"));
+    const data = await readCatalogEntry<Omit<Command, "body">>(manifestPath, JSON.parse);
+    if (!data) continue;
     const cmdPath = path.join(base, slug, "command.md");
     const body = existsSync(cmdPath) ? await readFile(cmdPath, "utf8") : "";
-    out.push({ ...(data as Omit<Command, "body">), body });
+    out.push({ ...data, body });
   }
   return out;
 }
@@ -399,12 +436,13 @@ export async function getTools(): Promise<Tool[]> {
   for (const slug of await listDirs(base)) {
     const manifestPath = path.join(base, slug, "manifest.json");
     if (!existsSync(manifestPath)) continue;
-    const data = JSON.parse(await readFile(manifestPath, "utf8"));
+    const data = await readCatalogEntry<Omit<Tool, "script">>(manifestPath, JSON.parse);
+    if (!data) continue;
     const { readdir } = await import("node:fs/promises");
     const entries = await readdir(path.join(base, slug), { withFileTypes: true });
     const scriptFile = entries.find((e) => e.isFile() && e.name !== "manifest.json")?.name;
     const script = scriptFile ? await readFile(path.join(base, slug, scriptFile), "utf8") : "";
-    out.push({ ...(data as Omit<Tool, "script">), script });
+    out.push({ ...data, script });
   }
   return out;
 }

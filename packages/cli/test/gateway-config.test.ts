@@ -133,3 +133,29 @@ test("missing file or repository root preserves unset token and default settings
   assert.deepEqual(await loadGatewayConfig(root), defaults);
   assert.deepEqual(await loadGatewayConfig(), defaults);
 });
+
+test("accepts the full valid gateway port range", async () => {
+  for (const port of [1, 4444, 65535]) {
+    process.env.GATEWAY_PORT = String(port);
+    const config = await loadGatewayConfig();
+    assert.equal(config.port, port);
+    assert.equal(config.baseUrl, `http://127.0.0.1:${port}`);
+  }
+});
+
+test("rejects invalid gateway ports before building the URL", async () => {
+  for (const input of ["0", "-1", "65536", "99999", "1.5", "not-a-port", "Infinity", ""]) {
+    process.env.GATEWAY_PORT = input;
+    await assert.rejects(loadGatewayConfig(), {
+      message: `GATEWAY_PORT must be an integer between 1 and 65535 (got: ${Number(input)})`,
+    });
+  }
+});
+
+test("rejects invalid gateway ports even with an explicit URL", async () => {
+  process.env.GATEWAY_PORT = "0";
+  process.env.ADTL_GATEWAY_URL = "http://gateway.invalid";
+  await assert.rejects(loadGatewayConfig(), {
+    message: "GATEWAY_PORT must be an integer between 1 and 65535 (got: 0)",
+  });
+});
