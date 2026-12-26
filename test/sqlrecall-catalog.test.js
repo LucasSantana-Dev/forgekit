@@ -1,0 +1,44 @@
+import { test, expect } from "@jest/globals";
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+
+const root = new URL("../", import.meta.url);
+const read = (relative) => readFileSync(new URL(relative, root), "utf8");
+const catalog = "packages/catalog/catalog/";
+
+test("the legacy RAG catalog ID discovers the maintained sqlrecall server", () => {
+  const server = parse(read(`${catalog}servers/rag-index.yaml`));
+  const index = JSON.parse(read(`${catalog}index.json`));
+  const entry = index.entries.find(
+    (item) => item.kind === "server" && item.id === "rag-index",
+  );
+  expect(server.id).toBe("rag-index");
+  expect(server.command).toBe("sqlrecall-mcp");
+  expect(server.args).toEqual([]);
+  expect(server.homepage).toBe("https://github.com/LucasSantana-Dev/sqlrecall");
+  expect(server.usage.prerequisites.join(" ")).toContain("sqlrecall-build");
+  expect(entry.name).toBe(server.name);
+  expect(entry.description).toBe(server.description);
+  expect(entry.collectionMembership).toContain("context-rag-launchpad");
+});
+
+test("both locale guides point to sqlrecall rather than the frozen engine", () => {
+  for (const guide of [
+    "packages/core/kit/rag/README.md",
+    "locales/pt-BR/kit/rag/README.md",
+  ]) {
+    const text = read(guide);
+    expect(text).toContain("https://github.com/LucasSantana-Dev/sqlrecall");
+    expect(text).not.toContain("https://github.com/LucasSantana-Dev/shelfmark");
+    expect(text).not.toContain("cp -r kit/rag/scripts/");
+  }
+});
+
+test("the related Codex parity guide uses the same maintained MCP contract", () => {
+  const guide = read(`${catalog}docs/codex-parity.md`);
+  const server = parse(read(`${catalog}servers/rag-index.yaml`));
+  expect(guide).toContain(`[mcp_servers.${server.id}]`);
+  expect(guide).toContain(`command = "${server.command}"`);
+  expect(guide).toContain("sqlrecall-build");
+  expect(guide).not.toContain(".claude/rag-index/venv/bin/python");
+});

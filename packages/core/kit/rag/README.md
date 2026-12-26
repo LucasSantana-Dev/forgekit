@@ -1,15 +1,9 @@
-# kit/rag — moved to shelfmark
+# kit/rag: moved to sqlrecall
 
-This module was a snapshot of a private retrieval engine and has stopped
-tracking upstream. The engine now lives as a standalone, maintained project:
+This module is a frozen snapshot of an earlier retrieval engine. The maintained, standalone project is **[sqlrecall (formerly Shelfmark)](https://github.com/LucasSantana-Dev/sqlrecall)**.
 
-**https://github.com/LucasSantana-Dev/shelfmark**
+sqlrecall provides hybrid BM25 and embedding retrieval in SQLite, an MCP server, incremental reindexing, and a public evaluation harness. Follow its quickstart: install `sqlrecall`, run `sqlrecall-build` to create `sources.yaml`, configure your own sources, and rebuild. The first model download requires a network connection; retrieval can run offline afterwards.
 
-shelfmark ships the current version of everything that was here (hybrid
-BM25 + embedding retrieval, MCP server, incremental reindex, Claude Code hook
-examples) plus the eval harness, a frozen-holdout regression gate, and a
-reproducible public benchmark that this snapshot never had.
+ForgeKit keeps the existing [rag-index catalog entry](https://forgekit.lucassantana.tech/servers/rag-index/) for discovery, now pointing to `sqlrecall-mcp`. Configure that executable in your MCP client using the sqlrecall documentation. If you use ForgeKit's gateway registration, install the executable and index in the gateway runtime, not only on your host.
 
-The files in this directory are kept for existing consumers but are frozen;
-no fixes or features will land here. Migrate by following shelfmark's README
-quickstart — sources.yaml replaces the env-var source configuration.
+The files here remain available for existing consumers, but no fixes or features land in this snapshot. Do not copy its scripts into a new installation.
