@@ -1,0 +1,8 @@
+---
+const { gateway = false } = Astro.props;
+---
+<span>
+  <a href="https://github.com/LucasSantana-Dev/forgekit/blob/main/packages/cli/README.md#install">Build the CLI</a>
+  with Node.js 22+ and pnpm 9.12.0, then run from the repository root.
+  {gateway && <a href="https://github.com/LucasSantana-Dev/forgekit/blob/main/infra/gateway/README.md">Configure the local gateway first.</a>}
+</span>

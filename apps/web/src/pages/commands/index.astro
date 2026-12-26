@@ -1,9 +1,10 @@
 ---
+import CliPrerequisite from "../../components/CliPrerequisite.astro";
 import Base from "../../layouts/Base.astro";
 import Card from "../../components/Card.astro";
 import SearchFilter from "../../components/SearchFilter.astro";
 import { getCommands } from "../../lib/catalog.ts";
-import { deriveProvider } from "../../lib/ui.ts";
+import { deriveProvider, installCommand } from "../../lib/ui.ts";
 
 const commands = await getCommands();
 const base = import.meta.env.BASE_URL;
@@ -24,8 +25,9 @@ const slugify = (s: string) => s.toLowerCase().replace(/\s+/g, "-").replace(/[^a
 <Base title="Commands" description={`Browse ${commands.length} Claude Code slash commands — quick triggers for common workflows like commit, review, plan, ship, and ticket creation.`}>
   <h1>Commands</h1>
   <p class="lead-muted">
+    <CliPrerequisite />
     Claude Code slash commands. Install with
-    <code>npx forge-kit install &lt;id&gt;</code> → lands in
+    <code>{installCommand("command", "<id>")}</code> → lands in
     <code>~/.claude/commands/&lt;id&gt;.md</code>.
   </p>
   {commands.length === 0 ? (

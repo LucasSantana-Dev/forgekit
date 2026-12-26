@@ -91,9 +91,9 @@ export function kindLabel(kind: Kind): string {
 
 export function installCommand(kind: Kind, id: string): string | null {
   if (kind === "skill" || kind === "agent" || kind === "hook" || kind === "command" || kind === "tool") {
-    return `npx forge-kit install ${id}`;
+    return `node packages/cli/dist/index.js install ${id}`;
   }
-  if (kind === "server") return `npx forge-kit add-server ${id}`;
+  if (kind === "server") return `node --env-file=infra/gateway/.env packages/cli/dist/index.js add-server ${id}`;
   return null;
 }
 
@@ -315,7 +315,7 @@ export function deriveProvider(tags: readonly string[] | undefined): Provider {
 
 const PROVIDER_BLURBS: Record<Provider, string> = {
   claude:
-    "Anything that lands in ~/.claude/ — the catalog default. Skills, agents, hooks, and commands compose into a single Claude Code session. Ship-ready: every entry is install-tested via npx forge-kit install.",
+    "Anything that lands in ~/.claude/ — the catalog default. Skills, agents, hooks, and commands compose into a single Claude Code session.",
   codex:
     "Entries wired for OpenAI Codex agents. Skills map to AGENTS.md conventions, model-routing helpers cover GPT-4o through o3, and security patterns guard tool-call surfaces against prompt injection.",
   gemini:

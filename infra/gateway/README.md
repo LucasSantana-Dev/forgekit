@@ -5,7 +5,7 @@ bound to `127.0.0.1` only. Each friend runs their own instance.
 
 ## Quickstart
 
-Create `gateway/.env` with the following (all values required, all local-only):
+From the ForgeKit repository root, [build the CLI](../../packages/cli/README.md#install) with Node.js 22+ and pnpm 9.12.0. Create `infra/gateway/.env` with the following (all values required, all local-only):
 
 ```dotenv
 # openssl rand -hex 32
@@ -21,11 +21,12 @@ GATEWAY_PORT=4444
 Then:
 
 ```bash
+cd infra/gateway
 docker compose up -d
 docker compose ps          # all healthy
-docker compose logs -f gateway   # tail startup
+docker compose logs gateway   # tail startup
 
-# Seed servers from catalog/servers/*.yaml
+# Seed servers from packages/catalog/catalog/servers/*.yaml
 pip install -r seeds/requirements.txt
 python seeds/seed.py
 ```
@@ -33,7 +34,8 @@ python seeds/seed.py
 Wire Claude Code:
 
 ```bash
-npx forge-kit setup-claude
+cd ../..
+node --env-file=infra/gateway/.env packages/cli/dist/index.js setup claude-code
 ```
 
 …or manually in `~/.claude/mcpServers`:

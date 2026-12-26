@@ -28,7 +28,7 @@
 
   <g transform="translate(80,470)" fill="#d4d4d8" font-family="'SF Mono','JetBrains Mono',Menlo,Consolas,monospace" font-size="26">
     <rect x="0" y="0" width="520" height="70" rx="14" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-    <text x="28" y="46">$ npx forge-kit setup</text>
+    <text x="28" y="46">$ pnpm run cli:build</text>
   </g>
 
   <text x="80" y="590" fill="#71717a" font-family="'Geist','Inter',system-ui,-apple-system,sans-serif" font-size="22" font-weight="500" letter-spacing="1">forgekit.lucassantana.tech</text>

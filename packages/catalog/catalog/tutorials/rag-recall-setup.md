@@ -12,7 +12,7 @@ relates_to:
   - kind: skill
     id: adt-rag
   - kind: skill
-    id: adt-rag-context-pack
+    id: adt-rag-index-rebuild
 translations:
   pt-BR:
     title: "Configurar RAG recall na sua sessão do Claude Code"
@@ -21,13 +21,13 @@ translations:
 
 ## Overview
 
-The `adt-rag` skill suite gives Claude persistent memory across prompts in a session. Instead of re-reading the same files repeatedly, Claude retrieves relevant context from a local vector index — keeping your context window lean and responses faster.
+ForgeKit provides the setup instructions. The sqlrecall MCP server searches your local index and returns source citations to Claude Code.
 
 This tutorial covers:
-1. Installing the three RAG skills
+1. Installing the RAG and index setup skills
 2. Indexing your project
-3. Using `adt-rag-recall` in a prompt
-4. Packing context for a dense, focused session
+3. Checking retrieval in a prompt
+4. Summarizing the relevant files with citations
 
 ## Prerequisites
 
@@ -38,10 +38,11 @@ This tutorial covers:
 
 ## Step 1 — Install the skills
 
+[Build the CLI](https://github.com/LucasSantana-Dev/forgekit/blob/main/packages/cli/README.md#install) with Node.js 22+ and pnpm 9.12.0. Run these commands from the ForgeKit root.
+
 ```bash
-npx forge-kit install adt-rag
-npx forge-kit install adt-rag-recall
-npx forge-kit install adt-rag-context-pack
+node packages/cli/dist/index.js install adt-rag
+node packages/cli/dist/index.js install adt-rag-index-rebuild
 ```
 
 Each command copies the skill markdown into `~/.claude/skills/`.
@@ -51,21 +52,13 @@ Verify:
 ls ~/.claude/skills/ | grep rag
 ```
 
-You should see `adt-rag.md`, `adt-rag-recall.md`, `adt-rag-context-pack.md`.
+You should see the directories `adt-rag` and `adt-rag-index-rebuild`.
 
 ---
 
 ## Step 2 — Index your project
 
-In your project directory, run:
-
-```bash
-npx forge-kit rag index .
-```
-
-This walks the repo, embeds relevant files, and writes a `.rag/` index alongside your project. Indexing a typical mid-size repo takes 30–60 seconds.
-
-**Tip:** Add `.rag/` to `.gitignore` — the index is ephemeral and machine-specific.
+Follow the public sqlrecall steps in `~/.claude/skills/adt-rag-index-rebuild/SKILL.md`. Stop at “Stop here for sqlrecall” in that guide. Select your project in `sources.yaml`, run `sqlrecall-build` in the activated environment and verify a known phrase. Connect [sqlrecall-mcp](https://github.com/LucasSantana-Dev/sqlrecall#mcp-server-agent-integration) to Claude Code.
 
 ---
 
@@ -81,22 +74,24 @@ claude
 Then in a prompt:
 
 ```
-/adt-rag-recall What does the auth middleware do?
+Use rag_query to explain the auth middleware and cite the source files.
 ```
 
 Claude retrieves the most relevant files from the index and answers without reading every source file.
 
 ---
 
-## Step 4 — Pack context for a focused session
+## Step 4 — Summarize the evidence for a task
 
-Before starting a complex task, run:
+In the same Claude Code session, adapt this prompt to a task in your project.
 
+```text
+Use rag_query to find the payment flow and its tests. Summarize the
+relevant code and cite the returned file paths for each claim.
+Flag any missing evidence before suggesting changes.
 ```
-/adt-rag-context-pack Refactor the payment flow
-```
 
-Claude builds a dense context pack — a ranked summary of the files most relevant to the task — and loads it into the session. This reduces back-and-forth for tasks that touch multiple files.
+Open a cited file and check that it supports the summary. If the results are sparse, try a specific function name from your project.
 
 ---
 
@@ -104,13 +99,13 @@ Claude builds a dense context pack — a ranked summary of the files most releva
 
 | Symptom | Fix |
 |---------|-----|
-| `index not found` error | Run `npx forge-kit rag index .` from the project root |
+| `index not found` error | Check your configured sources and run `sqlrecall-build` |
 | Stale results after big refactor | Re-run the index command |
-| Index too large | Add irrelevant dirs to `.ragignore` (same syntax as `.gitignore`) |
+| Index too large | Narrow the sources in `sources.yaml` |
 
 ---
 
 ## Next steps
 
 - Combine with `adt-context` to give Claude a curated view of the codebase before indexing
-- Use `adt-rag-context-pack` at the start of each new session for long-running projects
+- Repeat the cited query after reindexing to check that the results reflect your changes
