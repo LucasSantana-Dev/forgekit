@@ -2910,7 +2910,7 @@
       "kind": "skill",
       "id": "adt-rag-index-rebuild",
       "name": "RAG Index Rebuild",
-      "description": "Trigger a full or incremental reindex of the RAG corpus",
+      "description": "Reindex a sqlrecall corpus or maintain an existing private rag-index checkout",
       "tags": [
         "skill-md",
         "forgekit",
