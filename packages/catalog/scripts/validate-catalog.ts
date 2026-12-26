@@ -139,7 +139,9 @@ async function main() {
     for (const entry of allEntries) {
       if (!I18N_REQUIRED.includes(entry.kind)) continue;
       const data = entry.data as Record<string, unknown>;
-      const pt = ((data.translations as { "pt-BR"?: { name?: string; title?: string; description?: string } } | undefined) ?? {})["pt-BR"];
+      const pt = ((data.translations as {
+        "pt-BR"?: { name?: unknown; title?: unknown; description?: unknown };
+      } | undefined) ?? {})["pt-BR"];
       const reasons: string[] = [];
       if (!pt) {
         reasons.push("missing translations.pt-BR");
@@ -147,8 +149,12 @@ async function main() {
         // docs and tutorials use `title`, every other kind uses `name`.
         const nameField = (entry.kind === "doc" || entry.kind === "tutorial") ? "title" : "name";
         const ptName = (entry.kind === "doc" || entry.kind === "tutorial") ? pt.title : pt.name;
-        if (!ptName || ptName.trim() === "") reasons.push(`missing translations.pt-BR.${nameField}`);
-        if (!pt.description || pt.description.trim() === "") reasons.push("missing translations.pt-BR.description");
+        if (typeof ptName !== "string" || ptName.trim() === "") {
+          reasons.push(`missing or invalid translations.pt-BR.${nameField}`);
+        }
+        if (typeof pt.description !== "string" || pt.description.trim() === "") {
+          reasons.push("missing or invalid translations.pt-BR.description");
+        }
       }
       if (reasons.length > 0) {
         console.error(`❌ i18n parity ${entry.kind} ${entry.id} (${entry.path})`);
