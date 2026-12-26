@@ -47,3 +47,12 @@ test("the published RAG tutorial installs catalog skills and delegates indexing 
   assert.ok(tutorial.includes("sqlrecall-build"));
   assert.doesNotMatch(tutorial, /\brag index \./);
 });
+
+test("the RAG tutorial uses public MCP retrieval for a cited summary", () => {
+  const tutorial = read("packages/catalog/catalog/tutorials/rag-recall-setup.md");
+  assert.doesNotMatch(tutorial, /adt-rag-context-pack|\.claude\/rag-index|pack\.py/);
+  const summary = tutorial.split("## Step 4")[1].split("## Troubleshooting")[0];
+  assert.match(summary, /rag_query/);
+  assert.match(summary, /summari[sz]e/i);
+  assert.match(summary, /cite/i);
+});
