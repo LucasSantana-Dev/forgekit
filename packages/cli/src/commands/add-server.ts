@@ -1,8 +1,5 @@
-import path from "node:path";
-import { existsSync } from "node:fs";
-import { readFile } from "node:fs/promises";
 import kleur from "kleur";
-import { loadIndex, fetchRawFile } from "../lib/catalog.js";
+import { loadCatalog } from "../lib/catalog.js";
 import { loadGatewayConfig, pingGateway, registerUpstream } from "../lib/gateway.js";
 
 // Lightweight YAML parser — we only need to decode server manifests, which
@@ -19,15 +16,15 @@ export async function runAddServer(args: string[]): Promise<void> {
     console.error("Usage: forge-kit add-server <server-id>");
     process.exit(2);
   }
-  const index = await loadIndex();
-  const entry = index.entries.find((e) => e.kind === "server" && e.id === id);
+  const catalog = await loadCatalog();
+  const entry = catalog.index.entries.find((e) => e.kind === "server" && e.id === id);
   if (!entry) {
     console.error(kleur.red(`✗ no server with id '${id}'`));
     console.error(kleur.dim("  run `forge-kit list --kind server` to see available servers"));
     process.exit(1);
   }
 
-  const raw = await loadFile(`catalog/servers/${id}.yaml`);
+  const raw = await catalog.loadFile(`catalog/servers/${id}.yaml`);
   const spec = await parseYaml(raw);
 
   const cfg = await loadGatewayConfig(process.cwd());
@@ -60,10 +57,4 @@ export async function runAddServer(args: string[]): Promise<void> {
 
   const result = await registerUpstream(cfg, payload);
   console.log(kleur.green(`✓ registered '${id}' with gateway (id=${result.id})`));
-}
-
-async function loadFile(repoRelPath: string): Promise<string> {
-  const localCandidate = path.resolve(process.cwd(), repoRelPath);
-  if (existsSync(localCandidate)) return readFile(localCandidate, "utf8");
-  return fetchRawFile(repoRelPath);
 }

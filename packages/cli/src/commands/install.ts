@@ -1,8 +1,8 @@
-import { writeFile, mkdir, readFile, chmod } from "node:fs/promises";
+import { writeFile, mkdir, chmod } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import kleur from "kleur";
-import { loadIndex, fetchRawFile } from "../lib/catalog.js";
+import { loadCatalog, type Catalog } from "../lib/catalog.js";
 import {
   ensureSkillsDir,
   ensureAgentsDir,
@@ -26,8 +26,8 @@ export async function runInstall(args: string[]): Promise<void> {
   }
   const force = args.includes("--force") || args.includes("-f");
 
-  const index = await loadIndex();
-  const entry = index.entries.find(
+  const catalog = await loadCatalog();
+  const entry = catalog.index.entries.find(
     (e) => INSTALLABLE_KINDS.includes(e.kind as (typeof INSTALLABLE_KINDS)[number]) && e.id === id,
   );
   if (!entry) {
@@ -38,31 +38,31 @@ export async function runInstall(args: string[]): Promise<void> {
 
   switch (entry.kind) {
     case "skill":
-      return installSkill(id, force);
+      return installSkill(id, force, catalog);
     case "agent":
-      return installAgent(id, force);
+      return installAgent(id, force, catalog);
     case "hook":
-      return installHook(id, force);
+      return installHook(id, force, catalog);
     case "command":
-      return installCommand(id, force);
+      return installCommand(id, force, catalog);
     case "tool":
-      return installTool(id, force);
+      return installTool(id, force, catalog);
     default:
       console.error(kleur.red(`✗ cannot install kind '${entry.kind}'`));
       process.exit(1);
   }
 }
 
-async function installSkill(id: string, force: boolean) {
+async function installSkill(id: string, force: boolean, catalog: Catalog) {
   await ensureSkillsDir();
   const target = skillInstallPath(id);
   if (existsSync(target) && !force) return abortExists(target);
 
-  const manifestRaw = await loadFile(`catalog/skills/${id}/manifest.json`);
+  const manifestRaw = await catalog.loadFile(`catalog/skills/${id}/manifest.json`);
   // forgekit does not vendor bodies for externally-sourced skills — it links to
   // them. When the body isn't in the catalog, fetch it from the skill's upstream
   // source on demand (so `install` still works without re-hosting a copy).
-  let body = await tryLoadFile(`catalog/skills/${id}/SKILL.md`);
+  let body = await catalog.tryLoadFile(`catalog/skills/${id}/SKILL.md`);
   if (body === null) {
     const manifest = JSON.parse(manifestRaw) as {
       source?: { repo?: string; ref?: string; path?: string };
@@ -87,7 +87,7 @@ async function installSkill(id: string, force: boolean) {
   await mkdir(target, { recursive: true });
   await writeFile(path.join(target, "manifest.json"), manifestRaw);
   await writeFile(path.join(target, "SKILL.md"), body);
-  const refContent = await tryLoadFile(`catalog/skills/${id}/REFERENCE.md`);
+  const refContent = await catalog.tryLoadFile(`catalog/skills/${id}/REFERENCE.md`);
   if (refContent) await writeFile(path.join(target, "REFERENCE.md"), refContent);
   success("skill", id, target, "Claude Code picks this up on next session start.");
 }
@@ -101,15 +101,15 @@ function rawSourceUrl(source?: { repo?: string; ref?: string; path?: string }): 
   return null;
 }
 
-async function installAgent(id: string, force: boolean) {
+async function installAgent(id: string, force: boolean, catalog: Catalog) {
   await ensureAgentsDir();
   const target = agentInstallPath(id);
   if (existsSync(target) && !force) return abortExists(target);
-  await writeFile(target, await loadFile(`catalog/agents/${id}.md`));
+  await writeFile(target, await catalog.loadFile(`catalog/agents/${id}.md`));
   success("agent", id, target, "Claude Code picks this up on next session start.");
 }
 
-async function installHook(id: string, force: boolean) {
+async function installHook(id: string, force: boolean, catalog: Catalog) {
   await ensureHooksDir();
   const target = hookInstallPath(id);
   if (existsSync(target) && !force) return abortExists(target);
@@ -117,7 +117,7 @@ async function installHook(id: string, force: boolean) {
   // Find the hook's source script. We probe `script.sh` then `script.py`.
   let scriptBody: string | null = null;
   for (const name of ["script.sh", "script.py"]) {
-    scriptBody = await tryLoadFile(`catalog/hooks/${id}/${name}`);
+    scriptBody = await catalog.tryLoadFile(`catalog/hooks/${id}/${name}`);
     if (scriptBody) break;
   }
   if (!scriptBody) {
@@ -134,21 +134,21 @@ async function installHook(id: string, force: boolean) {
   );
 }
 
-async function installCommand(id: string, force: boolean) {
+async function installCommand(id: string, force: boolean, catalog: Catalog) {
   await ensureCommandsDir();
   const target = commandInstallPath(id);
   if (existsSync(target) && !force) return abortExists(target);
-  await writeFile(target, await loadFile(`catalog/commands/${id}/command.md`));
+  await writeFile(target, await catalog.loadFile(`catalog/commands/${id}/command.md`));
   success("command", id, target, "Restart Claude Code; the slash command will be available.");
 }
 
-async function installTool(id: string, force: boolean) {
+async function installTool(id: string, force: boolean, catalog: Catalog) {
   await ensureBinDir();
   const target = toolInstallPath(id);
   if (existsSync(target) && !force) return abortExists(target);
 
   // Read the manifest to find the exact script filename in the tool dir.
-  const manifestText = await loadFile(`catalog/tools/${id}/manifest.json`);
+  const manifestText = await catalog.loadFile(`catalog/tools/${id}/manifest.json`);
   const manifest = JSON.parse(manifestText) as { runtime?: string };
   // Default entry-file convention matches the importer: original filename.
   // We probe common extensions for the chosen runtime.
@@ -160,7 +160,7 @@ async function installTool(id: string, force: boolean) {
       : [`${id}.sh`, `${id}.bash`];
   let body: string | null = null;
   for (const name of candidates) {
-    body = await tryLoadFile(`catalog/tools/${id}/${name}`);
+    body = await catalog.tryLoadFile(`catalog/tools/${id}/${name}`);
     if (body) break;
   }
   if (!body) {
@@ -181,31 +181,4 @@ function success(kind: string, id: string, target: string, hint: string) {
 function abortExists(target: string) {
   console.error(kleur.yellow(`✗ ${target} already exists. Pass --force to overwrite.`));
   process.exit(1);
-}
-
-async function loadFile(repoRelPath: string): Promise<string> {
-  const localCandidate = resolveLocalCatalogFile(repoRelPath);
-  if (localCandidate) return readFile(localCandidate, "utf8");
-  return fetchRawFile(repoRelPath);
-}
-
-async function tryLoadFile(repoRelPath: string): Promise<string | null> {
-  const localCandidate = resolveLocalCatalogFile(repoRelPath);
-  if (localCandidate) return readFile(localCandidate, "utf8");
-  try {
-    return await fetchRawFile(repoRelPath);
-  } catch {
-    return null;
-  }
-}
-
-function resolveLocalCatalogFile(repoRelPath: string): string | null {
-  const candidates = [
-    path.resolve(process.cwd(), repoRelPath),
-    path.resolve(process.cwd(), "packages/catalog", repoRelPath),
-  ];
-  for (const candidate of candidates) {
-    if (existsSync(candidate)) return candidate;
-  }
-  return null;
 }

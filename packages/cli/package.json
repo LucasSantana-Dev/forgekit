@@ -22,6 +22,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json && chmod +x dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
     "start": "tsx src/index.ts",
     "prepublishOnly": "pnpm run build"
   },
