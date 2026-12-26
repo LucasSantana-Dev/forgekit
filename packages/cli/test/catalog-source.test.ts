@@ -207,16 +207,16 @@ test("cached remote index does not borrow unindexed local manifest", async (t) =
   ]);
 });
 
-test("external skill uses its manifest source when local body is absent", async (t) => {
-  const cwd = await checkout("external");
+async function externalSkillCheckout(name: string, id = "external-skill") {
+  const cwd = await checkout(name);
   await put(
     cwd,
     "packages/catalog/catalog/index.json",
-    JSON.stringify(index("external-skill", "skill")),
+    JSON.stringify(index(id, "skill")),
   );
   await put(
     cwd,
-    "packages/catalog/catalog/skills/external-skill/manifest.json",
+    `packages/catalog/catalog/skills/${id}/manifest.json`,
     JSON.stringify({
       source: {
         repo: "https://github.com/fixture/upstream",
@@ -225,6 +225,10 @@ test("external skill uses its manifest source when local body is absent", async 
       },
     }),
   );
+}
+
+test("external skill uses its manifest source when local body is absent", async (t) => {
+  await externalSkillCheckout("external");
   const upstream =
     "https://raw.githubusercontent.com/fixture/upstream/abc123/SKILL.md";
   const result = stubFetch(t, { [upstream]: "explicit upstream body" });
@@ -239,14 +243,7 @@ test("external skill uses its manifest source when local body is absent", async 
   assert.deepEqual(result.catalogRequests, [upstream]);
 });
 
-test("stalled remote index aborts and returns the cached index", async (t) => {
-  await checkout("timeout-index");
-  const fallback = index("cached-timeout");
-  await put(
-    tmp,
-    ".cache/forge-kit/catalog-index.json",
-    JSON.stringify(fallback),
-  );
+function stallFetch(t: TestContext) {
   const previous = process.env.FORGE_KIT_FETCH_TIMEOUT_MS;
   process.env.FORGE_KIT_FETCH_TIMEOUT_MS = "15";
   t.after(() => {
@@ -276,9 +273,28 @@ test("stalled remote index aborts and returns the cached index", async (t) => {
       throw new Error("unreachable");
     },
   );
+  return () => signal?.aborted;
+}
+
+test("stalled upstream skill download respects the catalog timeout", async (t) => {
+  await externalSkillCheckout("external-timeout", "stalled-skill");
+  const aborted = stallFetch(t);
+  await assert.rejects(runInstall(["stalled-skill"]), { name: "TimeoutError" });
+  assert.equal(aborted(), true);
+});
+
+test("stalled remote index aborts and returns the cached index", async (t) => {
+  await checkout("timeout-index");
+  const fallback = index("cached-timeout");
+  await put(
+    tmp,
+    ".cache/forge-kit/catalog-index.json",
+    JSON.stringify(fallback),
+  );
+  const aborted = stallFetch(t);
   assert.deepEqual(await loadIndex(), fallback);
   assert.equal(
-    signal?.aborted,
+    aborted(),
     true,
     "the remote request must be aborted, not merely rejected by the watchdog",
   );

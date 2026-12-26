@@ -2,7 +2,7 @@ import { writeFile, mkdir, chmod } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import kleur from "kleur";
-import { loadCatalog, type Catalog } from "../lib/catalog.js";
+import { catalogFetchSignal, loadCatalog, type Catalog } from "../lib/catalog.js";
 import {
   ensureSkillsDir,
   ensureAgentsDir,
@@ -74,7 +74,7 @@ async function installSkill(id: string, force: boolean, catalog: Catalog) {
       if (manifest.homepage) console.error(kleur.dim(`  get it from: ${manifest.homepage}`));
       process.exit(1);
     }
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: catalogFetchSignal() });
     if (!res.ok) {
       console.error(kleur.red(`✗ could not fetch '${id}' from source (GET ${url} → ${res.status})`));
       console.error(kleur.dim(`  get it from: ${manifest.homepage ?? manifest.source?.repo}`));
