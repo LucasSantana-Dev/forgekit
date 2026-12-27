@@ -60,6 +60,15 @@ export async function runSetup(args: string[]): Promise<void> {
   if (failed > 0) process.exit(1);
 }
 
+function requireFlagValue(argv: string[], index: number, flag: string): string {
+  const value = argv[index + 1];
+  if (!value || value.startsWith("-")) {
+    console.error(kleur.red(`✗ ${flag} requires a value`));
+    process.exit(2);
+  }
+  return value;
+}
+
 function parseFlags(argv: string[]): {
   all: boolean;
   gatewayUrl?: string;
@@ -73,9 +82,13 @@ function parseFlags(argv: string[]): {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--all") out.all = true;
-    else if (a === "--gateway-url") out.gatewayUrl = argv[++i];
-    else if (a === "--server-uuid") out.serverUuid = argv[++i];
-    else if (a === "--list") {/* handled above */}
+    else if (a === "--gateway-url") {
+      out.gatewayUrl = requireFlagValue(argv, i, a);
+      i++;
+    } else if (a === "--server-uuid") {
+      out.serverUuid = requireFlagValue(argv, i, a);
+      i++;
+    } else if (a === "--list") {/* handled above */}
     else if (!a.startsWith("-")) out.editors.push(a);
   }
   return out;
@@ -100,20 +113,26 @@ async function resolveGateway(flags: ReturnType<typeof parseFlags>): Promise<{ u
 
   if (!(await pingGateway({ ...cfg, baseUrl: base }))) {
     console.error(kleur.red(`✗ gateway not reachable at ${base}`));
-    console.error(kleur.dim("  start it: cd gateway && docker compose up -d"));
+    console.error(kleur.dim("  start it: cd infra/gateway && docker compose up -d"));
     console.error(kleur.dim("  or pass --gateway-url <url> --server-uuid <uuid> to skip the probe"));
     process.exit(1);
   }
 
   if (!cfg.adminToken) {
-    console.error(kleur.yellow("! gateway admin token not found in env or gateway/.env."));
+    console.error(kleur.yellow("! gateway admin token not found in env or infra/gateway/.env."));
     console.error(kleur.dim("  writing config without Authorization header — gateway must allow anonymous access."));
   }
 
-  const virtual = await getVirtualServerByName({ ...cfg, baseUrl: base }, VIRTUAL_SERVER_NAME).catch(() => null);
+  let virtual: { id: string; name: string } | null;
+  try {
+    virtual = await getVirtualServerByName({ ...cfg, baseUrl: base }, VIRTUAL_SERVER_NAME);
+  } catch (err) {
+    console.error(kleur.red(`✗ failed to query virtual servers on gateway: ${(err as Error).message}`));
+    process.exit(1);
+  }
   if (!virtual) {
     console.error(kleur.red(`✗ virtual server '${VIRTUAL_SERVER_NAME}' not found on gateway.`));
-    console.error(kleur.dim("  run: python gateway/seeds/seed.py"));
+    console.error(kleur.dim("  run: python infra/gateway/seeds/seed.py"));
     process.exit(1);
   }
   return {
