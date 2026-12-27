@@ -13,4 +13,4 @@ This directory contains reusable skills, domain-specific behaviors that solve re
 
 ## Personal-branch skills
 
-- `handoff-system.md` and `resume.md` are only on the `personal` branch. They couple workflows to Anthropic/Codex CLIs and are kept out of the work-safe `main` for governance reasons.
+- `handoff-system.md` is only on the `personal` branch. It couples workflows to Anthropic/Codex CLIs and is kept out of the work-safe `main` branch for governance reasons. `resume.md` is included on `main`.
