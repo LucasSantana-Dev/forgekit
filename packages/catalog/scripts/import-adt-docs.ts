@@ -15,7 +15,7 @@ import matter from "gray-matter";
 import { CATALOG_ROOT } from "./lib/catalog.ts";
 import { scanText, formatFindings } from "./lib/secrets.ts";
 
-const ADT_ROOT = "/Volumes/External HD/Desenvolvimento/ai-dev-toolkit";
+const ADT_ROOT = process.env.ADT_ROOT ?? path.resolve(CATALOG_ROOT, "../../..");
 
 function slugify(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
@@ -61,7 +61,10 @@ async function importBestPractice(srcFile: string, destDir: string, written: str
 
   const raw = await readFile(srcFile, "utf8");
   const hits = scanText(srcFile, raw);
-  if (hits.length) return skipped.push([id, `secrets scan (${hits.length})`]);
+  if (hits.length) {
+    console.error(formatFindings(hits));
+    return skipped.push([id, `secrets scan (${hits.length})`]);
+  }
 
   const body = stripFrontmatter(raw);
   const title = firstHeading(body) ?? titleCase(name);
@@ -105,7 +108,10 @@ async function importCompany(companyDir: string, destDir: string, written: strin
 
   const body = parts.join("\n\n");
   const hits = scanText(companyDir, body);
-  if (hits.length) return skipped.push([id, `secrets scan (${hits.length})`]);
+  if (hits.length) {
+    console.error(formatFindings(hits));
+    return skipped.push([id, `secrets scan (${hits.length})`]);
+  }
 
   const title = `${titleCase(companyName)} persona`;
   const description = firstPara(body) || `AI dev workflow tailored to the ${companyName.replace(/-/g, " ")} persona.`;

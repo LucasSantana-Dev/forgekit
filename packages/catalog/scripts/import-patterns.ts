@@ -16,7 +16,7 @@ import { CATALOG_ROOT } from "./lib/catalog.ts";
 import { scanText, formatFindings } from "./lib/secrets.ts";
 
 const SOURCE = process.env.ADT_PATTERNS_DIR
-  ?? "/Volumes/External HD/Desenvolvimento/ai-dev-toolkit/packages/core/patterns";
+  ?? path.join(process.env.ADT_ROOT ?? path.resolve(CATALOG_ROOT, "../../.."), "packages", "core", "patterns");
 
 const SKILLS = new Set([
   "prompting-discipline",

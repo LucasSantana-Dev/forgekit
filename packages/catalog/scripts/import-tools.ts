@@ -10,7 +10,8 @@ import path from "node:path";
 import { CATALOG_ROOT } from "./lib/catalog.ts";
 import { scanText, formatFindings } from "./lib/secrets.ts";
 
-const ADT_TOOLS = "/Volumes/External HD/Desenvolvimento/ai-dev-toolkit/packages/core/tools";
+const ADT_TOOLS = process.env.ADT_TOOLS_DIR
+  ?? path.join(process.env.ADT_ROOT ?? path.resolve(CATALOG_ROOT, "../../.."), "packages", "core", "tools");
 
 function slugify(s: string): string {
   return s.toLowerCase().replace(/\.(sh|py|ps1|mjs|js|ts)$/, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");

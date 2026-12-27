@@ -57,7 +57,7 @@ interface LocalSource {
 
 type Source = RemoteSource | LocalSource;
 
-const ADT_ROOT = "/Volumes/External HD/Desenvolvimento/ai-dev-toolkit";
+const ADT_ROOT = process.env.ADT_ROOT ?? path.resolve(CATALOG_ROOT, "../../..");
 
 const SOURCES: Source[] = [
   {
