@@ -83,7 +83,7 @@ Agents execute in gated phases (`PLAN → IMPLEMENT → VERIFY → REVIEW → SE
 
 Discover individual building blocks in ForgeKit. For a portable, versioned coding setup, use [ShareKit](https://github.com/LucasSantana-Dev/sharekit) to preview, install, update, and roll back a [ShareKit Profile](https://github.com/LucasSantana-Dev/sharekit-profile). Start with `npx @lucassantana/sharekit preview LucasSantana-Dev`; review and explicitly opt into executable hooks before installing them. Install a profile through one distribution method to avoid duplicate hooks.
 
-For source-cited local memory and code retrieval, configure [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) with your own sources. The [rag-index catalog entry](https://forgekit.lucassantana.tech/servers/rag-index/) retains its stable ID, but now points to the maintained `sqlrecall-mcp` server. These are independent projects: ForgeKit does not bundle or start sqlrecall automatically.
+For source-cited local memory and code retrieval, configure [LoreKite](https://github.com/LucasSantana-Dev/lorekite) with your own sources. The [rag-index catalog entry](https://forgekit.lucassantana.tech/servers/rag-index/) keeps the `sqlrecall-mcp` command for compatibility with both LoreKite and SQLRecall. Install and start LoreKite separately.
 
 Try the [opt-in offline ecosystem smoke demo](examples/ecosystem-smoke/README.md) with trusted local snapshots and a synthetic corpus.
 

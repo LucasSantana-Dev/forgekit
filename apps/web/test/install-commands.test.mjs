@@ -34,7 +34,7 @@ test("public examples do not require an unpublished forge-kit package", () => {
   assert.deepEqual(files.filter((file) => /\b(?:npx|npm (?:i|install) -g) forge-kit\b/.test(read(file))), []);
 });
 
-test("the published RAG tutorial installs catalog skills and delegates indexing to sqlrecall", () => {
+test("the published RAG tutorial installs catalog skills and delegates indexing to LoreKite", () => {
   const tutorial = read("packages/catalog/catalog/tutorials/rag-recall-setup.md");
   const catalog = JSON.parse(read("packages/catalog/catalog/index.json"));
   const commands = tutorial.match(/^node .* install .+$/gm);
@@ -44,7 +44,7 @@ test("the published RAG tutorial installs catalog skills and delegates indexing 
     assert.equal(command, installCommand("skill", id));
     assert.ok(catalog.entries.some((entry) => entry.kind === "skill" && entry.id === id), id);
   }
-  assert.ok(tutorial.includes("sqlrecall-build"));
+  assert.ok(tutorial.includes("lorekite-build"));
   assert.doesNotMatch(tutorial, /\brag index \./);
 });
 

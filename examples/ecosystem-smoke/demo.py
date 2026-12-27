@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Opt-in offline smoke test of ForgeKit discovery, ShareKit, Profile and sqlrecall."""
+"""Opt-in offline smoke test of ForgeKit discovery, ShareKit, Profile and LoreKite."""
 from __future__ import annotations
 
 import argparse
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SHAREKIT = "a0d7004eccfdc9c5f81914fcb62fbd35f18edd87"
 PROFILE = "3ad6354d5dbee003b470b14a6c6a815118ae6c82"
-SQLRECALL = "9c5b02858c4e5dfb8cfea05a8197c07be453c216"
+SQLRECALL = "68ae4c78c058b9f4d7023c78d8526a8626c47f28"
 OWNER = "LucasSantana-Dev"
 SETTINGS = b'{"customSetting":"keep-me","hooks":{"SessionStart":[{"matcher":"local","hooks":[{"type":"command","command":"printf local"}]}]}}\n'
 
@@ -95,7 +95,7 @@ def main():
     model = args.model.expanduser().resolve()
     repos = {key: getattr(args, key).expanduser().resolve() for key in ("sharekit", "profile", "sqlrecall")}
     dependencies = repos["sharekit"] / "node_modules"
-    require(python.is_file(), "provide the sqlrecall dependency environment's Python")
+    require(python.is_file(), "provide the LoreKite dependency environment's Python")
     require(model.is_dir() and (model / "modules.json").is_file(), "provide an existing local sentence-transformers model snapshot")
     require((dependencies / "tsx").is_dir(), "prepare ShareKit node_modules at its pinned revision first")
     for cmd in ("node", "git", "bash", "jq"):
@@ -103,10 +103,10 @@ def main():
 
     catalog = json.loads((ROOT / "packages/catalog/catalog/index.json").read_text())
     entry = next(e for e in catalog["entries"] if e["id"] == "rag-index" and e["kind"] == "server")
-    require("sqlrecall" in entry["name"] and "context-rag-launchpad" in entry["collectionMembership"],
+    require("LoreKite" in entry["name"] and "context-rag-launchpad" in entry["collectionMembership"],
             "ForgeKit discovery lost the maintained server")
-    print("PASS ForgeKit catalog: stable rag-index ID discovers sqlrecall")
-    print(f"Pinned source commits: ShareKit {SHAREKIT}, Profile {PROFILE}, sqlrecall {SQLRECALL}")
+    print("PASS ForgeKit catalog: stable rag-index ID discovers LoreKite")
+    print(f"Pinned source commits: ShareKit {SHAREKIT}, Profile {PROFILE}, LoreKite {SQLRECALL}")
 
     with tempfile.TemporaryDirectory(prefix="forgekit-ecosystem-") as tmp:
         root = Path(tmp).resolve()

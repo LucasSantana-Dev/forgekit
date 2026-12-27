@@ -21,7 +21,7 @@ translations:
 
 ## Overview
 
-ForgeKit provides the setup instructions. The sqlrecall MCP server searches your local index and returns source citations to Claude Code.
+ForgeKit provides the setup instructions. The LoreKite MCP server searches your local index and returns source citations to Claude Code.
 
 This tutorial covers:
 1. Installing the RAG and index setup skills
@@ -58,7 +58,7 @@ You should see the directories `adt-rag` and `adt-rag-index-rebuild`.
 
 ## Step 2 — Index your project
 
-Follow the public sqlrecall steps in `~/.claude/skills/adt-rag-index-rebuild/SKILL.md`. Stop at “Stop here for sqlrecall” in that guide. Select your project in `sources.yaml`, run `sqlrecall-build` in the activated environment and verify a known phrase. Connect [sqlrecall-mcp](https://github.com/LucasSantana-Dev/sqlrecall#mcp-server-agent-integration) to Claude Code.
+Follow the public LoreKite steps in `~/.claude/skills/adt-rag-index-rebuild/SKILL.md`. Stop at “Stop here for LoreKite” in that guide. Select your project in `sources.yaml`, run `lorekite-build` in the activated environment and verify a known phrase. Connect [sqlrecall-mcp](https://github.com/LucasSantana-Dev/lorekite#mcp-server-agent-integration) to Claude Code.
 
 ---
 
@@ -99,7 +99,7 @@ Open a cited file and check that it supports the summary. If the results are spa
 
 | Symptom | Fix |
 |---------|-----|
-| `index not found` error | Check your configured sources and run `sqlrecall-build` |
+| `index not found` error | Check your configured sources and run `lorekite-build` |
 | Stale results after big refactor | Re-run the index command |
 | Index too large | Narrow the sources in `sources.yaml` |
 

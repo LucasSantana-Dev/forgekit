@@ -1,6 +1,6 @@
 ---
 name: rag-index-rebuild
-description: Reindex a sqlrecall corpus or maintain an existing private rag-index checkout
+description: Reindex a LoreKite corpus or maintain an existing private rag-index checkout
 triggers:
   - rag rebuild
   - reindex
@@ -10,27 +10,27 @@ triggers:
 
 # RAG Index Rebuild
 
-## Public workflow with sqlrecall
+## Public workflow with LoreKite
 
-ForgeKit keeps the catalog ID `rag-index` for [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall). Installing this skill only copies instructions. Run the following steps where `sqlrecall-mcp` runs, including inside the gateway runtime if applicable.
+ForgeKit keeps the catalog ID `rag-index` for [LoreKite](https://github.com/LucasSantana-Dev/lorekite). Installing this skill only copies instructions. Run the following steps where `sqlrecall-mcp` runs, including inside the gateway runtime if applicable.
 
-To install sqlrecall, use Git and Python 3.10+ in a POSIX shell. Keep the checkout in place for this editable install.
+To install LoreKite, use Git and Python 3.10+ in a POSIX shell. Keep the checkout in place for this editable install.
 
 ```bash
-git clone https://github.com/LucasSantana-Dev/sqlrecall.git &&
-cd sqlrecall &&
+git clone https://github.com/LucasSantana-Dev/lorekite.git &&
+cd lorekite &&
 python3 -m venv .venv &&
 . .venv/bin/activate &&
 python -m pip install -e . &&
-sqlrecall-build --help
+lorekite-build --help
 ```
 
 1. Use the activated environment for subsequent commands. For an MCP client outside that shell, use the absolute path printed by `command -v sqlrecall-mcp`.
 2. If the configuration is missing, the help command writes a starter `sources.yaml` without loading a model. Review the file in `~/.sqlrecall` or your configured `RAG_HOME`. Select only the files and directories you intend to index.
-3. Run `sqlrecall-build` to index those sources. The first model download needs network access.
-4. Run `sqlrecall-query --fast "a known phrase from your files"` with a phrase from your corpus. Verify that the results cite the expected file.
+3. Run `lorekite-build` to index those sources. The first model download needs network access.
+4. Run `lorekite-query --fast "a known phrase from your files"` with a phrase from your corpus. Verify that the results cite the expected file.
 
-Stop here for sqlrecall. If a command is missing, check the installation and PATH in that runtime.
+Stop here for LoreKite. If a command is missing, check the installation and PATH in that runtime.
 
 ## Private workflow for existing rag-index users only
 

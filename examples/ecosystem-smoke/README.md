@@ -2,7 +2,7 @@
 
 Run a small synthetic workflow that connects the four distinct projects:
 ForgeKit discovers the `rag-index` catalog entry; ShareKit installs and
-reverts the ShareKit Profile; sqlrecall supplies cited MCP retrieval and
+reverts the ShareKit Profile; LoreKite supplies cited MCP retrieval and
 client-layer isolation to the installed memory scope gate.
 
 ## Prepare once
@@ -13,7 +13,7 @@ client-layer isolation to the installed memory scope gate.
   snapshots only and ignores untracked working files.
 - ShareKit's existing `node_modules` prepared from the pinned revision's
   lockfile (e.g. `npm ci` in a separate trusted checkout before going offline).
-- An existing Python environment with sqlrecall dependencies prepared from
+- An existing Python environment with LoreKite dependencies prepared from
   its requirements, and the cached multilingual-e5-small sentence-transformers
   model snapshot. Pin the model directory for comparable results. The
   previous preparation steps may require network access; the demo itself
@@ -23,12 +23,12 @@ client-layer isolation to the installed memory scope gate.
 | --- | --- |
 | [ShareKit](https://github.com/LucasSantana-Dev/sharekit) | `a0d7004eccfdc9c5f81914fcb62fbd35f18edd87` |
 | [ShareKit Profile](https://github.com/LucasSantana-Dev/sharekit-profile) | `3ad6354d5dbee003b470b14a6c6a815118ae6c82` |
-| [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) | `9c5b02858c4e5dfb8cfea05a8197c07be453c216` |
+| [LoreKite](https://github.com/LucasSantana-Dev/lorekite) | `68ae4c78c058b9f4d7023c78d8526a8626c47f28` |
 
 The Profile's exact commit is fetched from the provided **local** Git
 repository into a detached, no-remote cache. This deliberately tests
 ShareKit's cached-profile path, not network discovery or fresh remote
-installation. ShareKit and sqlrecall source are exported from local Git
+installation. ShareKit and LoreKite source are exported from local Git
 archives. The installed Node dependencies are read from your provided
 ShareKit checkout; nothing installs or updates them.
 
@@ -41,8 +41,8 @@ inputs):
 python3 examples/ecosystem-smoke/demo.py \
   --sharekit /path/to/sharekit \
   --profile /path/to/sharekit-profile \
-  --sqlrecall /path/to/sqlrecall \
-  --python /path/to/sqlrecall/venv/bin/python \
+  --sqlrecall /path/to/lorekite \
+  --python /path/to/lorekite/venv/bin/python \
   --model /path/to/cached/multilingual-e5-small/snapshot
 ```
 
@@ -55,7 +55,7 @@ the source revisions and runtime versions, then checks:
    synthetic Claude settings file untouched; explicit hook opt-in merges an
    existing setting and hook, and the install plan reports merged hooks rather
    than a skipped-hooks warning.
-3. The real sqlrecall MCP process initializes, lists its tools and returns a
+3. The real LoreKite MCP process initializes, lists its tools and returns a
    cited synthetic marker for each of two clients. Passing the other client's
    working directory in the tool argument does not switch the active layer.
 4. The installed Profile's `memory-scope-gate.sh` allows an own-client write
@@ -78,16 +78,15 @@ production security, complete client isolation against an adversary, universal
 provider compatibility, or a benchmark ranking improvement. It does not
 exercise hosted gateway registration or the private rag-index corpus.
 
-The pinned stable sqlrecall revision uses explicit directory globs because
-directory-prefix wildcard expansion is a known issue (see
-[sqlrecall #14](https://github.com/LucasSantana-Dev/sqlrecall/pull/14)). This demo
-does not depend on that unmerged fix or change the retrieval evaluation gate.
+The demo keeps the `--sqlrecall` flag and checks the stable MCP server name
+`sqlrecall` used by LoreKite.
 
 ## Reference run
 
-The complete demo passed on macOS with Node 26.15.0, Python 3.14.11,
-sentence-transformers 5.4.1 (the existing local environment, not a claim of
-validation against every declared dependency version), and multilingual-e5-small
+The pinned demo passed on macOS with Node 26.15.0, Python 3.12.12 and
+sentence-transformers 6.3.0 in a prebuilt environment. This run exercised
+the integration outside LoreKite's declared `~=5.5` dependency range.
+It used the cached multilingual-e5-small
 snapshot `614241f622f53c4eeff9890bdc4f31cfecc418b3`. Both client queries returned
 their respective source citations; the cross-client hook request exited 2
 (the own-client request exited 0). No fixture files remained changed after
