@@ -111,4 +111,7 @@ test("structured transfer discovery connects the existing skills to one pinned P
   )[0];
   expect(read("README.pt-BR.md")).toContain(guide);
   expect(read("README.pt-BR.md")).toContain(install);
+  for (const path of ["README.md", "README.pt-BR.md"]) {
+    expect(read(path)).toContain(guide.replace("/v1.md", "/memory.md"));
+  }
 });
