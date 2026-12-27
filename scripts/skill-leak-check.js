@@ -37,6 +37,18 @@ const DENYLIST = [
 const ROOT = path.resolve(__dirname, '..');
 const SCAN_DIRS = ['packages', 'locales']; // authored skill homes
 
+function isSkillAsset(fullPath, entryName) {
+  if (entryName === 'SKILL.md') return true;
+  const rel = path.relative(ROOT, fullPath).split(path.sep).join('/');
+  if (rel.startsWith('packages/core/kit/core/skills/') && entryName.endsWith('.md')) {
+    return true;
+  }
+  if (rel.includes('/skills/') && (entryName.endsWith('.sh') || entryName.endsWith('.py'))) {
+    return true;
+  }
+  return false;
+}
+
 function walk(dir, out = []) {
   let entries;
   try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
@@ -45,7 +57,7 @@ function walk(dir, out = []) {
     if (e.isDirectory()) {
       if (e.name === 'node_modules' || e.name === '.git' || e.name === 'dist') continue;
       walk(full, out);
-    } else if (e.name === 'SKILL.md') {
+    } else if (isSkillAsset(full, e.name)) {
       out.push(full);
     }
   }

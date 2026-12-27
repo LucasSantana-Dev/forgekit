@@ -51,13 +51,17 @@ printf "\n%sAfter: %dGB free (%s%+dGB%s reclaimed)%s\n" "$BLD" "$after" "$GRN" "
 
 if (( full )); then
   printf "\n%s-- Tier B (review before confirming) --%s\n" "$BLD" "$RST"
-  [[ -d "/Volumes/External HD" ]] || { warn "External HD not mounted — skipping Tier B"; exit 0; }
+  archive_volume="${ARCHIVE_VOLUME:-}"
+  if [[ -z "$archive_volume" || ! -d "$archive_volume" ]]; then
+    warn "ARCHIVE_VOLUME not set or not mounted — skipping Tier B"
+    exit 0
+  fi
 
   # Surface candidates; do not move automatically.
   printf "\nLarge Downloads (move candidates):\n"
   find ~/Downloads -maxdepth 1 -size +500M -exec du -sh {} \; 2>/dev/null | sort -hr | head -10
 
   printf "\nRun manually if appropriate:\n"
-  printf "  mv ~/Downloads/{*.iso,*.mkv,Archives,Games} \"/Volumes/External HD/Downloads-archive/\"\n"
+  printf "  mv ~/Downloads/{*.iso,*.mkv,Archives,Games} \"%s/Downloads-archive/\"\n" "$archive_volume"
   printf "  rm -f ~/Downloads/*.dmg ~/Downloads/*.zip ~/Downloads/*.tbz2\n"
 fi
