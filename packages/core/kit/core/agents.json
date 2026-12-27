@@ -703,9 +703,24 @@
         "ts-reviewer",
         "python-reviewer",
         "go-reviewer",
-        "rust-reviewer"
+        "rust-reviewer",
+        "code-reviewer"
       ],
-      "description": "Code reviewer manages language-specific review specialists"
+      "description": "Code reviewer manages language-specific review specialists and reviewer personas"
+    },
+    "security": {
+      "directReports": [
+        "security-auditor"
+      ],
+      "description": "Security engineer manages security audit personas"
+    },
+    "backend": {
+      "directReports": [
+        "database-reviewer",
+        "systematic-debugger",
+        "ultrathink-debugger"
+      ],
+      "description": "Backend engineer manages database review and debugging personas"
     }
   },
   "orchestration": {

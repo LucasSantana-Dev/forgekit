@@ -286,6 +286,13 @@ describe("validateKit", () => {
       0,
     );
     expect(agents.orgChart.architect.directReports.length).toBeGreaterThan(0);
+
+    for (const [name, agent] of Object.entries(agents.agents)) {
+      if (agent.reportsTo) {
+        expect(agents.orgChart[agent.reportsTo]).toBeDefined();
+        expect(agents.orgChart[agent.reportsTo].directReports).toContain(name);
+      }
+    }
   });
 
   test("every agent has title, tools, and valid reportsTo", () => {
