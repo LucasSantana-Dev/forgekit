@@ -87,14 +87,16 @@ Para memória local e busca de código com citações, configure o [LoreKite](ht
 
 Experimente a [demonstração offline opcional do ecossistema](examples/ecosystem-smoke/README.md) com snapshots locais confiáveis e um corpus sintético.
 
-**Transferir trabalho em andamento.** Solicite explicitamente `knowledge-loop --v1` para preparar uma transferência ou `resume --v1` para recebê-la. O [guia do ShareKit Profile](https://github.com/LucasSantana-Dev/sharekit-profile/blob/b86bf960bfe994bd44c7f89dfd54ee9fad28eba3/claude/skills/handoff/references/v1.md) detalha o `handoff.v1`, inclusive como recuperar uma resposta perdida. Os fluxos padrão continuam iguais.
+**Transferir trabalho em andamento.** Solicite explicitamente `knowledge-loop --v1` para preparar uma transferência ou `resume --v1` para recebê-la. O [guia do ShareKit Profile](https://github.com/LucasSantana-Dev/sharekit-profile/blob/a464e75722ed92ede5de7b75ecea0b00cbd14305/claude/skills/handoff/references/v1.md) detalha o `handoff.v1`, inclusive como recuperar uma resposta perdida. Os fluxos padrão continuam iguais.
+
+Para uma decisão selecionada explicitamente, use o [guia de citação manual memory.v1](https://github.com/LucasSantana-Dev/sharekit-profile/blob/a464e75722ed92ede5de7b75ecea0b00cbd14305/claude/skills/handoff/references/memory.md) nesse checkout confiável do Profile. Compare a versão citada e a vigente em dois instantes UTC antes do ACK. Pause se houver mudança ou faltar evidência.
 
 Use um servidor MCP autorizado explicitamente e vinculado ao checkout verificado, cliente e workspace, ou a CLI com banco privado, camada, projeto e workspace explícitos. Mantenha tokens fora de conversas e logs. O MCP estruturado está desativado no Windows. Sem adaptador privado, transfira JSON ou Markdown manualmente, sem dados sensíveis, reserva ou exclusividade.
 
 Versão Git opcional só para handoff, em ambiente virtual separado, sem depender de publicação no PyPI.
 
 ```bash
-python -m pip install 'lorekite[handoff] @ git+https://github.com/LucasSantana-Dev/lorekite.git@8765c88066b0153cbb11403517de611fd0574059'
+python -m pip install 'lorekite[handoff] @ git+https://github.com/LucasSantana-Dev/lorekite.git@650ae42cb05af663b3c9d6ef295af71d02187b69'
 ```
 
 ---
