@@ -399,6 +399,45 @@ describe("validateKit", () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
+  test("validateKit ignores README.md in skills directory", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "test-kit-readme-"));
+    const skillsDir = path.join(tmpDir, "packages/core/kit/core/skills");
+    fs.mkdirSync(skillsDir, { recursive: true });
+    fs.writeFileSync(path.join(skillsDir, "README.md"), "# Index\n");
+    fs.writeFileSync(
+      path.join(skillsDir, "valid-skill.md"),
+      "---\nname: Valid Skill\ndescription: A valid skill\ntriggers:\n  - valid\n---\nBody.\n",
+    );
+
+    const errors = validateKit(tmpDir);
+    expect(errors.some((e) => e.includes("README.md"))).toBe(false);
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  test("validateKit flags malformed schedules.json against its schema", () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "test-kit-sched-"));
+    fs.mkdirSync(path.join(tmpDir, "packages/core/kit/core"), { recursive: true });
+    fs.mkdirSync(path.join(tmpDir, "packages/core/kit/schema"), { recursive: true });
+    fs.copyFileSync(
+      path.join(rootDir, "packages/core/kit/schema/schedules.schema.json"),
+      path.join(tmpDir, "packages/core/kit/schema/schedules.schema.json"),
+    );
+    fs.writeFileSync(
+      path.join(tmpDir, "packages/core/kit/core/schedules.json"),
+      JSON.stringify({ $schema: "../schema/schedules.schema.json", version: "1.0.0" }),
+    );
+
+    const errors = validateKit(tmpDir);
+    expect(
+      errors.some(
+        (e) => e.includes("schedules.json") && e.includes("Schema validation failed"),
+      ),
+    ).toBe(true);
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
   test("parity audit reports gaps when adapters miss features", () => {
     const logSpy = jest.spyOn(console, "log").mockImplementation(() => {});
     try {
