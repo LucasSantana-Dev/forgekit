@@ -1,14 +1,12 @@
-# ai-dev-toolkit Backlog Map
+# forgekit Backlog Map
 
-_Last updated: 2026-05-06_
+_Last updated: 2026-12-27_
 
 ## Snapshot
 
 - Current branch inspected: `main`
 - Default branch: `main`
-- Latest release: `v0.17.0`
-- Open PRs: `0`
-- Open issues: `0`
+- Current version (`package.json`): `0.32.1`
 - Primary backlog source: `backlog.json`
 - Strategic roadmap source: `docs/roadmap.md` (regenerated from `docs/specs/`)
 
@@ -48,28 +46,19 @@ _Last updated: 2026-05-06_
 
 ## Now
 
-### 1. Cut `v0.17.0`
-
-**Why now**
-
-- `resume` skill, agent tier-governance test, and state reconciliation are ready to ship.
-- PRs #80 (SKILL.md adoption pattern) and #81 (dev-assets-sync) have been unreleased since v0.16.0.
-
-**First action**
-
-- Promote `CHANGELOG.md [Unreleased]` → `[0.17.0]`; bump `package.json`; tag and release.
+_(No pending release cut — `0.32.1` is current on `main`; see open GitHub issues for active work.)_
 
 ---
 
 ## Next
 
-_(none — all Now/Next items land in v0.17.0)_
+_(Tracked in the GitHub issue tracker.)_
 
 ---
 
 ## Later
 
-### 2. Plugin system design
+### 1. Plugin system design
 
 **Why later**
 
@@ -80,9 +69,9 @@ _(none — all Now/Next items land in v0.17.0)_
 
 - Write a short architecture note clarifying plugin boundaries: skills, hooks, MCP config, providers.
 
-### 3. Company template breadth
+### 2. Company template breadth
 
-Expand beyond `companies/fullstack-forge` to cover `solopreneur` and `startup-mvp` adoption paths once core surface is stable.
+Expand beyond `packages/core/companies/fullstack-forge` to cover `solopreneur` and `startup-mvp` adoption paths once core surface is stable.
 
 ---
 
@@ -116,4 +105,4 @@ Keep planning and backlog work in a clean worktree to avoid `node_modules/` nois
 
 ## Immediate recommended next task
 
-Promote `CHANGELOG.md [Unreleased]` to `[0.17.0]` and cut the release — queued work is green and tests pass at 25/25.
+Track active bugs and enhancements in GitHub Issues and keep `backlog.json` / `BACKLOG.md` aligned with shipped releases.
