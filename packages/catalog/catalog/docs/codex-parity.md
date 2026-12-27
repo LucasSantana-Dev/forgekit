@@ -105,23 +105,23 @@ Verify by asking Codex `"merge this PR"` — it should propose `/merge-confident
 
 ### 4. Verify the shared RAG index
 
-Both tools should query the same [sqlrecall](https://github.com/LucasSantana-Dev/sqlrecall) corpus (formerly Shelfmark). Use Git and Python 3.10+ on the machine running the MCP servers. Keep the checkout in place for the editable install. Run these commands in a POSIX shell.
+Both tools should query the same [LoreKite](https://github.com/LucasSantana-Dev/lorekite) corpus (formerly SQLRecall). Use Git and Python 3.10+ on the machine running the MCP servers. Keep the checkout in place for the editable install. Run these commands in a POSIX shell.
 
 ```bash
-git clone https://github.com/LucasSantana-Dev/sqlrecall.git &&
-cd sqlrecall &&
+git clone https://github.com/LucasSantana-Dev/lorekite.git &&
+cd lorekite &&
 python3 -m venv .venv &&
 . .venv/bin/activate &&
 python -m pip install -e . &&
-sqlrecall-build --help # creates a starter sources.yaml if missing
+lorekite-build --help # creates a starter sources.yaml if missing
 ```
 
 Review your sources before running the build.
 
 ```bash
 # Edit ~/.sqlrecall/sources.yaml (or the configured RAG_HOME) to select your sources.
-sqlrecall-build
-sqlrecall-query --fast "a known topic in one of your indexed files"
+lorekite-build
+lorekite-query --fast "a known topic in one of your indexed files"
 ```
 
 The first build downloads the embedding model. Once the model is cached, configure the server in `~/.codex/config.toml` (keep the existing catalog ID `rag-index`). Back up any existing block before changing it.
@@ -136,7 +136,7 @@ HF_HUB_OFFLINE = "1"
 TRANSFORMERS_OFFLINE = "1"
 ```
 
-If the MCP host cannot find `sqlrecall-mcp` on its PATH, use the absolute path printed by `command -v sqlrecall-mcp` in the activated shell. Configure Claude Code to use the same sqlrecall installation and index using its [MCP server instructions](https://github.com/LucasSantana-Dev/sqlrecall#mcp-server-agent-integration); if you use a custom `RAG_HOME`, set it consistently for the build and both MCP clients. Review sources and client-layer isolation before sharing the index.
+If the MCP host cannot find `sqlrecall-mcp` on its PATH, use the absolute path printed by `command -v sqlrecall-mcp` in the activated shell. Configure Claude Code to use the same LoreKite installation and index using its [MCP server instructions](https://github.com/LucasSantana-Dev/lorekite#mcp-server-agent-integration); if you use a custom `RAG_HOME`, set it consistently for the build and both MCP clients. Review sources and client-layer isolation before sharing the index.
 
 From inside Codex, invoke `rag_query` with a known-good query and confirm the corresponding file and source citation appear in the top results. Repeat in Claude Code. Older ForgeKit hooks and skills that refer to the frozen RAG snapshot's executable paths do not automatically migrate with this MCP configuration.
 
@@ -184,7 +184,7 @@ find .agents/memory -type l -delete
 cp ~/.codex/AGENTS.md.bak-<timestamp> ~/.codex/AGENTS.md
 ```
 
-If the RAG MCP block was new, remove the `[mcp_servers.rag-index]` block and its environment subsection from `config.toml` to revert it. If you replaced a legacy configuration, restore your saved block instead. Neither action deletes the sqlrecall index.
+If the RAG MCP block was new, remove the `[mcp_servers.rag-index]` block and its environment subsection from `config.toml` to revert it. If you replaced a legacy configuration, restore your saved block instead. Neither action deletes the LoreKite index.
 
 ## When NOT to use this pattern
 

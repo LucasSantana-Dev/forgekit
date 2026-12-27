@@ -1,6 +1,6 @@
 id: rag-index
-name: sqlrecall (RAG Index)
-description: Local-first MCP server for hybrid BM25 and embedding search over code, notes, plans, handoffs, and repository docs in SQLite. Exposes rag_query with source citations and search_knowledge for durable knowledge. Formerly Shelfmark; the rag-index catalog ID remains stable. Index your own sources before connecting the server.
+name: LoreKite (RAG Index)
+description: Local-first MCP server for hybrid BM25 and embedding search over code, notes, plans, handoffs, and repository docs in SQLite. Exposes rag_query with source citations and search_knowledge for durable knowledge. Previously SQLRecall. The rag-index ID and sqlrecall-mcp command work with both versions. Index your own sources before connecting the server.
 transport: stdio
 command: sqlrecall-mcp
 args: []
@@ -15,17 +15,18 @@ tags:
   - rag
   - retrieval
   - memory
+  - lorekite
   - sqlrecall
   - local
 provider: any
-homepage: https://github.com/LucasSantana-Dev/sqlrecall
+homepage: https://github.com/LucasSantana-Dev/lorekite
 license: MIT
 usage:
   use_when: You need source-cited local recall over selected code and knowledge without a hosted vector database.
   skip_when: Exact file or symbol search is enough, or the corpus has not been indexed.
   prerequisites:
-    - Git and Python 3.10+ (clone the linked sqlrecall repository, activate a virtual environment and run python -m pip install -e . from the checkout)
-    - Run sqlrecall-build --help, configure sources.yaml, then run sqlrecall-build to build the index
+    - Git and Python 3.10+ (clone the linked LoreKite repository, activate a virtual environment and run python -m pip install -e . from the checkout)
+    - Run lorekite-build --help, configure sources.yaml, then run lorekite-build to build the index
     - sqlrecall-mcp on the MCP host PATH (inside the gateway runtime if using forge-kit add-server)
   resources:
     storage: Embedding model and SQLite index
@@ -40,5 +41,5 @@ usage:
     - Query selected local project and client layers
 translations:
   pt-BR:
-    name: sqlrecall (Índice RAG)
-    description: Servidor MCP local para busca híbrida BM25 e embeddings em código, notas, plans, handoffs e documentação de repositórios no SQLite. Expõe rag_query com citações e search_knowledge para conhecimento durável. Antes Shelfmark; o ID rag-index permanece estável. Instale o sqlrecall e indexe suas fontes antes de conectar o servidor.
+    name: LoreKite (Índice RAG)
+    description: Servidor MCP local para busca híbrida BM25 e embeddings em código, notas, planos, handoffs e documentação de repositórios no SQLite. Expõe rag_query com citações e search_knowledge para conhecimento durável. Antes SQLRecall. O ID rag-index e o comando sqlrecall-mcp funcionam nas duas versões. Instale o LoreKite e indexe suas fontes antes de conectar o servidor.
