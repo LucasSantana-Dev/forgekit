@@ -22,6 +22,7 @@ const ADAPTERS = [
   "cursor",
   "windsurf",
   "antigravity",
+  "kimi-code",
   "zed",
   "vscode",
 ];
@@ -45,7 +46,7 @@ function auditSkills() {
   if (!fs.existsSync(skillsDir)) return [];
   return fs
     .readdirSync(skillsDir)
-    .filter((f) => f.endsWith(".md"))
+    .filter((f) => f.endsWith(".md") && f !== "README.md")
     .map((f) => f.replace(".md", ""));
 }
 
@@ -119,7 +120,9 @@ const QUALITY_CHECKS = [
       if (!fs.existsSync(p)) return false;
       const d = JSON.parse(fs.readFileSync(p, "utf8"));
       return Object.values(d.agents).every(
-        (a) => a.fallback?.chain?.length > 0,
+        (a) =>
+          a.fallback?.chain?.length > 0 ||
+          a.fallback?.onFailure === "use-direct-tools",
       );
     },
   },

@@ -329,8 +329,10 @@ describe("validateKit", () => {
 
   test("parity audit runs and reports all adapters", () => {
     const audit = runParityAudit();
-    expect(audit.results.length).toBe(8);
+    expect(audit.results.length).toBe(9);
+    expect(audit.results.some((r) => r.name === "kimi-code")).toBe(true);
     expect(audit.skills.length).toBeGreaterThanOrEqual(16);
+    expect(audit.skills).not.toContain("README");
     expect(audit.configs.length).toBeGreaterThanOrEqual(8);
     for (const r of audit.results) {
       expect(r.features.rules).toBe(true);
