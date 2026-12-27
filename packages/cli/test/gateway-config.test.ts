@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { loadGatewayConfig } from "../src/lib/gateway.js";
+import { loadGatewayConfig, registerUpstream } from "../src/lib/gateway.js";
 
 // Never read or use a real gateway .env or inherited configuration. The test
 // process restores its original environment object after each fixture.
@@ -150,6 +150,29 @@ test("rejects invalid gateway ports before building the URL", async () => {
       message: `GATEWAY_PORT must be an integer between 1 and 65535 (got: ${Number(input)})`,
     });
   }
+});
+
+test("prefers infra/gateway/.env over legacy gateway/.env", async (t) => {
+  const root = await fixture(t, "GATEWAY_ADMIN_TOKEN=legacy-token\n");
+  const infraGateway = path.join(root, "infra", "gateway");
+  await mkdir(infraGateway, { recursive: true });
+  await writeFile(path.join(infraGateway, ".env"), "GATEWAY_ADMIN_TOKEN=infra-token\n");
+  assert.equal((await loadGatewayConfig(root)).adminToken, "infra-token");
+});
+
+test("registerUpstream propagates listUpstreams errors instead of swallowing them", async (t) => {
+  const origFetch = globalThis.fetch;
+  t.after(() => {
+    globalThis.fetch = origFetch;
+  });
+  globalThis.fetch = async () => new Response("unauthorized", { status: 401 });
+  await assert.rejects(
+    registerUpstream(
+      { baseUrl: "http://gateway.invalid", adminUser: "admin", adminToken: "bad", port: 4444 },
+      { name: "demo" },
+    ),
+    { message: "GET /gateways → 401" },
+  );
 });
 
 test("rejects invalid gateway ports even with an explicit URL", async () => {

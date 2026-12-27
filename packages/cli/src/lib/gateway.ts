@@ -30,10 +30,16 @@ function parseGatewayAdminToken(raw: string): string {
   return token;
 }
 
+const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;
+
+function gatewayRequestSignal(): AbortSignal {
+  return AbortSignal.timeout(DEFAULT_REQUEST_TIMEOUT_MS);
+}
+
 export async function loadGatewayConfig(repoRoot?: string): Promise<GatewayConfig> {
   // Priority:
   //   1. process.env (ADTL_GATEWAY_URL / ADTL_GATEWAY_TOKEN / ADTL_GATEWAY_USER)
-  //   2. gateway/.env in the provided repoRoot
+  //   2. infra/gateway/.env in the provided repoRoot (fallback: legacy gateway/.env)
   //   3. Defaults (localhost:4444, admin, unset token — will fail at request time)
   const port = Number(process.env.GATEWAY_PORT ?? 4444);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -44,10 +50,16 @@ export async function loadGatewayConfig(repoRoot?: string): Promise<GatewayConfi
   let adminToken = process.env.ADTL_GATEWAY_TOKEN ?? process.env.GATEWAY_ADMIN_TOKEN ?? "";
 
   if (!adminToken && repoRoot) {
-    const envFile = path.join(repoRoot, "gateway", ".env");
-    if (existsSync(envFile)) {
-      const raw = await readFile(envFile, "utf8");
-      adminToken = parseGatewayAdminToken(raw);
+    const candidates = [
+      path.join(repoRoot, "infra", "gateway", ".env"),
+      path.join(repoRoot, "gateway", ".env"),
+    ];
+    for (const envFile of candidates) {
+      if (existsSync(envFile)) {
+        const raw = await readFile(envFile, "utf8");
+        adminToken = parseGatewayAdminToken(raw);
+        break;
+      }
     }
   }
 
@@ -71,6 +83,7 @@ export async function pingGateway(cfg: GatewayConfig): Promise<boolean> {
 export async function listUpstreams(cfg: GatewayConfig): Promise<Array<{ id: string; name: string }>> {
   const res = await fetch(`${cfg.baseUrl}/gateways`, {
     headers: { Authorization: authHeader(cfg) },
+    signal: gatewayRequestSignal(),
   });
   if (!res.ok) throw new Error(`GET /gateways → ${res.status}`);
   return (await res.json()) as Array<{ id: string; name: string }>;
@@ -80,7 +93,7 @@ export async function registerUpstream(
   cfg: GatewayConfig,
   spec: Record<string, unknown>,
 ): Promise<{ id: string; name: string }> {
-  const existing = await listUpstreams(cfg).catch(() => []);
+  const existing = await listUpstreams(cfg);
   const name = spec.name ?? spec.id;
   const match = existing.find((g) => g.name === name);
   const method = match ? "PUT" : "POST";
@@ -92,6 +105,7 @@ export async function registerUpstream(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(spec),
+    signal: gatewayRequestSignal(),
   });
   if (!res.ok) throw new Error(`${method} ${urlPath} → ${res.status} ${await res.text().catch(() => "")}`);
   return (await res.json()) as { id: string; name: string };
@@ -103,6 +117,7 @@ export async function getVirtualServerByName(
 ): Promise<{ id: string; name: string } | null> {
   const res = await fetch(`${cfg.baseUrl}/servers`, {
     headers: { Authorization: authHeader(cfg) },
+    signal: gatewayRequestSignal(),
   });
   if (!res.ok) throw new Error(`GET /servers → ${res.status}`);
   const arr = (await res.json()) as Array<{ id: string; name: string }>;
