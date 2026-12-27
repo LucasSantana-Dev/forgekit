@@ -142,6 +142,29 @@ async function installCommand(id: string, force: boolean, catalog: Catalog) {
   success("command", id, target, "Restart Claude Code; the slash command will be available.");
 }
 
+export function toolScriptCandidates(
+  id: string,
+  manifest: { runtime?: string; source?: { path?: string } },
+): string[] {
+  const candidates: string[] = [];
+  const sourceBase = manifest.source?.path ? path.basename(manifest.source.path) : "";
+  if (sourceBase && sourceBase !== "." && sourceBase !== "..") {
+    candidates.push(sourceBase);
+  }
+  const byRuntime =
+    manifest.runtime === "python"
+      ? [`${id}.py`]
+      : manifest.runtime === "node"
+      ? [`${id}.mjs`, `${id}.js`, `${id}.ts`]
+      : manifest.runtime === "other"
+      ? [`${id}.ps1`, `${id}.sh`, `${id}.bash`]
+      : [`${id}.sh`, `${id}.bash`];
+  for (const name of byRuntime) {
+    if (!candidates.includes(name)) candidates.push(name);
+  }
+  return candidates;
+}
+
 async function installTool(id: string, force: boolean, catalog: Catalog) {
   await ensureBinDir();
   const target = toolInstallPath(id);
@@ -149,15 +172,11 @@ async function installTool(id: string, force: boolean, catalog: Catalog) {
 
   // Read the manifest to find the exact script filename in the tool dir.
   const manifestText = await catalog.loadFile(`catalog/tools/${id}/manifest.json`);
-  const manifest = JSON.parse(manifestText) as { runtime?: string };
-  // Default entry-file convention matches the importer: original filename.
-  // We probe common extensions for the chosen runtime.
-  const candidates =
-    manifest.runtime === "python"
-      ? [`${id}.py`]
-      : manifest.runtime === "node"
-      ? [`${id}.mjs`, `${id}.js`, `${id}.ts`]
-      : [`${id}.sh`, `${id}.bash`];
+  const manifest = JSON.parse(manifestText) as {
+    runtime?: string;
+    source?: { path?: string };
+  };
+  const candidates = toolScriptCandidates(id, manifest);
   let body: string | null = null;
   for (const name of candidates) {
     body = await catalog.tryLoadFile(`catalog/tools/${id}/${name}`);
