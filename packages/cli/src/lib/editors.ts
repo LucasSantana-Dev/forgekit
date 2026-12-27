@@ -11,10 +11,11 @@
  * so `npx forge-kit setup-<editor>` works from any directory —
  * no repo clone, no wrapper script on disk.
  */
-import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile, chmod, rename, unlink } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import { randomBytes } from "node:crypto";
 import TOML from "@iarna/toml";
 
 export interface McpEntry {
@@ -55,12 +56,25 @@ async function readJson<T>(file: string): Promise<T | null> {
   }
 }
 
-async function backupAndWrite(file: string, content: string): Promise<void> {
+export async function backupAndWrite(file: string, content: string): Promise<void> {
   await mkdir(path.dirname(file), { recursive: true });
   if (existsSync(file)) {
-    await copyFile(file, `${file}.bak`);
+    const backup = `${file}.bak`;
+    await copyFile(file, backup);
+    if (process.platform !== "win32") await chmod(backup, 0o600);
   }
-  await writeFile(file, content);
+  const tmp = path.join(
+    path.dirname(file),
+    `.${path.basename(file)}.${process.pid}.${randomBytes(6).toString("hex")}.tmp`,
+  );
+  try {
+    await writeFile(tmp, content, { mode: 0o600 });
+    if (process.platform !== "win32") await chmod(tmp, 0o600);
+    await rename(tmp, file);
+  } catch (err) {
+    await unlink(tmp).catch(() => {});
+    throw err;
+  }
 }
 
 /* -------------------------------------------------------------------------- */
