@@ -83,3 +83,32 @@ test("public setup uses an installable source checkout across the catalog", () =
     expect(guide).toContain(". .venv/bin/activate");
   }
 });
+
+test("structured transfer discovery connects the existing skills to one pinned Profile guide", () => {
+  const entries = JSON.parse(read(`${catalog}index.json`)).entries.filter(
+    (item) =>
+      item.kind === "skill" &&
+      item.tags.includes("handoff") &&
+      item.tags.includes("lorekite"),
+  );
+  const guide = read("README.md").match(
+    /https:\/\/github\.com\/LucasSantana-Dev\/sharekit-profile\/blob\/[a-f0-9]{40}\/claude\/skills\/handoff\/references\/v1\.md/,
+  )[0];
+  for (const id of ["adt-knowledge-loop", "adt-resume"]) {
+    const entry = entries.find((item) => item.id === id);
+    const folder = `${catalog}skills/${id}`;
+    const manifest = JSON.parse(read(`${folder}/manifest.json`));
+    expect(entry.description).toBe(manifest.description);
+    expect(entry.description).toContain("handoff.v1");
+    expect(manifest.translations["pt-BR"].description).toContain("handoff.v1");
+    for (const path of [manifest.source.path, `${folder}/SKILL.md`]) {
+      expect(read(path)).toContain(guide);
+    }
+  }
+  expect(read("locales/pt-BR/kit/core/skills/resume.md")).toContain(guide);
+  const install = read("README.md").match(
+    /lorekite\[handoff\] @ git\+https:\/\/github\.com\/LucasSantana-Dev\/lorekite\.git@[a-f0-9]{40}/,
+  )[0];
+  expect(read("README.pt-BR.md")).toContain(guide);
+  expect(read("README.pt-BR.md")).toContain(install);
+});

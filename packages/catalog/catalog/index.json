@@ -2450,13 +2450,15 @@
       "kind": "skill",
       "id": "adt-knowledge-loop",
       "name": "Knowledge Loop",
-      "description": "Composite skill, query, capture, improve, and persist knowledge in one workflow. Chains recall (RAG query) → sync-memories (write durable note) → rag-curate (improve weak retrievals) → handoff (durable snapshot if session-ending). Use when the work involves \"what did we decide\", \"remember this\", \"save where we are\", or any closing checkpoint.",
+      "description": "Composite skill, query, capture, improve, and persist knowledge in one workflow. Chains recall (RAG query) → sync-memories (write durable note) → rag-curate (improve weak retrievals) → handoff (durable snapshot if session-ending). Use when the work involves \"what did we decide\", \"remember this\", \"save where we are\", or any closing checkpoint. Explicit handoff.v1 requests transfer work without writing memory.",
       "tags": [
         "skill-md",
         "forgekit",
         "core",
         "composite",
-        "knowledge"
+        "knowledge",
+        "handoff",
+        "lorekite"
       ],
       "collectionMembership": [
         "token-and-context-optimization"
@@ -3072,13 +3074,15 @@
       "kind": "skill",
       "id": "adt-resume",
       "name": "Resume",
-      "description": "Recover session state from git, plans, and open PRs, then continue from the last completed phase without repeating work",
+      "description": "Recover session state from git, plans, and open PRs, then continue from the last completed phase without repeating work. Select handoff.v1 explicitly to resume by ID.",
       "tags": [
         "skill-md",
         "forgekit",
         "core",
         "git",
-        "planning"
+        "planning",
+        "handoff",
+        "lorekite"
       ],
       "collectionMembership": [
         "context-rag-launchpad"

@@ -87,6 +87,16 @@ Para memória local e busca de código com citações, configure o [LoreKite](ht
 
 Experimente a [demonstração offline opcional do ecossistema](examples/ecosystem-smoke/README.md) com snapshots locais confiáveis e um corpus sintético.
 
+**Transferir trabalho em andamento.** Solicite explicitamente `knowledge-loop --v1` para preparar uma transferência ou `resume --v1` para recebê-la. O [guia do ShareKit Profile](https://github.com/LucasSantana-Dev/sharekit-profile/blob/b86bf960bfe994bd44c7f89dfd54ee9fad28eba3/claude/skills/handoff/references/v1.md) detalha o `handoff.v1`, inclusive como recuperar uma resposta perdida. Os fluxos padrão continuam iguais.
+
+Use um servidor MCP autorizado explicitamente e vinculado ao checkout verificado, cliente e workspace, ou a CLI com banco privado, camada, projeto e workspace explícitos. Mantenha tokens fora de conversas e logs. O MCP estruturado está desativado no Windows. Sem adaptador privado, transfira JSON ou Markdown manualmente, sem dados sensíveis, reserva ou exclusividade.
+
+Versão Git opcional só para handoff, em ambiente virtual separado, sem depender de publicação no PyPI.
+
+```bash
+python -m pip install 'lorekite[handoff] @ git+https://github.com/LucasSantana-Dev/lorekite.git@8765c88066b0153cbb11403517de611fd0574059'
+```
+
 ---
 
 ## Guias
