@@ -142,6 +142,7 @@ const REQUIRED_KIT_CONFIGS = [
   "packages/core/kit/core/loop.json",
   "packages/core/kit/core/hooks.json",
   "packages/core/kit/core/mcp.json",
+  "packages/core/kit/core/schedules.json",
 ];
 
 const VALID_TIERS = ["sonnet", "opus", "fable"];
@@ -280,7 +281,9 @@ export function validateKit(rootDir = ".", warnings = []) {
 
   const skillsDir = path.join(rootDir, "packages/core/kit/core/skills");
   if (fs.existsSync(skillsDir)) {
-    const skills = fs.readdirSync(skillsDir).filter((f) => f.endsWith(".md"));
+    const skills = fs
+      .readdirSync(skillsDir)
+      .filter((f) => f.endsWith(".md") && f !== "README.md");
     if (skills.length === 0) errors.push("No core skills found");
     for (const skill of skills) {
       const content = fs.readFileSync(path.join(skillsDir, skill), "utf8");
