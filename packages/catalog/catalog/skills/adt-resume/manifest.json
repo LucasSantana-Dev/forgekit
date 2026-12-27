@@ -1,14 +1,16 @@
 {
   "id": "adt-resume",
   "name": "Resume",
-  "description": "Recover session state from git, plans, and open PRs, then continue from the last completed phase without repeating work",
+  "description": "Recover session state from git, plans, and open PRs, then continue from the last completed phase without repeating work. Select handoff.v1 explicitly to resume by ID.",
   "version": "0.2.0",
   "tags": [
     "skill-md",
     "forgekit",
     "core",
     "git",
-    "planning"
+    "planning",
+    "handoff",
+    "lorekite"
   ],
   "provider": "claude",
   "editors": [
@@ -26,7 +28,7 @@
   "translations": {
     "pt-BR": {
       "name": "Resume",
-      "description": "Recupere estado de sessão de git, plans e PRs abertas, então continue do último checkpoint."
+      "description": "Recupere estado de sessão de git, plans e PRs abertas, então continue do último checkpoint. Solicite handoff.v1 explicitamente para retomar por ID."
     }
   }
 }
